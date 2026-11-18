@@ -1,8 +1,8 @@
-<div align="center">
+﻿<div align="center">
 
 ![INTELECTO](doc/banner.png)
 
-**Inteligência pessoal, sem frameworks inchados.**
+**InteligÃªncia pessoal, sem frameworks inchados.**
 
 [![Python](https://img.shields.io/badge/Python-3.11+-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
 [![Telegram](https://img.shields.io/badge/Telegram-Bot-26A5E4?style=flat-square&logo=telegram&logoColor=white)](https://core.telegram.org/bots)
@@ -12,42 +12,42 @@
 [![Encrypted](https://img.shields.io/badge/Secrets-Fernet%20Encrypted-00D26A?style=flat-square)](https://cryptography.io/)
 [![macOS](https://img.shields.io/badge/Platform-macOS-000000?style=flat-square&logo=apple&logoColor=white)](https://www.apple.com/macos/)
 
-*~3,000 lines · 35 files · 7 dependencies · 0 Docker containers*
+*~3,000 lines Â· 35 files Â· 7 dependencies Â· 0 Docker containers*
 
-[Framework Comparison →](https://inematds.github.io/intelecto/)
+[Framework Comparison â†’](https://inematds.github.io/intelecto/)
 
 </div>
 
 ---
 
-## O que é
+## O que Ã©
 
-**INTELECTO** é um assistente de IA pessoal construído do zero em Python — sem frameworks de agente pesados, sem cloud obrigatória, sem Docker, sem dashboard web. Roda no seu Mac, fala via Telegram, lembra de tudo, e tem personalidade definida por você.
+**INTELECTO** Ã© um assistente de IA pessoal construÃ­do do zero em Python â€” sem frameworks de agente pesados, sem cloud obrigatÃ³ria, sem Docker, sem dashboard web. Roda no seu Mac, fala via Telegram, lembra de tudo, e tem personalidade definida por vocÃª.
 
 ```
-Você no Telegram
-     ↓
+VocÃª no Telegram
+     â†“
 INTELECTO recebe via long-polling
-     ↓
-Agent loop pensa, busca memória, usa ferramentas
-     ↓
+     â†“
+Agent loop pensa, busca memÃ³ria, usa ferramentas
+     â†“
 OpenRouter (cloud) ou Ollama (local) gera a resposta
-     ↓
-Você recebe a resposta no Telegram
+     â†“
+VocÃª recebe a resposta no Telegram
 ```
 
 ---
 
-## O que este projeto NÃO é
+## O que este projeto NÃƒO Ã©
 
-| ❌ O que não é | ✅ O que é |
+| âŒ O que nÃ£o Ã© | âœ… O que Ã© |
 |---------------|-----------|
-| Multi-usuário | Single-owner, para você |
+| Multi-usuÃ¡rio | Single-owner, para vocÃª |
 | Dependente de cloud | Roda 100% local com Ollama |
-| Cheio de YAML | 7 dependências pip, ponto |
+| Cheio de YAML | 7 dependÃªncias pip, ponto |
 | Precisa de Docker | `./start.sh` e acabou |
-| Interface web | Telegram é a interface |
-| Black-box | ~3.000 linhas legíveis |
+| Interface web | Telegram Ã© a interface |
+| Black-box | ~3.000 linhas legÃ­veis |
 
 ---
 
@@ -55,44 +55,50 @@ Você recebe a resposta no Telegram
 
 ```bash
 # Clone
+
+<div align="center">
+  <img src="capa/logo.svg" alt="Arckhé AI" height="48" />
+  <p><strong>Arckhé AI</strong></p>
+</div>
+
 git clone https://github.com/inematds/intelecto.git
 cd intelecto
 
-# Inicia tudo: cria venv, instala dependências, roda o wizard
+# Inicia tudo: cria venv, instala dependÃªncias, roda o wizard
 ./start.sh
 ```
 
-O wizard guia você por tudo:
+O wizard guia vocÃª por tudo:
 
 ```
-  ┌─────────────────────────────────────────────────────┐
-  │   Bem-vindo ao INTELECTO                             │
-  │   Inteligência pessoal, sem frameworks inchados.     │
-  └─────────────────────────────────────────────────────┘
+  â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+  â”‚   Bem-vindo ao INTELECTO                             â”‚
+  â”‚   InteligÃªncia pessoal, sem frameworks inchados.     â”‚
+  â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
 
   [1/6] Telegram Bot Token
-        Abra o Telegram → @BotFather → /newbot → cole o token
-        ✓ Token válido — bot: @MeuIntelectoBot
+        Abra o Telegram â†’ @BotFather â†’ /newbot â†’ cole o token
+        âœ“ Token vÃ¡lido â€” bot: @MeuIntelectoBot
 
   [2/6] OpenRouter API Key
-        openrouter.ai/keys → crie uma chave → cole aqui
-        ✓ Chave válida — 147 modelos disponíveis
+        openrouter.ai/keys â†’ crie uma chave â†’ cole aqui
+        âœ“ Chave vÃ¡lida â€” 147 modelos disponÃ­veis
 
-  [3/6] Modelo padrão
-        ❯ Claude Sonnet 4 (recomendado)
+  [3/6] Modelo padrÃ£o
+        â¯ Claude Sonnet 4 (recomendado)
           Claude Haiku 4 (mais barato)
-          GPT-4.1 Mini (mais econômico)
-          DeepSeek R1 (melhor custo-raciocínio)
+          GPT-4.1 Mini (mais econÃ´mico)
+          DeepSeek R1 (melhor custo-raciocÃ­nio)
 
   [4/6] Nome do seu assistente
         > INTELECTO
 
   [5/6] Personalidade em uma frase
-        > Direto, honesto, sem enrolação.
+        > Direto, honesto, sem enrolaÃ§Ã£o.
 
-  ✓ Configuração salva
-  ✓ Banco de memória criado
-  ✓ Auto-start instalado (launchd)
+  âœ“ ConfiguraÃ§Ã£o salva
+  âœ“ Banco de memÃ³ria criado
+  âœ“ Auto-start instalado (launchd)
 
   Pronto. Mande uma mensagem no Telegram.
 ```
@@ -103,94 +109,94 @@ O wizard guia você por tudo:
 
 ```
 intelecto/
-├── wizard.py                    # Wizard de setup (rich + questionary)
-├── start.sh                     # Launcher: venv + install + run
-├── com.intelecto.agent.plist    # macOS launchd — auto-restart
-├── pyproject.toml               # Pacote Python, entry point `intelecto`
-├── requirements.txt             # 7 dependências
-│
-├── intelecto/
-│   ├── main.py                  # Entry point + CLI router
-│   ├── config.py                # Loader de config (singleton)
-│   │
-│   ├── agent/
-│   │   ├── loop.py              # ★ Core: recebe → pensa → responde (max 5 rounds)
-│   │   └── context.py          # Monta system prompt + memórias relevantes
-│   │
-│   ├── providers/
-│   │   ├── base.py              # Interface abstrata
-│   │   ├── openrouter.py        # OpenRouter via LiteLLM (100+ modelos)
-│   │   └── ollama.py            # Ollama local (zero custo, zero privacidade comprometida)
-│   │
-│   ├── channels/
-│   │   ├── base.py              # Interface abstrata
-│   │   └── telegram.py         # Long-polling, split de msg, typing indicator
-│   │
-│   ├── memory/
-│   │   └── store.py             # SQLite FTS5 + BM25 ranking + deduplicação
-│   │
-│   ├── tools/
-│   │   ├── base.py              # Interface abstrata
-│   │   ├── registry.py          # Descoberta e dispatch de ferramentas
-│   │   ├── filesystem.py        # read_file, write_file, list_directory
-│   │   └── shell.py             # run_command (com safety check)
-│   │
-│   └── security/
-│       ├── secrets.py           # Store Fernet (chave = UUID do hardware)
-│       └── safety.py            # Blocklist de comandos + audit log
-│
-└── workspace/
-    ├── SOUL.md                  # Personalidade da IA
-    ├── AGENTS.md                # Regras de comportamento
-    ├── USER.md                  # Perfil e preferências do usuário
-    └── MEMORY.md                # Fatos de bootstrap (seed inicial)
+â”œâ”€â”€ wizard.py                    # Wizard de setup (rich + questionary)
+â”œâ”€â”€ start.sh                     # Launcher: venv + install + run
+â”œâ”€â”€ com.intelecto.agent.plist    # macOS launchd â€” auto-restart
+â”œâ”€â”€ pyproject.toml               # Pacote Python, entry point `intelecto`
+â”œâ”€â”€ requirements.txt             # 7 dependÃªncias
+â”‚
+â”œâ”€â”€ intelecto/
+â”‚   â”œâ”€â”€ main.py                  # Entry point + CLI router
+â”‚   â”œâ”€â”€ config.py                # Loader de config (singleton)
+â”‚   â”‚
+â”‚   â”œâ”€â”€ agent/
+â”‚   â”‚   â”œâ”€â”€ loop.py              # â˜… Core: recebe â†’ pensa â†’ responde (max 5 rounds)
+â”‚   â”‚   â””â”€â”€ context.py          # Monta system prompt + memÃ³rias relevantes
+â”‚   â”‚
+â”‚   â”œâ”€â”€ providers/
+â”‚   â”‚   â”œâ”€â”€ base.py              # Interface abstrata
+â”‚   â”‚   â”œâ”€â”€ openrouter.py        # OpenRouter via LiteLLM (100+ modelos)
+â”‚   â”‚   â””â”€â”€ ollama.py            # Ollama local (zero custo, zero privacidade comprometida)
+â”‚   â”‚
+â”‚   â”œâ”€â”€ channels/
+â”‚   â”‚   â”œâ”€â”€ base.py              # Interface abstrata
+â”‚   â”‚   â””â”€â”€ telegram.py         # Long-polling, split de msg, typing indicator
+â”‚   â”‚
+â”‚   â”œâ”€â”€ memory/
+â”‚   â”‚   â””â”€â”€ store.py             # SQLite FTS5 + BM25 ranking + deduplicaÃ§Ã£o
+â”‚   â”‚
+â”‚   â”œâ”€â”€ tools/
+â”‚   â”‚   â”œâ”€â”€ base.py              # Interface abstrata
+â”‚   â”‚   â”œâ”€â”€ registry.py          # Descoberta e dispatch de ferramentas
+â”‚   â”‚   â”œâ”€â”€ filesystem.py        # read_file, write_file, list_directory
+â”‚   â”‚   â””â”€â”€ shell.py             # run_command (com safety check)
+â”‚   â”‚
+â”‚   â””â”€â”€ security/
+â”‚       â”œâ”€â”€ secrets.py           # Store Fernet (chave = UUID do hardware)
+â”‚       â””â”€â”€ safety.py            # Blocklist de comandos + audit log
+â”‚
+â””â”€â”€ workspace/
+    â”œâ”€â”€ SOUL.md                  # Personalidade da IA
+    â”œâ”€â”€ AGENTS.md                # Regras de comportamento
+    â”œâ”€â”€ USER.md                  # Perfil e preferÃªncias do usuÃ¡rio
+    â””â”€â”€ MEMORY.md                # Fatos de bootstrap (seed inicial)
 ```
 
 ### Fluxo de uma mensagem
 
 ```
 Telegram long-polling
-    ↓  IncomingMessage
+    â†“  IncomingMessage
 AgentLoop.process_message()
-    ├── ContextBuilder
-    │       ├── SOUL.md + AGENTS.md + USER.md
-    │       └── memory.search(query) → memórias relevantes
-    │
-    ├── Provider.chat(messages, tools)
-    │       ↓  LLMResponse
-    │       └── tool_calls? ──→ ToolRegistry.execute()
-    │                               └── re-envia ao LLM (max 5 rounds)
-    │
-    ├── memory.save(resumo da conversa)
-    │
-    └── Channel.send(OutgoingMessage)
-            ↓
-        Telegram (split automático em >4096 chars)
+    â”œâ”€â”€ ContextBuilder
+    â”‚       â”œâ”€â”€ SOUL.md + AGENTS.md + USER.md
+    â”‚       â””â”€â”€ memory.search(query) â†’ memÃ³rias relevantes
+    â”‚
+    â”œâ”€â”€ Provider.chat(messages, tools)
+    â”‚       â†“  LLMResponse
+    â”‚       â””â”€â”€ tool_calls? â”€â”€â†’ ToolRegistry.execute()
+    â”‚                               â””â”€â”€ re-envia ao LLM (max 5 rounds)
+    â”‚
+    â”œâ”€â”€ memory.save(resumo da conversa)
+    â”‚
+    â””â”€â”€ Channel.send(OutgoingMessage)
+            â†“
+        Telegram (split automÃ¡tico em >4096 chars)
 ```
 
 ---
 
 ## Stack de Identidade
 
-A personalidade do INTELECTO vive em arquivos Markdown editáveis — sem banco de dados especial, sem interface separada. Edite no editor de texto.
+A personalidade do INTELECTO vive em arquivos Markdown editÃ¡veis â€” sem banco de dados especial, sem interface separada. Edite no editor de texto.
 
 | Arquivo | O que define |
 |---------|-------------|
 | `workspace/SOUL.md` | Personalidade: tom, valores, estilo de resposta |
-| `workspace/AGENTS.md` | Regras: quando usar ferramentas, como usar memória |
-| `workspace/USER.md` | Perfil do usuário, preferências, contexto de vida |
+| `workspace/AGENTS.md` | Regras: quando usar ferramentas, como usar memÃ³ria |
+| `workspace/USER.md` | Perfil do usuÃ¡rio, preferÃªncias, contexto de vida |
 | `workspace/MEMORY.md` | Fatos de bootstrap carregados na primeira vez |
 
-Esses arquivos são carregados por `agent/context.py` a cada mensagem e montam o system prompt enviado ao LLM.
+Esses arquivos sÃ£o carregados por `agent/context.py` a cada mensagem e montam o system prompt enviado ao LLM.
 
 ---
 
-## Memória
+## MemÃ³ria
 
-Usa **SQLite FTS5** com ranking **BM25** — sem embeddings, sem chamadas de API para busca, sem custo extra.
+Usa **SQLite FTS5** com ranking **BM25** â€” sem embeddings, sem chamadas de API para busca, sem custo extra.
 
 ```sql
--- Busca full-text com ranking de relevância
+-- Busca full-text com ranking de relevÃ¢ncia
 SELECT * FROM memories_fts
 WHERE memories_fts MATCH 'projeto python semana passada'
 ORDER BY bm25(memories_fts)
@@ -199,36 +205,36 @@ LIMIT 10;
 
 | Categoria | O que armazena |
 |-----------|---------------|
-| `fact` | Fatos sobre você, preferências, contexto |
+| `fact` | Fatos sobre vocÃª, preferÃªncias, contexto |
 | `conversation` | Resumos de conversas importantes |
-| `solution` | Soluções para problemas recorrentes |
-| `preference` | Como você gosta das coisas |
+| `solution` | SoluÃ§Ãµes para problemas recorrentes |
+| `preference` | Como vocÃª gosta das coisas |
 
-- **Deduplicação automática**: se o conteúdo novo tem >80% de sobreposição com uma entrada existente, atualiza em vez de duplicar
-- **Persistência**: `~/.intelecto/memory.db` — sobrevive a reinicializações
-- **Ferramentas do LLM**: `save_memory`, `search_memory`, `forget_memory` disponíveis diretamente na conversa
+- **DeduplicaÃ§Ã£o automÃ¡tica**: se o conteÃºdo novo tem >80% de sobreposiÃ§Ã£o com uma entrada existente, atualiza em vez de duplicar
+- **PersistÃªncia**: `~/.intelecto/memory.db` â€” sobrevive a reinicializaÃ§Ãµes
+- **Ferramentas do LLM**: `save_memory`, `search_memory`, `forget_memory` disponÃ­veis diretamente na conversa
 
 ---
 
-## Segurança
+## SeguranÃ§a
 
 ### Secrets encriptados (Fernet)
 ```
-API Key → AES-128-CBC + HMAC-SHA256 → ~/.intelecto/.secrets
-                ↑
+API Key â†’ AES-128-CBC + HMAC-SHA256 â†’ ~/.intelecto/.secrets
+                â†‘
     Chave derivada do UUID do hardware macOS via PBKDF2
-    (arquivo .secrets é inútil em outra máquina)
+    (arquivo .secrets Ã© inÃºtil em outra mÃ¡quina)
 ```
 
 ### Blocklist de comandos
 ```python
 BLOCKED = ["rm -rf /", "mkfs", "dd if=", "shutdown", "reboot", "> /dev/sd"]
-# Bloqueio por substring — qualquer variação é pega
+# Bloqueio por substring â€” qualquer variaÃ§Ã£o Ã© pega
 ```
 
 ### Outros controles
 - Path traversal: ferramentas de filesystem restritas ao `workspace/`
-- Timeout: 60s máximo por comando shell
+- Timeout: 60s mÃ¡ximo por comando shell
 - Truncamento: output de comandos limitado a 10KB, leitura de arquivo a 100KB
 - Audit log: todo comando executado em `~/.intelecto/audit.log`
 - Gitignore: `config.json`, `.secrets`, `.env`, `*.db`, `*.log` nunca sobem
@@ -237,23 +243,23 @@ BLOCKED = ["rm -rf /", "mkfs", "dd if=", "shutdown", "reboot", "> /dev/sd"]
 
 ## Provedores de LLM
 
-### OpenRouter (padrão)
-- Acesso a 100+ modelos com uma única chave de API
-- Claude, GPT, Gemini, DeepSeek, Llama, Mistral — você escolhe
-- Retry automático com backoff exponencial (rate limits e 5xx)
+### OpenRouter (padrÃ£o)
+- Acesso a 100+ modelos com uma Ãºnica chave de API
+- Claude, GPT, Gemini, DeepSeek, Llama, Mistral â€” vocÃª escolhe
+- Retry automÃ¡tico com backoff exponencial (rate limits e 5xx)
 - Log de tokens consumidos para controle de custo
 
 ### Ollama (local/gratuito)
 - Zero custo, zero dados enviados para fora
 - Modelos: Llama 3.2, Mistral, Gemma, Phi-4, e outros
-- Fallback automático se OpenRouter falhar
+- Fallback automÃ¡tico se OpenRouter falhar
 - Requer Ollama instalado: `brew install ollama`
 
 ---
 
 ## Auto-restart (macOS launchd)
 
-O INTELECTO não morre com sleep, crash ou reboot.
+O INTELECTO nÃ£o morre com sleep, crash ou reboot.
 
 ```bash
 # O wizard instala automaticamente. Para instalar manualmente:
@@ -264,17 +270,17 @@ launchctl load ~/Library/LaunchAgents/com.intelecto.agent.plist
 launchctl unload ~/Library/LaunchAgents/com.intelecto.agent.plist
 ```
 
-Logs ficam em `~/.intelecto/logs/` para diagnóstico.
+Logs ficam em `~/.intelecto/logs/` para diagnÃ³stico.
 
 ---
 
 ## Comandos
 
 ```bash
-# Inicialização
-./start.sh              # Tudo: venv + install + wizard (se necessário) + bot
+# InicializaÃ§Ã£o
+./start.sh              # Tudo: venv + install + wizard (se necessÃ¡rio) + bot
 intelecto               # Com venv ativo: auto-detecta config, inicia bot
-intelecto setup         # Força re-execução do wizard
+intelecto setup         # ForÃ§a re-execuÃ§Ã£o do wizard
 
 # Desenvolvimento
 source .venv/bin/activate
@@ -293,7 +299,7 @@ launchctl start com.intelecto.agent
 
 ---
 
-## Configuração
+## ConfiguraÃ§Ã£o
 
 O wizard gera `~/.intelecto/config.json` (gitignored). Estrutura:
 
@@ -321,17 +327,17 @@ O wizard gera `~/.intelecto/config.json` (gitignored). Estrutura:
 
 ---
 
-## Dependências
+## DependÃªncias
 
-| Pacote | Versão | Para que serve |
+| Pacote | VersÃ£o | Para que serve |
 |--------|--------|---------------|
-| `litellm` | ≥1.40.0 | Interface unificada para OpenRouter e Ollama |
-| `python-telegram-bot` | ≥21.0 | Bot API async com long-polling |
-| `cryptography` | ≥42.0 | Fernet — encriptação dos secrets |
-| `aiosqlite` | ≥0.20.0 | SQLite async sem bloquear o event loop |
-| `python-dotenv` | ≥1.0 | Fallback de config via `.env` |
-| `rich` | ≥13.0 | Terminal: painéis, tabelas, cores |
-| `questionary` | ≥2.0 | Prompts interativos no wizard |
+| `litellm` | â‰¥1.40.0 | Interface unificada para OpenRouter e Ollama |
+| `python-telegram-bot` | â‰¥21.0 | Bot API async com long-polling |
+| `cryptography` | â‰¥42.0 | Fernet â€” encriptaÃ§Ã£o dos secrets |
+| `aiosqlite` | â‰¥0.20.0 | SQLite async sem bloquear o event loop |
+| `python-dotenv` | â‰¥1.0 | Fallback de config via `.env` |
+| `rich` | â‰¥13.0 | Terminal: painÃ©is, tabelas, cores |
+| `questionary` | â‰¥2.0 | Prompts interativos no wizard |
 
 ---
 
@@ -344,7 +350,7 @@ O wizard gera `~/.intelecto/config.json` (gitignored). Estrutura:
 - [ ] Agent profiles (`agent/profiles.py`)
 
 ### Phase 3
-- [ ] Browser automation — Playwright (`tools/browser.py`)
+- [ ] Browser automation â€” Playwright (`tools/browser.py`)
 - [ ] Webhook triggers (`tools/webhook.py`)
 - [ ] Screenshot + vision (`tools/screenshot.py`)
 - [ ] Obsidian vault integration (`integrations/obsidian.py`)
@@ -354,7 +360,7 @@ O wizard gera `~/.intelecto/config.json` (gitignored). Estrutura:
 
 ## Interfaces (contratos)
 
-Cada subsistema implementa uma classe abstrata. Adicionar um novo provedor, canal ou ferramenta = criar um arquivo novo, sem tocar no código existente.
+Cada subsistema implementa uma classe abstrata. Adicionar um novo provedor, canal ou ferramenta = criar um arquivo novo, sem tocar no cÃ³digo existente.
 
 ```python
 # Novo provedor: implemente BaseProvider
@@ -379,8 +385,15 @@ class MyChannel(BaseChannel):
 
 <div align="center">
 
-**~3,000 linhas · 35 arquivos · 7 dependências · 0 containers Docker**
+**~3,000 linhas Â· 35 arquivos Â· 7 dependÃªncias Â· 0 containers Docker**
 
-[Ver análise completa de frameworks →](https://inematds.github.io/intelecto/)
+[Ver anÃ¡lise completa de frameworks â†’](https://inematds.github.io/intelecto/)
 
+</div>
+
+---
+
+<div align="center">
+  <img src="capa/logo.svg" alt="Arckhé AI" height="32" />
+  <p><strong>Arckhé AI</strong></p>
 </div>
