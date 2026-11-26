@@ -74,11 +74,11 @@ export function resolveModel(
     const providers = cfg?.models?.providers ?? {};
     const inlineModels = buildInlineProviderModels(providers);
     const normalizedProvider = normalizeProviderId(provider);
-    const inlineMatch = inlineModels.find(
+    const inlARCKHÉtch = inlineModels.find(
       (entry) => normalizeProviderId(entry.provider) === normalizedProvider && entry.id === modelId,
     );
-    if (inlineMatch) {
-      const normalized = normalizeModelCompat(inlineMatch as Model<Api>);
+    if (inlARCKHÉtch) {
+      const normalized = normalizeModelCompat(inlARCKHÉtch as Model<Api>);
       return {
         model: normalized,
         authStorage,

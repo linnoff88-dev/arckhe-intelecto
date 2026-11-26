@@ -14,7 +14,7 @@
 
 *~3,000 lines êÂ· 35 files êÂ· 7 dependencies êÂ· 0 Docker containers*
 
-[Framework Comparison ê¢â â](https://inematds.github.io/intelecto/)
+[Framework Comparison ê¢â â](https://linnoff88-dev.github.io/arckhe-/)
 
 </div>
 
@@ -61,7 +61,7 @@ VocêÂª recebe a resposta no Telegram
   <p><strong>Arckhé AI</strong></p>
 </div>
 
-git clone https://github.com/inematds/intelecto.git
+git clone https://github.com/linnoff88-dev/intelecto.git
 cd intelecto
 
 # Inicia tudo: cria venv, instala dependêÂªncias, roda o wizard
@@ -387,7 +387,7 @@ class MyChannel(BaseChannel):
 
 **~3,000 linhas êÂ· 35 arquivos êÂ· 7 dependêÂªncias êÂ· 0 containers Docker**
 
-[Ver anêÂ¡lise completa de frameworks ê¢â â](https://inematds.github.io/intelecto/)
+[Ver anêÂ¡lise completa de frameworks ê¢â â](https://linnoff88-dev.github.io/arckhe-/)
 
 </div>
 

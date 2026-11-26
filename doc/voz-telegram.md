@@ -8,7 +8,7 @@ Data: 25/09/2026. Complementa a **Task 4.2** de [intelecto.md](intelecto.md). Al
 - Portanto, hoje **nêo há voz**. Abaixo estêo o modo de uso e a implementaçêo para quando o canal real existir.
 - Referências que já funcionam no ecossistema:
   - **openpcbotv2**: voz em produçêo, com Groq para transcrever e ElevenLabs para falar.
-  - **openpcbotv3**: [docs/VOZ-TELEGRAM.md](https://github.com/inematds/openpcbotv3/blob/main/docs/VOZ-TELEGRAM.md), com o plano de voz local via inemavox.
+  - **openpcbotv3**: [docs/VOZ-TELEGRAM.md](https://github.com/linnoff88-dev/openpcbotv3/blob/main/docs/VOZ-TELEGRAM.md), com o plano de voz local via ARCKHÉvox.
 
 ## 1. Como vai funcionar para quem usa
 
@@ -46,8 +46,8 @@ O agente nêo muda. A voz é assunto do **canal**. Isso segue a regra do projeto
 ```
 intelecto/voice/
   base.py      # BaseSTT.transcribe(path) -> str ; BaseTTS.speak(text) -> bytes (ogg/opus)
-  stt.py       # GroqSTT, OpenAISTT, InemavoxSTT (local, opcional)
-  tts.py       # OpenAITTS, ElevenLabsTTS, MacSayTTS (macOS: `say` + ffmpeg), InemavoxTTS
+  stt.py       # GroqSTT, OpenAISTT, ARCKHÉvoxSTT (local, opcional)
+  tts.py       # OpenAITTS, ElevenLabsTTS, MacSayTTS (macOS: `say` + ffmpeg), ARCKHÉvoxTTS
   speakable.py # limpa markdown/links/emojis, valores por extenso, corta em ~400 chars
 ```
 
@@ -116,11 +116,11 @@ ffmpeg -y -i in.mp3 -ac 1 -ar 48000 -c:a libopus -b:a 32k out.ogg
 | **OpenAI** (`gpt-4o-mini-transcribe` / `gpt-4o-mini-tts`) | ✅ | ✅ | Pago por uso | Uma chave só para os dois lados |
 | **ElevenLabs** | — | ✅ | Por caractere | A voz mais natural |
 | **macOS `say` + ffmpeg** | — | ✅ | Grátis | Reserva offline no Mac (plataforma-alvo do INTELECTO) |
-| **inemavox** (`localhost:8010`) | ✅ | ✅ (`chatterbox`, voz `rachel`) | Grátis, usa a GPU | Na máquina Linux com GPU do ecossistema INEMA |
+| **ARCKHÉvox** (`localhost:8010`) | ✅ | ✅ (`chatterbox`, voz `rachel`) | Grátis, usa a GPU | Na máquina Linux com GPU do ecossistema ARCKHÉ |
 
-A ordem é configurável. Padrêo sugerido: STT = Groq → inemavox; TTS = ElevenLabs → OpenAI → `say`. A escolha e as chaves entram no **wizard** (`intelecto setup`), e as chaves vêo para o `~/.intelecto/.secrets` (Fernet), como as demais.
+A ordem é configurável. Padrêo sugerido: STT = Groq → ARCKHÉvox; TTS = ElevenLabs → OpenAI → `say`. A escolha e as chaves entram no **wizard** (`intelecto setup`), e as chaves vêo para o `~/.intelecto/.secrets` (Fernet), como as demais.
 
-Chamadas do inemavox, se for usado:
+Chamadas do ARCKHÉvox, se for usado:
 
 ```text
 POST /api/jobs/transcribe/upload   multipart file=<ogg>, config_json={...}  → job

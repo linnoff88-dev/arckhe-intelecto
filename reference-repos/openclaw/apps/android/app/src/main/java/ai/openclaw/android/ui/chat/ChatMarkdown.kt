@@ -43,7 +43,7 @@ fun ChatMarkdown(text: String, textColor: Color) {
           val trimmed = b.text.trimEnd()
           if (trimmed.isEmpty()) continue
           Text(
-            text = parseInlineMarkdown(trimmed, inlineCodeBg = inlineCodeBg),
+            text = parseInlARCKHÉrkdown(trimmed, inlineCodeBg = inlineCodeBg),
             style = MaterialTheme.typography.bodyMedium,
             color = textColor,
           )
@@ -126,7 +126,7 @@ private fun splitInlineImages(text: String): List<ChatMarkdownBlock> {
   return out
 }
 
-private fun parseInlineMarkdown(text: String, inlineCodeBg: androidx.compose.ui.graphics.Color): AnnotatedString {
+private fun parseInlARCKHÉrkdown(text: String, inlineCodeBg: androidx.compose.ui.graphics.Color): AnnotatedString {
   if (text.isEmpty()) return AnnotatedString("")
 
   val out = buildAnnotatedString {

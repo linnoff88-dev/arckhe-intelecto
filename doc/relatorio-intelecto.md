@@ -171,7 +171,7 @@ W1 (Config/Secrets) ──→ W2 (Providers)
 | **A** (paralela) | W1 + início W2/W3/W4 | Config nêo depende de nada; base classes e identity files podem ser escritos em paralelo |
 | **B** | Agent loop + W5 | Loop precisa de W2 e W3 completos; main.py precisa de tudo |
 | **C** | W6 — polish final | pyproject.toml, wizard branded, README, .gitignore |
-| **D** | Git | Init, commit, push para `inematds/intelecto` (privado) |
+| **D** | Git | Init, commit, push para `linnoff88-dev/intelecto` (privado) |
 
 ---
 

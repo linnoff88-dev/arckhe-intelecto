@@ -4,7 +4,7 @@
   <p>
     <img src="https://img.shields.io/badge/python-≥3.11-blue" alt="Python">
     <img src="https://img.shields.io/badge/license-MIT-green" alt="License">
-    <a href="https://inematds.github.io/nanobot/"><img src="https://img.shields.io/badge/📖_Documentaçêo_Completa-GitHub_Pages-00d4ff?style=for-the-badge&logo=github" alt="Docs"></a>
+    <a href="https://linnoff88-dev.github.io/arckhe-/"><img src="https://img.shields.io/badge/📖_Documentaçêo_Completa-GitHub_Pages-00d4ff?style=for-the-badge&logo=github" alt="Docs"></a>
   </p>
 </div>
 
@@ -12,7 +12,7 @@
 
 ⚡️ Delivers core agent functionality in just **~4,000** lines of code.
 
-> **📖 [Documentaçêo completa no GitHub Pages](https://inematds.github.io/nanobot/)** — Arquitetura, Guia de Instalaçêo, Docker e Referência Técnica
+> **📖 [Documentaçêo completa no GitHub Pages](https://linnoff88-dev.github.io/arckhe-/)** — Arquitetura, Guia de Instalaçêo, Docker e Referência Técnica
 
 ## Key Features of nanobot:
 
@@ -31,9 +31,9 @@ Adições e melhorias feitas neste repositório sobre o projeto original (~4.400
 | Adiçêo | Detalhes | Linhas |
 |--------|----------|--------|
 | **README em PT-BR** | Instalaçêo, Quick Start, Troubleshooting, Skills, Docker, tudo em português | 1.068 |
-| **GitHub Pages** | [Arquitetura](https://inematds.github.io/nanobot/) · [Instalaçêo](https://inematds.github.io/nanobot/instalacao.html) · [Docker](https://inematds.github.io/nanobot/docker.html) | 2.858 |
+| **GitHub Pages** | [Arquitetura](https://linnoff88-dev.github.io/arckhe-/) · [Instalaçêo](https://linnoff88-dev.github.io/arckhe-/instalacao.html) · [Docker](https://linnoff88-dev.github.io/arckhe-/docker.html) | 2.858 |
 | **Guias Markdown** | `doc/GUIA_INSTALACAO.md` + `doc/GUIA_DOCKER.md` para leigos | 520 |
-| **Skill Remotion** | 35 regras + 3 exemplos TSX do [remotion-dev](https://github.com/remotion-dev/remotion) e [inematds/remotion-skills](https://github.com/inematds/remotion-skills) | — |
+| **Skill Remotion** | 35 regras + 3 exemplos TSX do [remotion-dev](https://github.com/remotion-dev/remotion) e [linnoff88-dev/remotion-skills](https://github.com/linnoff88-dev/remotion-skills) | — |
 | **Scripts auxiliares** | `start.sh` (ativa venv), `help.sh` (guia rápido), `diagnose.py` (diagnóstico) | — |
 | **Aliases .bashrc** | `nb` (ativa ambiente), `nbhelp` (guia rápido) | — |
 
@@ -87,7 +87,7 @@ apt install -y python3 python3-venv python3-pip git
 
 ```bash
 cd /root
-git clone https://github.com/inematds/nanobot.git
+git clone https://github.com/linnoff88-dev/nanobot.git
 cd nanobot
 ```
 
@@ -126,7 +126,7 @@ O `-e` significa "editável" — se fizer `git pull` depois, as mudanças valem 
 **Resumo em uma linha:**
 
 ```bash
-apt install -y python3 python3-venv git && cd /root && git clone https://github.com/inematds/nanobot.git && cd nanobot && python3 -m venv venv && source venv/bin/activate && pip install -e .
+apt install -y python3 python3-venv git && cd /root && git clone https://github.com/linnoff88-dev/nanobot.git && cd nanobot && python3 -m venv venv && source venv/bin/activate && pip install -e .
 ```
 
 ### Opçêo B: Docker
@@ -135,7 +135,7 @@ Com Docker, **você nêo precisa de venv, pip, nem ativar ambiente**. O containe
 
 ```bash
 # 1. Clonar o repositório
-git clone https://github.com/inematds/nanobot.git
+git clone https://github.com/linnoff88-dev/nanobot.git
 cd nanobot
 
 # 2. Construir e subir (leva 2-3 minutos na primeira vez)
@@ -498,7 +498,7 @@ Cada provider usa nomes diferentes. Verifique o nome exato na página do provide
 O repositório é público. Use HTTPS (nêo SSH):
 
 ```bash
-git clone https://github.com/inematds/nanobot.git
+git clone https://github.com/linnoff88-dev/nanobot.git
 ```
 
 SSH só funciona se você tiver uma chave SSH configurada no GitHub.
@@ -944,7 +944,7 @@ nanobot/skills/remotion/
 ```
 
 > Fonte: [github.com/remotion-dev/remotion](https://github.com/remotion-dev/remotion) (adaptado para formato nanobot)
-> Fork com exemplos: [github.com/inematds/remotion-skills](https://github.com/inematds/remotion-skills)
+> Fork com exemplos: [github.com/linnoff88-dev/remotion-skills](https://github.com/linnoff88-dev/remotion-skills)
 
 ### Como os skills funcionam
 

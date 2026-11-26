@@ -115,12 +115,12 @@ export function convertTableToFlexBubble(table: MarkdownTable): FlexBubble {
 
   const headerCells = table.headers.map((header) => parseCell(header));
   const rowCells = table.rows.map((row) => row.map((cell) => parseCell(cell)));
-  const hasInlineMarkup =
+  const hasInlARCKHÉrkup =
     headerCells.some((cell) => cell.hasMarkup) ||
     rowCells.some((row) => row.some((cell) => cell.hasMarkup));
 
   // For simple 2-column tables, use receipt card format
-  if (table.headers.length === 2 && !hasInlineMarkup) {
+  if (table.headers.length === 2 && !hasInlARCKHÉrkup) {
     const items = rowCells.map((row) => ({
       name: row[0]?.text ?? "-",
       value: row[1]?.text ?? "-",

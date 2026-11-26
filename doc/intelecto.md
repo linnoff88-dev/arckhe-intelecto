@@ -6,7 +6,7 @@
 >
 > **Owner**: uso pessoal (single owner)
 > **Location**: `/home/nmaldaner/projetos/intelecto/`
-> **Repo**: `github.com/inematds/intelecto`
+> **Repo**: `github.com/linnoff88-dev/intelecto`
 > **Reference repos**: Bundled in `reference-repos/` (openclaw, nanobot)
 > **Full analysis**: See `doc/relatorio-intelecto.md` (this repo)
 > **Status**: v0.1.0 shipped. All 5 workstreams complete. 35 files, 3,412 lines committed.
@@ -281,7 +281,7 @@ BUILD ORDER:
   Phase A (parallel): W1, W2-base, W3-identity, W4-channel can all start simultaneously
   Phase B (needs W1-W4): W4-agent-loop, W5
   Phase C (needs W1-W5): W6 — pyproject.toml, branded wizard, README, .gitignore
-  Phase D: Git init, commit, push to inematds/intelecto (private)
+  Phase D: Git init, commit, push to linnoff88-dev/intelecto (private)
 ```
 
 ---
@@ -1122,7 +1122,7 @@ Test runner: `pytest` with `pytest-asyncio` for async tests.
 
 ```bash
 # Clone the repo
-git clone git@github.com:inematds/intelecto.git
+git clone git@github.com:linnoff88-dev/intelecto.git
 cd intelecto
 
 # First-time setup + run (creates venv, installs deps, launches wizard)
