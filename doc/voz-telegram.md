@@ -1,13 +1,13 @@
 # INTELECTO — voz no Telegram (mandar e receber áudio)
 
-Data: 25/09/2026. Complementa a **Task 4.2** de [intelecto.md](intelecto.md). Ali a nota de voz é "salva em arquivo temporário; transcrição é feature futura". Este documento é essa feature.
+Data: 25/09/2026. Complementa a **Task 4.2** de [intelecto.md](intelecto.md). Ali a nota de voz é "salva em arquivo temporário; transcriçêo é feature futura". Este documento é essa feature.
 
-## Situação
+## Situaçêo
 
-- O INTELECTO ainda não tem canal Telegram rodando: `exemplo-jarvis/jarvis/channels/telegram.py` é **estrutural** (sem token e sem rede, por design).
-- Portanto, hoje **não há voz**. Abaixo estão o modo de uso e a implementação para quando o canal real existir.
+- O INTELECTO ainda nêo tem canal Telegram rodando: `exemplo-jarvis/jarvis/channels/telegram.py` é **estrutural** (sem token e sem rede, por design).
+- Portanto, hoje **nêo há voz**. Abaixo estêo o modo de uso e a implementaçêo para quando o canal real existir.
 - Referências que já funcionam no ecossistema:
-  - **openpcbotv2**: voz em produção, com Groq para transcrever e ElevenLabs para falar.
+  - **openpcbotv2**: voz em produçêo, com Groq para transcrever e ElevenLabs para falar.
   - **openpcbotv3**: [docs/VOZ-TELEGRAM.md](https://github.com/inematds/openpcbotv3/blob/main/docs/VOZ-TELEGRAM.md), com o plano de voz local via inemavox.
 
 ## 1. Como vai funcionar para quem usa
@@ -17,7 +17,7 @@ Data: 25/09/2026. Complementa a **Task 4.2** de [intelecto.md](intelecto.md). Al
 | Manda uma **nota de voz** | Transcreve, responde em **texto** (com "🎙 Você disse: …" no topo, para conferir) **e em voz** |
 | Manda **texto** | Responde em texto. Com `/voz sempre` ligado, também em voz |
 | `/voz` | Mostra o modo atual |
-| `/voz espelho` (padrão) | Voz só quando você mandou voz |
+| `/voz espelho` (padrêo) | Voz só quando você mandou voz |
 | `/voz sempre` | Toda resposta vem também em áudio |
 | `/voz off` | Nunca responde em áudio; continua entendendo a voz recebida |
 
@@ -32,14 +32,14 @@ Telegram (long-polling)
         → baixa (get_file) → ~/.intelecto/tmp/<id>.ogg
         → voice/stt.py  → texto
         → IncomingMessage(text=texto, media=[ogg], meta={"voice": True})
-  → agent/loop.py  (inalterado: não sabe que veio de voz)
+  → agent/loop.py  (inalterado: nêo sabe que veio de voz)
   → OutgoingMessage(text=…, meta={"speak": True|False})
   → channels/telegram.py
         send_message(texto)              ← sempre
         se speak: voice/tts.py → ogg → send_voice(reply_to=texto)
 ```
 
-O agente não muda. A voz é assunto do **canal**. Isso segue a regra do projeto: um subsistema novo entra implementando a interface, sem mexer no resto.
+O agente nêo muda. A voz é assunto do **canal**. Isso segue a regra do projeto: um subsistema novo entra implementando a interface, sem mexer no resto.
 
 ### Arquivos novos
 
@@ -80,7 +80,7 @@ async def _on_voice(update, context):
     try:
         text = await self.stt.transcribe(path)
     except Exception:
-        await msg.reply_text("Não consegui transcrever o áudio. Pode mandar de novo ou por texto?")
+        await msg.reply_text("Nêo consegui transcrever o áudio. Pode mandar de novo ou por texto?")
         return
     finally:
         path.unlink(missing_ok=True)
@@ -98,9 +98,9 @@ async def send(self, out: OutgoingMessage):
             log.warning("tts falhou: %s", e)   # texto já foi; nunca derruba a resposta
 ```
 
-A decisão `speak` sai de `/voz` (guardado em `~/.intelecto/config.json`, por chat) e de `meta["voice"]` da mensagem recebida.
+A decisêo `speak` sai de `/voz` (guardado em `~/.intelecto/config.json`, por chat) e de `meta["voice"]` da mensagem recebida.
 
-### Conversão para nota de voz
+### Conversêo para nota de voz
 
 O Telegram só mostra como **nota de voz** (a bolinha com a onda) um arquivo OGG/Opus. Qualquer outro formato vira um "arquivo de áudio".
 
@@ -112,13 +112,13 @@ ffmpeg -y -i in.mp3 -ac 1 -ar 48000 -c:a libopus -b:a 32k out.ogg
 
 | Provedor | STT | TTS | Custo | Quando |
 |---|---|---|---|---|
-| **Groq** (`whisper-large-v3-turbo`) | ✅ | — | Baixo, pago por uso | Padrão de STT: rápido e simples. É o que o openpcbotv2 usa |
+| **Groq** (`whisper-large-v3-turbo`) | ✅ | — | Baixo, pago por uso | Padrêo de STT: rápido e simples. É o que o openpcbotv2 usa |
 | **OpenAI** (`gpt-4o-mini-transcribe` / `gpt-4o-mini-tts`) | ✅ | ✅ | Pago por uso | Uma chave só para os dois lados |
 | **ElevenLabs** | — | ✅ | Por caractere | A voz mais natural |
 | **macOS `say` + ffmpeg** | — | ✅ | Grátis | Reserva offline no Mac (plataforma-alvo do INTELECTO) |
 | **inemavox** (`localhost:8010`) | ✅ | ✅ (`chatterbox`, voz `rachel`) | Grátis, usa a GPU | Na máquina Linux com GPU do ecossistema INEMA |
 
-A ordem é configurável. Padrão sugerido: STT = Groq → inemavox; TTS = ElevenLabs → OpenAI → `say`. A escolha e as chaves entram no **wizard** (`intelecto setup`), e as chaves vão para o `~/.intelecto/.secrets` (Fernet), como as demais.
+A ordem é configurável. Padrêo sugerido: STT = Groq → inemavox; TTS = ElevenLabs → OpenAI → `say`. A escolha e as chaves entram no **wizard** (`intelecto setup`), e as chaves vêo para o `~/.intelecto/.secrets` (Fernet), como as demais.
 
 Chamadas do inemavox, se for usado:
 
@@ -130,20 +130,20 @@ GET  /api/jobs/<id>                → status ;  /transcript  ou  /audio  quando
 
 ## 4. Segurança e limites
 
-- **Só voz de quem pode falar com o bot:** a mesma checagem de DM e allowlist do texto, **antes** de baixar o arquivo. Estranhos não gastam transcrição.
+- **Só voz de quem pode falar com o bot:** a mesma checagem de DM e allowlist do texto, **antes** de baixar o arquivo. Estranhos nêo gastam transcriçêo.
 - Teto de 5 minutos / 10 MB por áudio recebido. Acima disso, recusar com uma linha.
-- O arquivo temporário é apagado depois da transcrição, com ou sem sucesso.
-- A transcrição é **dado de entrada**, igual a texto digitado: passa pelo mesmo `security/safety.py` quando vira comando de ferramenta.
-- Registrar no `audit.log`: provedor, duração do áudio, latência e custo estimado. Não registrar o conteúdo.
+- O arquivo temporário é apagado depois da transcriçêo, com ou sem sucesso.
+- A transcriçêo é **dado de entrada**, igual a texto digitado: passa pelo mesmo `security/safety.py` quando vira comando de ferramenta.
+- Registrar no `audit.log`: provedor, duraçêo do áudio, latência e custo estimado. Nêo registrar o conteúdo.
 
 ## 5. Testes
 
 - `speakable.py`: markdown, links, emojis, valores, corte em 400 caracteres.
-- Fallback: um STT falso que lança exceção faz passar para o próximo, e um TTS falso que lança exceção deixa só o texto enviado.
-- Handler: um chat fora da allowlist não baixa o arquivo (mock do `get_file` não é chamado).
+- Fallback: um STT falso que lança exceçêo faz passar para o próximo, e um TTS falso que lança exceçêo deixa só o texto enviado.
+- Handler: um chat fora da allowlist nêo baixa o arquivo (mock do `get_file` nêo é chamado).
 - `/voz`: o modo persiste no config e sobrevive a um reinício.
 - Offline (como o `exemplo-jarvis`): provedores `Mock*` em `voice/` para os testes rodarem sem rede.
 
 ## 6. Onde entra no plano
 
-É uma extensão da Task 4.2, depois que o canal Telegram real existir. Acrescenta 2 dependências opcionais: `httpx` para chamar os provedores e o `ffmpeg` no sistema. Mantém o "sem frameworks inchados": nada de SDK pesado de voz, só chamadas REST.
+É uma extensêo da Task 4.2, depois que o canal Telegram real existir. Acrescenta 2 dependências opcionais: `httpx` para chamar os provedores e o `ffmpeg` no sistema. Mantém o "sem frameworks inchados": nada de SDK pesado de voz, só chamadas REST.

@@ -16,7 +16,7 @@
 
 ### 1. Soul.md Personality File
 
-**What it does**: Defina a personalidade, os valores e o estilo de comunicação da sua IA em um arquivo de texto simples. Como escrever uma ficha de personagem.
+**What it does**: Defina a personalidade, os valores e o estilo de comunicaçêo da sua IA em um arquivo de texto simples. Como escrever uma ficha de personagem.
 
 **Reference implementations**: OpenClaw, NanoBot, ZeroClaw, PicoClaw
 
@@ -28,7 +28,7 @@
 
 ### 2. Dynamic Behavior Rules
 
-**What it does**: Altere o comportamento da IA no meio da conversa. Sem necessidade de reinicialização. Ela se adapta imediatamente.
+**What it does**: Altere o comportamento da IA no meio da conversa. Sem necessidade de reinicializaçêo. Ela se adapta imediatamente.
 
 **Reference implementations**: Agent Zero, OpenClaw
 
@@ -37,11 +37,11 @@
 
 ---
 
-## Canais de Comunicação
+## Canais de Comunicaçêo
 
 ### 1. Telegram Bot
 
-**What it does**: Configuração mais fácil — apenas um token. Suporte a mídia rica, botões inline, compartilhamento de arquivos. Ótimo para equipes.
+**What it does**: Configuraçêo mais fácil — apenas um token. Suporte a mídia rica, botões inline, compartilhamento de arquivos. Ótimo para equipes.
 
 **Reference implementations**: OpenClaw, NanoBot, PicoClaw, ZeroClaw, IronClaw, TinyClaw, ClaudeClaw, Hermes
 
@@ -127,7 +127,7 @@
 
 ### 3. MCP Protocol
 
-**What it does**: Padrão universal para conectar IA a ferramentas externas. Um protocolo, milhares de integrações. O "USB" das ferramentas de IA.
+**What it does**: Padrêo universal para conectar IA a ferramentas externas. Um protocolo, milhares de integrações. O "USB" das ferramentas de IA.
 
 **Reference implementations**: OpenClaw, NanoBot, IronClaw, Agent Zero, ClaudeClaw, Hermes
 
@@ -153,7 +153,7 @@
 
 ### 5. Skills System
 
-**What it does**: Instale novas capacidades como aplicativos no celular. "Instalar skill de clima" ou "instalar skill do GitHub." Sem necessidade de codificação.
+**What it does**: Instale novas capacidades como aplicativos no celular. "Instalar skill de clima" ou "instalar skill do GitHub." Sem necessidade de codificaçêo.
 
 **Reference implementations**: OpenClaw, PicoClaw, NanoClaw, Agent Zero, TinyClaw, Hermes, ClaudeClaw
 
@@ -164,11 +164,11 @@
 
 ---
 
-## Segurança e Proteção
+## Segurança e Proteçêo
 
 ### 1. Encrypted Secret Store
 
-**What it does**: Chaves de API armazenadas com criptografia de nível militar (ChaCha20). Mesmo que alguém roube o arquivo, não conseguirá lê-lo.
+**What it does**: Chaves de API armazenadas com criptografia de nível militar (ChaCha20). Mesmo que alguém roube o arquivo, nêo conseguirá lê-lo.
 
 **Reference implementations**: ZeroClaw, IronClaw
 
@@ -187,7 +187,7 @@
 
 ### 3. Execution Approval Gates
 
-**What it does**: A IA deve pedir sua permissão antes de executar certos comandos. Três níveis: somente leitura, supervisionado, autonomia total.
+**What it does**: A IA deve pedir sua permissêo antes de executar certos comandos. Três níveis: somente leitura, supervisionado, autonomia total.
 
 **Reference implementations**: OpenClaw, ZeroClaw
 
@@ -198,7 +198,7 @@
 
 ### 4. Prompt Injection Defense
 
-**What it does**: Detecta e bloqueia tentativas de enganar sua IA com instruções ocultas em páginas web ou mensagens. Detecção de padrões em múltiplas camadas.
+**What it does**: Detecta e bloqueia tentativas de enganar sua IA com instruções ocultas em páginas web ou mensagens. Detecçêo de padrões em múltiplas camadas.
 
 **Reference implementations**: IronClaw, Hermes, ClaudeClaw
 
@@ -219,7 +219,7 @@
 
 ---
 
-## Automação e Agendamento
+## Automaçêo e Agendamento
 
 ### 1. Cron Scheduling
 
@@ -235,7 +235,7 @@
 
 ### 2. Heartbeat System
 
-**What it does**: A IA acorda a cada 30 minutos para verificar se algo precisa de atenção. Proativa, não apenas reativa.
+**What it does**: A IA acorda a cada 30 minutos para verificar se algo precisa de atençêo. Proativa, nêo apenas reativa.
 
 **Reference implementations**: OpenClaw, PicoClaw, NanoBot, IronClaw, ZeroClaw, Hermes
 

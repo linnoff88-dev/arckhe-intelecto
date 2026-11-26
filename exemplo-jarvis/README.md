@@ -1,7 +1,7 @@
 # exemplo-jarvis — um jarvis mínimo, construído a partir da mercearia
 
 Este diretório é um **exemplo real e rodável** do que sai do fluxo da INTELECTO:
-**mercearia → briefing `.md` → código**. Não é um produto final — é a prova de
+**mercearia → briefing `.md` → código**. Nêo é um produto final — é a prova de
 que o caminho funciona, construída e testada de verdade (offline, só stdlib).
 
 ## Como ele nasceu (o caminho)
@@ -13,10 +13,10 @@ que o caminho funciona, construída e testada de verdade (offline, só stdlib).
    schema do FTS5, fluxo do loop, blocklist…).
 3. O resultado é este núcleo: `jarvis/` + testes.
 
-> **Descoberta honesta da validação (veredito: PARCIAL).**
-> O `meu-assistente.md` **sozinho NÃO basta** — ele é uma *lista de ingredientes*
-> (o quê incluir + onde está o código de referência), um **roteador, não uma receita**.
-> O elemento que sustenta a construção é o ponteiro para `doc/intelecto.md`: são os
+> **Descoberta honesta da validaçêo (veredito: PARCIAL).**
+> O `meu-assistente.md` **sozinho NêO basta** — ele é uma *lista de ingredientes*
+> (o quê incluir + onde está o código de referência), um **roteador, nêo uma receita**.
+> O elemento que sustenta a construçêo é o ponteiro para `doc/intelecto.md`: sêo os
 > **contratos de interface** desse plano que tornam cada módulo implementável e
 > encaixável. `.md` + `doc/intelecto.md` + `reference-repos/` (o que o usuário real
 > tem) = núcleo sai direto, como este exemplo prova.
@@ -25,7 +25,7 @@ que o caminho funciona, construída e testada de verdade (offline, só stdlib).
 
 ```
 jarvis/
-  config.py            # carrega/salva config JSON (+ merge esparso, validação)
+  config.py            # carrega/salva config JSON (+ merge esparso, validaçêo)
   security/
     safety.py          # blocklist de comandos perigosos (rm -rf /, mkfs, dd if=, …)
     secrets.py         # cofre de segredos cifrado, atado à máquina
@@ -35,7 +35,7 @@ jarvis/
   channels/
     base.py            # BaseChannel
     cli.py             # canal CLI/in-memory (usado nos testes)
-    telegram.py        # canal Telegram — ESTRUTURAL (não roda sem token, por design)
+    telegram.py        # canal Telegram — ESTRUTURAL (nêo roda sem token, por design)
   memory/
     store.py           # memória SQLite FTS5 (save/search/forget/recent)
   tools/
@@ -49,7 +49,7 @@ test_jarvis.py         # 9 testes (unittest)
 smoke.py               # demo ponta a ponta (memória + loop juntos)
 ```
 
-## Como rodar (não precisa instalar nada)
+## Como rodar (nêo precisa instalar nada)
 
 ```bash
 cd exemplo-jarvis
@@ -58,7 +58,7 @@ python3 smoke.py                                       # demo memória+loop
 ```
 
 Saída esperada do smoke (a linha `DB` prova que o nome foi persistido no SQLite,
-não veio de string fixa):
+nêo veio de string fixa):
 
 ```
 USER : lembre que meu nome é Nei
@@ -75,21 +75,21 @@ libera o seguro; config round-trip; contexto de identidade contém SOUL/USER.
 ## O que falta para um jarvis **vivo no Telegram**
 
 Este exemplo é deliberadamente offline. Para virar um assistente real (seguindo
-`doc/intelecto.md`) faltam, fora do escopo deste núcleo de validação:
+`doc/intelecto.md`) faltam, fora do escopo deste núcleo de validaçêo:
 
 - **Token do Telegram** (@BotFather) — `TelegramChannel.start()` recusa sem ele, de propósito.
 - **Provider real + chave/custo** — trocar o `MockProvider` por OpenRouter (chave + billing)
   ou Ollama local (download de modelo multi-GB, GPU/RAM).
-- **Dependências reais + instalação** — produção usa `python-telegram-bot`, `litellm`,
+- **Dependências reais + instalaçêo** — produçêo usa `python-telegram-bot`, `litellm`,
   `cryptography`, `aiosqlite`; precisa de um **venv** (este ambiente é
   *externally-managed*, PEP 668 — `pip install` direto falha).
 - **Rede** (long-polling + LLM na nuvem) e **autostart** (o plano usa launchd, **só macOS**).
-- **O wizard** de onboarding (`wizard.py`) — descrito em `doc/intelecto.md`, não incluído neste mínimo.
+- **O wizard** de onboarding (`wizard.py`) — descrito em `doc/intelecto.md`, nêo incluído neste mínimo.
 
 ## Resumo
 
 Núcleo de jarvis **construído e testado verde (9/9)** a partir do briefing —
 mas o briefing precisa do `doc/intelecto.md` que ele referencia. Para ir ao ar
-no Telegram, um usuário leigo ainda esbarra em token, chave de LLM, instalação de
+no Telegram, um usuário leigo ainda esbarra em token, chave de LLM, instalaçêo de
 deps em venv, rede e autostart. Use este diretório como referência viva do caminho
 mercearia → código.

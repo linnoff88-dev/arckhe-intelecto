@@ -4,7 +4,7 @@
   <p>
     <img src="https://img.shields.io/badge/python-≥3.11-blue" alt="Python">
     <img src="https://img.shields.io/badge/license-MIT-green" alt="License">
-    <a href="https://inematds.github.io/nanobot/"><img src="https://img.shields.io/badge/📖_Documentação_Completa-GitHub_Pages-00d4ff?style=for-the-badge&logo=github" alt="Docs"></a>
+    <a href="https://inematds.github.io/nanobot/"><img src="https://img.shields.io/badge/📖_Documentaçêo_Completa-GitHub_Pages-00d4ff?style=for-the-badge&logo=github" alt="Docs"></a>
   </p>
 </div>
 
@@ -12,7 +12,7 @@
 
 ⚡️ Delivers core agent functionality in just **~4,000** lines of code.
 
-> **📖 [Documentação completa no GitHub Pages](https://inematds.github.io/nanobot/)** — Arquitetura, Guia de Instalação, Docker e Referência Técnica
+> **📖 [Documentaçêo completa no GitHub Pages](https://inematds.github.io/nanobot/)** — Arquitetura, Guia de Instalaçêo, Docker e Referência Técnica
 
 ## Key Features of nanobot:
 
@@ -26,12 +26,12 @@
 
 ## 🆕 O que este fork inclui
 
-Adições e melhorias feitas neste repositório sobre o projeto original (~4.400 linhas de documentação adicionadas):
+Adições e melhorias feitas neste repositório sobre o projeto original (~4.400 linhas de documentaçêo adicionadas):
 
-| Adição | Detalhes | Linhas |
+| Adiçêo | Detalhes | Linhas |
 |--------|----------|--------|
-| **README em PT-BR** | Instalação, Quick Start, Troubleshooting, Skills, Docker, tudo em português | 1.068 |
-| **GitHub Pages** | [Arquitetura](https://inematds.github.io/nanobot/) · [Instalação](https://inematds.github.io/nanobot/instalacao.html) · [Docker](https://inematds.github.io/nanobot/docker.html) | 2.858 |
+| **README em PT-BR** | Instalaçêo, Quick Start, Troubleshooting, Skills, Docker, tudo em português | 1.068 |
+| **GitHub Pages** | [Arquitetura](https://inematds.github.io/nanobot/) · [Instalaçêo](https://inematds.github.io/nanobot/instalacao.html) · [Docker](https://inematds.github.io/nanobot/docker.html) | 2.858 |
 | **Guias Markdown** | `doc/GUIA_INSTALACAO.md` + `doc/GUIA_DOCKER.md` para leigos | 520 |
 | **Skill Remotion** | 35 regras + 3 exemplos TSX do [remotion-dev](https://github.com/remotion-dev/remotion) e [inematds/remotion-skills](https://github.com/inematds/remotion-skills) | — |
 | **Scripts auxiliares** | `start.sh` (ativa venv), `help.sh` (guia rápido), `diagnose.py` (diagnóstico) | — |
@@ -70,7 +70,7 @@ Adições e melhorias feitas neste repositório sobre o projeto original (~4.400
 
 Escolha entre **VPS direto** ou **Docker**. Ambos usam o mesmo repositório.
 
-### Opção A: VPS Direto (recomendado)
+### Opçêo A: VPS Direto (recomendado)
 
 **1. Atualizar o sistema e instalar ferramentas:**
 
@@ -80,7 +80,7 @@ apt install -y python3 python3-venv python3-pip git
 ```
 
 - `python3` — linguagem que o nanobot usa
-- `python3-venv` — permite criar ambientes virtuais (o Ubuntu 24.04 não traz por padrão)
+- `python3-venv` — permite criar ambientes virtuais (o Ubuntu 24.04 nêo traz por padrêo)
 - `git` — para baixar o código do GitHub
 
 **2. Clonar o repositório:**
@@ -111,7 +111,7 @@ O prompt muda para `(venv) root@servidor:~/nanobot#` indicando que está ativo.
 > [!IMPORTANT]
 > **O que é o `source`?** Quando você roda um script normal (`./start.sh`), ele abre
 > um terminal temporário, executa lá dentro, e fecha — as mudanças morrem junto.
-> Com `source`, os comandos rodam **no seu terminal atual**, então o venv fica ativo pra você usar.
+> Com `source`, os comandos rodam **no seu terminal atual**, entêo o venv fica ativo pra você usar.
 > Toda vez que abrir um novo terminal SSH, precisa rodar `source` de novo (ou usar o atalho `nb`).
 
 **5. Instalar o nanobot e dependências:**
@@ -129,9 +129,9 @@ O `-e` significa "editável" — se fizer `git pull` depois, as mudanças valem 
 apt install -y python3 python3-venv git && cd /root && git clone https://github.com/inematds/nanobot.git && cd nanobot && python3 -m venv venv && source venv/bin/activate && pip install -e .
 ```
 
-### Opção B: Docker
+### Opçêo B: Docker
 
-Com Docker, **você não precisa de venv, pip, nem ativar ambiente**. O container faz tudo isolado.
+Com Docker, **você nêo precisa de venv, pip, nem ativar ambiente**. O container faz tudo isolado.
 
 ```bash
 # 1. Clonar o repositório
@@ -155,7 +155,7 @@ O que acontece por dentro:
 
 > [!TIP]
 > **Vantagem do Docker:** o container reinicia sozinho se o servidor reiniciar
-> (`restart: unless-stopped`). Não precisa de systemd nem de venv.
+> (`restart: unless-stopped`). Nêo precisa de systemd nem de venv.
 
 > [!NOTE]
 > Depois de construir a imagem, **pode apagar o diretório clonado** se quiser.
@@ -199,7 +199,7 @@ nanobot onboard
 docker compose exec nanobot nanobot onboard
 ```
 
-Isso cria a pasta `~/.nanobot/` com a configuração padrão e o workspace do agente.
+Isso cria a pasta `~/.nanobot/` com a configuraçêo padrêo e o workspace do agente.
 
 ### Passo 2: Configurar atalhos (opcional, recomendado)
 
@@ -220,7 +220,7 @@ Isso cria dois atalhos que funcionam toda vez que você entrar via SSH:
 
 > [!TIP]
 > **O que é o `.bashrc`?** É um arquivo que o Linux lê automaticamente toda vez que
-> você abre um terminal ou entra via SSH. É como uma "lista de preparação automática".
+> você abre um terminal ou entra via SSH. É como uma "lista de preparaçêo automática".
 >
 > **O que é um `alias`?** É um apelido para um comando longo. Em vez de digitar
 > `cd /root/nanobot && source venv/bin/activate`, você digita só `nb`.
@@ -241,13 +241,13 @@ Também existem dois scripts na raiz do projeto:
 > | Diretório | O que é | Exemplo |
 > |-----------|---------|---------|
 > | `~/nanobot/` | **Código fonte** (repositório git) | `~/nanobot/nanobot/`, `~/nanobot/README.md` |
-> | `~/.nanobot/` | **Dados e configuração** (pasta oculta) | `~/.nanobot/config.json`, `~/.nanobot/workspace/` |
+> | `~/.nanobot/` | **Dados e configuraçêo** (pasta oculta) | `~/.nanobot/config.json`, `~/.nanobot/workspace/` |
 >
-> O arquivo de configuração fica em **`~/.nanobot/config.json`** (com ponto!).
-> Se você editar `~/nanobot/config.json` (sem ponto), o nanobot **não vai encontrar**.
+> O arquivo de configuraçêo fica em **`~/.nanobot/config.json`** (com ponto!).
+> Se você editar `~/nanobot/config.json` (sem ponto), o nanobot **nêo vai encontrar**.
 
 ```bash
-# Criar o diretório de dados (se não existir)
+# Criar o diretório de dados (se nêo existir)
 mkdir -p ~/.nanobot
 
 # Copiar o exemplo como ponto de partida
@@ -406,14 +406,14 @@ That's it! You have a working AI assistant.
 Toda vez que entrar via SSH, primeiro ative o ambiente:
 
 ```bash
-# Opção 1: atalho (se configurou no passo 2)
+# Opçêo 1: atalho (se configurou no passo 2)
 nb
 
-# Opção 2: usando o script
+# Opçêo 2: usando o script
 cd /root/nanobot
 source start.sh
 
-# Opção 3: comando completo
+# Opçêo 3: comando completo
 cd /root/nanobot && source venv/bin/activate
 ```
 
@@ -421,7 +421,7 @@ cd /root/nanobot && source venv/bin/activate
 
 | O que quer fazer          | Comando (systemd) | Comando (manual) |
 |---------------------------|-------------------|------------------|
-| Ver configuração          | `nanobot status` | `nanobot status` |
+| Ver configuraçêo          | `nanobot status` | `nanobot status` |
 | Ver se está rodando       | `systemctl status nanobot` | `ps aux \| grep 'nanobot gateway'` |
 | Iniciar                   | `systemctl start nanobot` | `nanobot gateway` |
 | Parar                     | `systemctl stop nanobot` | `pkill -f 'nanobot gateway'` |
@@ -448,7 +448,7 @@ systemctl restart nanobot
 # Verificar se o config está no lugar certo
 cat ~/.nanobot/config.json
 
-# Se mostrar keys vazias ou arquivo não encontrado:
+# Se mostrar keys vazias ou arquivo nêo encontrado:
 cp ~/nanobot/config.example.json ~/.nanobot/config.json
 nano ~/.nanobot/config.json   # Adicionar sua API key
 ```
@@ -482,7 +482,7 @@ pip install -e .
 </details>
 
 <details>
-<summary><b>Modelo não encontrado / erro de modelo</b></summary>
+<summary><b>Modelo nêo encontrado / erro de modelo</b></summary>
 
 Cada provider usa nomes diferentes. Verifique o nome exato na página do provider:
 
@@ -495,7 +495,7 @@ Cada provider usa nomes diferentes. Verifique o nome exato na página do provide
 <details>
 <summary><b>Git clone dá "Permission denied"</b></summary>
 
-O repositório é público. Use HTTPS (não SSH):
+O repositório é público. Use HTTPS (nêo SSH):
 
 ```bash
 git clone https://github.com/inematds/nanobot.git
@@ -573,7 +573,7 @@ Talk to your nanobot through Telegram, Discord, WhatsApp, or Feishu — anytime,
 
 **3. Configurar**
 
-Edite `~/.nanobot/config.json` e adicione/atualize a seção `channels`:
+Edite `~/.nanobot/config.json` e adicione/atualize a seçêo `channels`:
 
 ```json
 {
@@ -660,7 +660,7 @@ nanobot gateway
 
 Requer **Node.js ≥18** instalado no servidor.
 
-**1. Instalar Node.js (se não tiver)**
+**1. Instalar Node.js (se nêo tiver)**
 
 ```bash
 curl -fsSL https://deb.nodesource.com/setup_20.x | bash -
@@ -687,7 +687,7 @@ Um QR code vai aparecer no terminal. No celular:
 
 **4. Configurar**
 
-Edite `~/.nanobot/config.json` e adicione a seção WhatsApp:
+Edite `~/.nanobot/config.json` e adicione a seçêo WhatsApp:
 
 ```json
 {
@@ -883,7 +883,7 @@ That's it! Environment variables, model prefixing, config matching, and `nanobot
 ### Security
 
 > [!IMPORTANT]
-> **Breaking changes:** `restrictToWorkspace` agora é `true` por padrão, `allowFrom` vazio agora **nega todos**, e o gateway escuta em `127.0.0.1`. Veja [SECURITY.md](./SECURITY.md) para detalhes.
+> **Breaking changes:** `restrictToWorkspace` agora é `true` por padrêo, `allowFrom` vazio agora **nega todos**, e o gateway escuta em `127.0.0.1`. Veja [SECURITY.md](./SECURITY.md) para detalhes.
 
 | Option | Default | Description |
 |--------|---------|-------------|
@@ -892,7 +892,7 @@ That's it! Environment variables, model prefixing, config matching, and `nanobot
 | `gateway.host` | `127.0.0.1` | Endereço de bind. Use reverse proxy para acesso remoto. |
 
 ```bash
-# Verificar configuração de segurança
+# Verificar configuraçêo de segurança
 nanobot security-check
 ```
 
@@ -900,17 +900,17 @@ nanobot security-check
 ## 🧩 Skills (Habilidades do Agente)
 
 O nanobot vem com **skills** — pacotes de conhecimento que o agente carrega conforme necessário.
-Cada skill é uma pasta com um `SKILL.md` (descrição + regras) e opcionalmente scripts e exemplos de código.
+Cada skill é uma pasta com um `SKILL.md` (descriçêo + regras) e opcionalmente scripts e exemplos de código.
 
 ### Skills incluídos
 
-| Skill | Descrição | Requer |
+| Skill | Descriçêo | Requer |
 |-------|-----------|--------|
-| **remotion** | Criação de vídeos em React — animações, 3D, áudio, charts, captions, transitions. 35 regras + 3 exemplos de código | `npx` |
-| **agent-browser** | Automação de browser — navegar sites, preencher forms, screenshots, extrair dados | `agent-browser` |
-| **github** | Interação com GitHub via `gh` CLI — issues, PRs, CI runs | `gh` |
+| **remotion** | Criaçêo de vídeos em React — animações, 3D, áudio, charts, captions, transitions. 35 regras + 3 exemplos de código | `npx` |
+| **agent-browser** | Automaçêo de browser — navegar sites, preencher forms, screenshots, extrair dados | `agent-browser` |
+| **github** | Interaçêo com GitHub via `gh` CLI — issues, PRs, CI runs | `gh` |
 | **summarize** | Resumir/transcrever URLs, podcasts, vídeos do YouTube | `summarize` |
-| **weather** | Clima e previsão do tempo (sem API key) | — |
+| **weather** | Clima e previsêo do tempo (sem API key) | — |
 | **tmux** | Controle remoto de sessões tmux | `tmux` |
 | **cron** | Agendar lembretes e tarefas recorrentes | — |
 | **skill-creator** | Criar ou atualizar skills do agente | — |
@@ -924,14 +924,14 @@ Inclui:
 - **3 exemplos de código** prontos em TypeScript/React:
   - `charts-bar-chart.tsx` — gráfico de barras animado com spring physics
   - `text-animations-typewriter.tsx` — efeito typewriter com cursor piscando
-  - `text-animations-word-highlight.tsx` — destaque de palavra com animação wipe
+  - `text-animations-word-highlight.tsx` — destaque de palavra com animaçêo wipe
 
 ```
 nanobot/skills/remotion/
 ├── SKILL.md                              ← Índice e referência rápida
 ├── rules/                                ← 35 regras detalhadas
-│   ├── animations.md, timing.md          #   Animações e interpolação
-│   ├── audio.md, audio-visualization.md  #   Áudio e visualização
+│   ├── animations.md, timing.md          #   Animações e interpolaçêo
+│   ├── audio.md, audio-visualization.md  #   Áudio e visualizaçêo
 │   ├── 3d.md, charts.md, lottie.md       #   Conteúdo visual
 │   ├── subtitles.md, display-captions.md #   Legendas
 │   ├── transitions.md, sequencing.md     #   Transições e sequenciamento
@@ -950,7 +950,7 @@ nanobot/skills/remotion/
 
 1. O agente lê o `SKILL.md` para entender quando usar o skill
 2. Conforme a conversa, carrega regras específicas (ex: `rules/audio.md` quando o assunto é áudio)
-3. Skills com `requires` verificam se as ferramentas necessárias estão instaladas
+3. Skills com `requires` verificam se as ferramentas necessárias estêo instaladas
 4. Para criar seus próprios skills, use o skill `skill-creator`
 
 ## CLI Reference
@@ -997,7 +997,7 @@ docker compose up -d
 # 2. Inicializar config (primeira vez)
 docker compose exec nanobot nanobot onboard
 
-# 3. Colocar sua configuração
+# 3. Colocar sua configuraçêo
 cat > /tmp/nanobot-config.json << 'EOF'
 {
   "providers": {
@@ -1049,8 +1049,8 @@ docker run -v ~/.nanobot:/home/nanobot/.nanobot -p 127.0.0.1:18790:18790 --resta
 
 | | VPS Direto | Docker |
 |--|-----------|--------|
-| Precisa de venv? | Sim | Não |
-| Precisa ativar ambiente? | Sim (`source`) | Não |
+| Precisa de venv? | Sim | Nêo |
+| Precisa ativar ambiente? | Sim (`source`) | Nêo |
 | Reinicia sozinho? | Sim (com systemd) | Sim |
 | Limites de recurso | Sem limite | 2GB RAM, 2 CPUs |
 | Segurança | Root direto | Usuário sem privilégios |
@@ -1066,7 +1066,7 @@ docker run -v ~/.nanobot:/home/nanobot/.nanobot -p 127.0.0.1:18790:18790 --resta
 │   │   ├── providers/          #   🤖 LLM providers (OpenRouter, Anthropic, etc.)
 │   │   ├── skills/             #   🧩 Skills do agente
 │   │   │   ├── remotion/       #     🎬 Vídeo em React (35 regras + exemplos)
-│   │   │   ├── agent-browser/  #     🌐 Automação de browser
+│   │   │   ├── agent-browser/  #     🌐 Automaçêo de browser
 │   │   │   ├── github/         #     🐙 GitHub CLI
 │   │   │   ├── summarize/      #     📝 Resumir URLs e vídeos
 │   │   │   ├── weather/        #     🌤️ Clima
@@ -1080,17 +1080,17 @@ docker run -v ~/.nanobot:/home/nanobot/.nanobot -p 127.0.0.1:18790:18790 --resta
 │   │   ├── config/             #   ⚙️ Configuration
 │   │   └── cli/                #   🖥️ Commands
 │   ├── bridge/                 ← Bridge WhatsApp (Node.js)
-│   ├── doc/                    ← Documentação
+│   ├── doc/                    ← Documentaçêo
 │   │   ├── GUIA_INSTALACAO.md  #   Guia completo para leigos
 │   │   └── GUIA_DOCKER.md      #   Guia completo Docker
-│   ├── venv/                   ← Ambiente virtual Python (criado na instalação)
+│   ├── venv/                   ← Ambiente virtual Python (criado na instalaçêo)
 │   ├── start.sh                ← Script: ativa o venv (usar com source)
 │   ├── help.sh                 ← Script: mostra guia rápido de comandos
 │   ├── pyproject.toml          ← Dependências do projeto
-│   └── config.example.json     ← Exemplo de configuração
+│   └── config.example.json     ← Exemplo de configuraçêo
 │
 └── .nanobot/                   ← DADOS DE RUNTIME (criado pelo onboard)
-    ├── config.json             ← Configuração real (chaves, modelo, canais)
+    ├── config.json             ← Configuraçêo real (chaves, modelo, canais)
     ├── gateway.log             ← Log do servidor
     ├── sessions/               ← Histórico de conversas
     ├── cron/                   ← Tarefas agendadas
@@ -1098,12 +1098,12 @@ docker run -v ~/.nanobot:/home/nanobot/.nanobot -p 127.0.0.1:18790:18790 --resta
 ```
 
 > [!CAUTION]
-> Existem **DOIS** diretórios parecidos. O nanobot lê a configuração de `~/.nanobot/config.json`
+> Existem **DOIS** diretórios parecidos. O nanobot lê a configuraçêo de `~/.nanobot/config.json`
 > (com ponto). O arquivo `~/nanobot/config.example.json` (sem ponto) é apenas um exemplo.
 
 ## 🔗 Créditos
 
-Este projeto é um fork de [HKUDS/nanobot](https://github.com/HKUDS/nanobot), com adições de documentação, skills e ferramentas auxiliares.
+Este projeto é um fork de [HKUDS/nanobot](https://github.com/HKUDS/nanobot), com adições de documentaçêo, skills e ferramentas auxiliares.
 
 <p align="center">
   <sub>nanobot is for educational, research, and technical exchange purposes only</sub>

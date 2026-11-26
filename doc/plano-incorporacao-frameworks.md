@@ -18,22 +18,22 @@ Escopo de idioma: **somente PT**. O gêmeo EN `framework-comparison.html` fica c
 
 | Fonte | Repo / curso | Natureza | Vendorizado? |
 |---|---|---|---|
-| **ClaudeClaw** | `earlyaidopters/claudeclaw-os` (TS/Py) | código real | **Não** (licença commercial/source-available) → upstream `github.com/earlyaidopters/claudeclaw-os` |
-| **Hermes** | Nous Research `hermes-agent`; cursos `hermes21c`, `hermesagent` | conceitos (curso autoral) | Não — aponta upstream + cursos |
-| **AIOS** | AGI Research/Rutgers `agiresearch/AIOS`+`Cerebrum`; curso `aiosagi` | conceitos (curso autoral) | Não — aponta upstream + curso |
+| **ClaudeClaw** | `earlyaidopters/claudeclaw-os` (TS/Py) | código real | **Nêo** (licença commercial/source-available) → upstream `github.com/earlyaidopters/claudeclaw-os` |
+| **Hermes** | Nous Research `hermes-agent`; cursos `hermes21c`, `hermesagent` | conceitos (curso autoral) | Nêo — aponta upstream + cursos |
+| **AIOS** | AGI Research/Rutgers `agiresearch/AIOS`+`Cerebrum`; curso `aiosagi` | conceitos (curso autoral) | Nêo — aponta upstream + curso |
 
-Regra: **não fabricar números/specs**. Cada item vem do harvest real (ver `doc/` e os repos).
+Regra: **nêo fabricar números/specs**. Cada item vem do harvest real (ver `doc/` e os repos).
 
-## Decisão de arquitetura (abordagem C)
+## Decisêo de arquitetura (abordagem C)
 
 A mercearia/gerador deixa de ser HTML hardcoded e passa a um **catálogo JS único**
 (`doc/framework-data.js`), fonte de verdade que renderiza: (a) cards de marca,
-(b) item-cards por corredor, (c) a matriz de comparação, e que alimenta (d) o
+(b) item-cards por corredor, (c) a matriz de comparaçêo, e que alimenta (d) o
 `exportCart()`. O `guia-funcionalidades.html` (doc de referência, baixa rotatividade)
 recebe adições **pontuais na unha** (itens nos corredores + 3 arquiteturas novas).
 
 Motivo: adicionar ~40 itens + matriz exige dado estruturado; um catálogo elimina o
-risco "editar em dois lugares" e habilita a matriz de comparação.
+risco "editar em dois lugares" e habilita a matriz de comparaçêo.
 
 ### Modelo de dados — `doc/framework-data.js`
 
@@ -47,19 +47,19 @@ const FRAMEWORKS = [
 
 const ITEMS = [
   { name:'Multi-Agent War Room', categoria:'communication',
-    desc:'Sala de reunião com seu time de agentes...', sources:['claudeclaw'] },
+    desc:'Sala de reuniêo com seu time de agentes...', sources:['claudeclaw'] },
   // ~40 itens novos + os ~54 existentes migrados
 ];
 
-const ATTRS = [   // eixos da matriz de comparação
+const ATTRS = [   // eixos da matriz de comparaçêo
   { id:'multi-agente-vivo', label:'War Room multi-agente ao vivo',
     valores:{ openclaw:'parcial', claudeclaw:'sim', hermes:'sub-agentes', aios:'scheduler', ... } },
   // ~12-15 eixos de alto sinal
 ];
 ```
 
-Renderização: funções `renderBrands()`, `renderAisles()`, `renderMatrix()` no load;
-`exportCart()` lê a seleção (set de `item.name`) e monta o markdown a partir de `ITEMS`/`FRAMEWORKS`.
+Renderizaçêo: funções `renderBrands()`, `renderAisles()`, `renderMatrix()` no load;
+`exportCart()` lê a seleçêo (set de `item.name`) e monta o markdown a partir de `ITEMS`/`FRAMEWORKS`.
 
 ## Mudanças por sistema
 
@@ -70,40 +70,40 @@ Renderização: funções `renderBrands()`, `renderAisles()`, `renderMatrix()` n
   - ClaudeClaw (~15): War Room (texto+voz), Hive Mind 3D, Mission Control, Acceptance Checks, Live Video Avatar, Exfiltration Guard, Hot-Reload Kill Switches, War Room Tool Policy, Memória 5-camadas c/ decaimento, Memory Hygiene & Sharing, Normalized Provider Engine (ACP), OAuth Health Monitor, Smart Model Routing, Cross-Agent Hive Log, Per-Agent Telegram Bots, Auto-Registered Skill Commands.
   - Hermes (~15): Autonomous Skill Generation, agentskills.io Portable Skills, Reflect-Step Memory Curation, Honcho User Modeling, Unified Message Gateway, Toggleable Toolsets, Tool Gateway (@hermes.tool), Build-Your-Own MCP, Multi-Brain Model Routing, Northstar Goal Function, Skill Composition/State Machines, Egress Allowlist + Sandbox, Local-First Data Map, Multi-Backend Deploy (7), Request Trace, Declarative config.yaml, Computer-Use Actions.
   - AIOS (~12): Agent-as-OS-Process Scheduling, LLM Kernel + Syscalls, Context Switch (snapshot/restore), Kernel+SDK Separation, Multi-LLM Core Routing, Agent Hub, Semantic FS (LSFS), Agentic Memory (A-MEM), Computer-Use via VM (LiteCUA), Framework Adapter Layer, Memory vs Storage, Multi-Agent Fan-out/Fan-in.
-- Deduplicar contra os 54 itens existentes (não duplicar p.ex. SQLite FTS5, MCP, heartbeat, sub-agentes — adicionar `source` quando já existir).
-- **Matriz de comparação** nova: ~12-15 eixos × frameworks (ver `ATTRS`).
+- Deduplicar contra os 54 itens existentes (nêo duplicar p.ex. SQLite FTS5, MCP, heartbeat, sub-agentes — adicionar `source` quando já existir).
+- **Matriz de comparaçêo** nova: ~12-15 eixos × frameworks (ver `ATTRS`).
 
 ### 2. Menus (`guia-funcionalidades.html`)
 - Itens novos refletidos nos 8 corredores (subset curado dos acima).
-- **6 → 9 arquiteturas** na seção "As Arquiteturas em Detalhe":
-  - **ClaudeClaw** — "Enxame Local Multi-Agente + Hive Bus" (badge CC, N agentes-bot na mesma máquina/DB, delegam via `@agente:`, War Room ao vivo, barramento `hive_mind` = memória+visual 3D; malha de contenção: kill-switches + tool-policy default-deny + exfiltration guard).
+- **6 → 9 arquiteturas** na seçêo "As Arquiteturas em Detalhe":
+  - **ClaudeClaw** — "Enxame Local Multi-Agente + Hive Bus" (badge CC, N agentes-bot na mesma máquina/DB, delegam via `@agente:`, War Room ao vivo, barramento `hive_mind` = memória+visual 3D; malha de contençêo: kill-switches + tool-policy default-deny + exfiltration guard).
   - **Hermes** — "Reflective Loop c/ Memória Auto-Curada + Skills Autônomas" (perceive→act→reflect→save; reflect usa modelo barato pra curar memória e detectar workflows repetidos → skills auto-geradas; model-agnostic por papel).
   - **AIOS** — "Agente-como-Processo-de-SO / Kernel LLM" (LLM embutida no kernel; agentes escalonados (FIFO/Round-Robin); context switch snapshot/restore; syscalls auditáveis; SDK Cerebrum separado; LangChain/AutoGen/CrewAI rodam EM CIMA).
 - Atualizar o índice/nav do topo (badges, âncoras `#arch-claudeclaw`, `#arch-hermes`, `#arch-aios`).
 
 ### 3. Gerador (`exportCart()`)
-- Lê de `FRAMEWORKS`/`ITEMS` (não mais do DOM cru).
-- Aponta os repos de referência certos por item: ClaudeClaw → upstream `github.com/earlyaidopters/claudeclaw-os` (não vendorizado — licença commercial), Hermes → `github.com/NousResearch/hermes-agent` + curso, AIOS → `github.com/agiresearch/AIOS` + curso.
+- Lê de `FRAMEWORKS`/`ITEMS` (nêo mais do DOM cru).
+- Aponta os repos de referência certos por item: ClaudeClaw → upstream `github.com/earlyaidopters/claudeclaw-os` (nêo vendorizado — licença commercial), Hermes → `github.com/NousResearch/hermes-agent` + curso, AIOS → `github.com/agiresearch/AIOS` + curso.
 - "Implementation Notes for Claude Code" enriquecidas (princípios + ponteiro a `doc/intelecto.md`).
 - **Corrigir bug de nome**: padronizar o arquivo gerado (`meu-assistente.md`) e bater com `como-construir.html` (que oscila entre `my-framework-ingredients.md` e `meu-assistente.md`).
 
 ### 4. Melhorar explicações ("a página")
 - Reescrever as descrições de cada framework p/ baterem com o harvest real.
-- Expandir o explicador de conceitos (Gateway/Sandbox/Tools/Memória) com os conceitos novos: enxame multi-agente, reflective loop, agente-como-processo, memória auto-curada, defesa anti-injeção.
+- Expandir o explicador de conceitos (Gateway/Sandbox/Tools/Memória) com os conceitos novos: enxame multi-agente, reflective loop, agente-como-processo, memória auto-curada, defesa anti-injeçêo.
 - **Corrigir inconsistência Docker × sem-Docker** entre README/CLAUDE.md (no-Docker) e os guias HTML (Docker first-class) — texto único e claro.
-- Glossário curto dos novos eixos de comparação.
+- Glossário curto dos novos eixos de comparaçêo.
 
-### 5. Ponto 6 — links mortos do curso (correção mínima)
-- `curso/trilha1` linka `../trilha2/` e `../trilha3/` que não existem (404).
+### 5. Ponto 6 — links mortos do curso (correçêo mínima)
+- `curso/trilha1` linka `../trilha2/` e `../trilha3/` que nêo existem (404).
 - Neutralizar/ocultar os dois links (selo "em breve") no nav e rodapé da trilha1.
 - **Fora de escopo**: criar o conteúdo de trilha2/trilha3 (tarefa futura separada).
 
-## Verificação (fechar o loop)
+## Verificaçêo (fechar o loop)
 - Abrir `framework-comparison-pt.html` em navegador headless e checar:
   - nº de cards de marca = 12; nº de item-cards = (54 + novos, deduplicados); matriz renderiza.
-  - `exportCart()` com uma seleção gera markdown com os ponteiros de repo certos e nome `meu-assistente.md`.
+  - `exportCart()` com uma seleçêo gera markdown com os ponteiros de repo certos e nome `meu-assistente.md`.
 - `guia-funcionalidades.html`: 9 arquiteturas com âncoras válidas; índice do topo casa.
-- Sem links quebrados; revisão adversarial dos dados (não fabricados).
+- Sem links quebrados; revisêo adversarial dos dados (nêo fabricados).
 
 ## Fora de escopo
 - Gêmeo EN (`framework-comparison.html`).

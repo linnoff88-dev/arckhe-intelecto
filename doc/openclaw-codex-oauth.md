@@ -1,6 +1,6 @@
 # OpenClaw — OAuth do Codex (OpenAI)
 
-Como funciona a autenticação OAuth do Codex no OpenClaw: fluxo completo, onde os tokens ficam gravados e como editar manualmente.
+Como funciona a autenticaçêo OAuth do Codex no OpenClaw: fluxo completo, onde os tokens ficam gravados e como editar manualmente.
 
 ---
 
@@ -13,7 +13,7 @@ O OpenClaw suporta dois modos de autenticar com a OpenAI:
 | **OAuth (Codex)** | Login via browser (ChatGPT account) | `~/.openclaw/agents/main/agent/auth-profiles.json` |
 | **API Key** | Cola a chave `sk-...` | `~/.openclaw/.env` |
 
-> OAuth não usa `.env`. Tokens OAuth ficam no `auth-profiles.json`.
+> OAuth nêo usa `.env`. Tokens OAuth ficam no `auth-profiles.json`.
 
 ---
 
@@ -81,7 +81,7 @@ Pode ser sobrescrito pela variável `OPENCLAW_AGENT_DIR` ou `PI_CODING_AGENT_DIR
 }
 ```
 
-O profile ID segue o formato `openai-codex:<email>`. Se o email não for retornado no login, usa `openai-codex:default`.
+O profile ID segue o formato `openai-codex:<email>`. Se o email nêo for retornado no login, usa `openai-codex:default`.
 
 ### Arquivo legado (versões antigas)
 
@@ -105,7 +105,7 @@ nano ~/.openclaw/agents/main/agent/auth-profiles.json
 # 3. Atualize o campo "expires" se necessário (timestamp em ms)
 ```
 
-Calcule o timestamp de expiração:
+Calcule o timestamp de expiraçêo:
 ```bash
 # Expira em 1 hora a partir de agora
 date -d "+1 hour" +%s%3N   # Linux
@@ -154,13 +154,13 @@ O OpenClaw renova o token automaticamente antes de cada chamada:
 2. Se expirado, chama o endpoint de refresh com o `refresh_token`
 3. Usa **file lock** para evitar race conditions quando múltiplos agentes rodam em paralelo
 4. Se o refresh falhar, tenta herdar as credenciais do agente principal (`main`)
-5. Se tudo falhar, lança erro pedindo re-autenticação
+5. Se tudo falhar, lança erro pedindo re-autenticaçêo
 
 ---
 
-## Configuração no `openclaw.json`
+## Configuraçêo no `openclaw.json`
 
-Após o login, o OpenClaw registra o profile no arquivo de configuração:
+Após o login, o OpenClaw registra o profile no arquivo de configuraçêo:
 
 ```
 ~/.openclaw/openclaw.json
@@ -186,8 +186,8 @@ Após o login, o OpenClaw registra o profile no arquivo de configuração:
 
 | Variável | Efeito |
 |----------|--------|
-| `OPENCLAW_STATE_DIR` | Sobrescreve o diretório base (padrão: `~/.openclaw`) |
-| `OPENCLAW_AGENT_DIR` | Sobrescreve o diretório do agente (padrão: `~/.openclaw/agents/main/agent`) |
+| `OPENCLAW_STATE_DIR` | Sobrescreve o diretório base (padrêo: `~/.openclaw`) |
+| `OPENCLAW_AGENT_DIR` | Sobrescreve o diretório do agente (padrêo: `~/.openclaw/agents/main/agent`) |
 | `PI_CODING_AGENT_DIR` | Alias de `OPENCLAW_AGENT_DIR` |
 
 ---
@@ -201,4 +201,4 @@ O arquivo `~/.openclaw/.env` **só é usado para API Key**, nunca para OAuth:
 OPENAI_API_KEY=sk-...
 ```
 
-Esse arquivo existe por compatibilidade com o **launchd** (macOS), que não herda as variáveis de ambiente do shell ao iniciar o processo automaticamente. OAuth não precisa disso porque os tokens ficam no `auth-profiles.json`, que o OpenClaw lê diretamente.
+Esse arquivo existe por compatibilidade com o **launchd** (macOS), que nêo herda as variáveis de ambiente do shell ao iniciar o processo automaticamente. OAuth nêo precisa disso porque os tokens ficam no `auth-profiles.json`, que o OpenClaw lê diretamente.
