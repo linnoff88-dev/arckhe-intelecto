@@ -29,7 +29,7 @@ O áudio da resposta é um **resumo falável** (até ~400 caracteres, começando
 Telegram (long-polling)
   → channels/telegram.py
       message.voice / message.audio
-        → baixa (get_file) → ~/.intelecto/tmp/<id>.ogg
+        → baixa (get_file) → ~/.arckhe-intelecto/tmp/<id>.ogg
         → voice/stt.py  → texto
         → IncomingMessage(text=texto, media=[ogg], meta={"voice": True})
   → agent/loop.py  (inalterado: nêo sabe que veio de voz)
@@ -44,7 +44,7 @@ O agente nêo muda. A voz é assunto do **canal**. Isso segue a regra do projeto
 ### Arquivos novos
 
 ```
-intelecto/voice/
+arckhe-intelecto/voice/
   base.py      # BaseSTT.transcribe(path) -> str ; BaseTTS.speak(text) -> bytes (ogg/opus)
   stt.py       # GroqSTT, OpenAISTT, ARCKHÉvoxSTT (local, opcional)
   tts.py       # OpenAITTS, ElevenLabsTTS, MacSayTTS (macOS: `say` + ffmpeg), ARCKHÉvoxTTS
@@ -98,7 +98,7 @@ async def send(self, out: OutgoingMessage):
             log.warning("tts falhou: %s", e)   # texto já foi; nunca derruba a resposta
 ```
 
-A decisêo `speak` sai de `/voz` (guardado em `~/.intelecto/config.json`, por chat) e de `meta["voice"]` da mensagem recebida.
+A decisêo `speak` sai de `/voz` (guardado em `~/.arckhe-intelecto/config.json`, por chat) e de `meta["voice"]` da mensagem recebida.
 
 ### Conversêo para nota de voz
 
@@ -118,7 +118,7 @@ ffmpeg -y -i in.mp3 -ac 1 -ar 48000 -c:a libopus -b:a 32k out.ogg
 | **macOS `say` + ffmpeg** | — | ✅ | Grátis | Reserva offline no Mac (plataforma-alvo do INTELECTO) |
 | **ARCKHÉvox** (`localhost:8010`) | ✅ | ✅ (`chatterbox`, voz `rachel`) | Grátis, usa a GPU | Na máquina Linux com GPU do ecossistema ARCKHÉ |
 
-A ordem é configurável. Padrêo sugerido: STT = Groq → ARCKHÉvox; TTS = ElevenLabs → OpenAI → `say`. A escolha e as chaves entram no **wizard** (`intelecto setup`), e as chaves vêo para o `~/.intelecto/.secrets` (Fernet), como as demais.
+A ordem é configurável. Padrêo sugerido: STT = Groq → ARCKHÉvox; TTS = ElevenLabs → OpenAI → `say`. A escolha e as chaves entram no **wizard** (`intelecto setup`), e as chaves vêo para o `~/.arckhe-intelecto/.secrets` (Fernet), como as demais.
 
 Chamadas do ARCKHÉvox, se for usado:
 

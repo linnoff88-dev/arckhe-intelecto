@@ -55,7 +55,7 @@
 | `pyproject.toml` | Pacote Python com entry point `intelecto` |
 | `requirements.txt` | Dependências Python |
 
-### `intelecto/` (core)
+### `arckhe-intelecto/` (core)
 
 | Arquivo | Funçêo |
 |---------|--------|
@@ -87,13 +87,13 @@
 
 O coraçêo da arquitetura sêo 4 interfaces que todo módulo DEVE implementar:
 
-### BaseProvider (`intelecto/providers/base.py`)
+### BaseProvider (`arckhe-intelecto/providers/base.py`)
 ```
 async chat(messages, tools, model, temperature) -> LLMResponse
 ```
 Implementações: `OpenRouterProvider`, `OllamaProvider`
 
-### BaseChannel (`intelecto/channels/base.py`)
+### BaseChannel (`arckhe-intelecto/channels/base.py`)
 ```
 async start(on_message) -> None
 async send(OutgoingMessage) -> None
@@ -101,7 +101,7 @@ async stop() -> None
 ```
 Implementaçêo: `TelegramChannel`
 
-### BaseMemory (`intelecto/memory/store.py`)
+### BaseMemory (`arckhe-intelecto/memory/store.py`)
 ```
 async save(content, category) -> int
 async search(query, limit) -> list[MemoryEntry]
@@ -110,7 +110,7 @@ async recent(limit) -> list[MemoryEntry]
 ```
 Implementaçêo: `MemoryStore` (SQLite FTS5)
 
-### BaseTool (`intelecto/tools/base.py`)
+### BaseTool (`arckhe-intelecto/tools/base.py`)
 ```
 name: str
 description: str
@@ -197,7 +197,7 @@ W1 (Config/Secrets) ──→ W2 (Providers)
 - Chave derivada do UUID do hardware macOS via PBKDF2
 - **Arquivo `.secrets` é inútil em outra máquina**
 - Fallback: solicita senha se UUID indisponível
-- Local: `~/.intelecto/.secrets`
+- Local: `~/.arckhe-intelecto/.secrets`
 
 ### Camada 2 — Blocklist de Comandos
 - Padrões bloqueados: `rm -rf /`, `mkfs`, `dd if=`, `shutdown`, `reboot`, `> /dev/sd`
@@ -206,7 +206,7 @@ W1 (Config/Secrets) ──→ W2 (Providers)
 - API: `is_safe(command) -> (bool, reason)`
 
 ### Camada 3 — Audit Log
-- Todo comando executado (bloqueado ou nêo) é registrado em `~/.intelecto/audit.log`
+- Todo comando executado (bloqueado ou nêo) é registrado em `~/.arckhe-intelecto/audit.log`
 
 ### Proteções adicionais
 - Ferramentas de filesystem restritas ao diretório workspace

@@ -24,15 +24,15 @@ python -m pytest tests/ -v
 python -m pytest tests/test_config.py -v   # Single test file
 
 # Logs and process management
-tail -f ~/.intelecto/logs/intelecto.log
-tail -f ~/.intelecto/audit.log
+tail -f ~/.arckhe-intelecto/logs/intelecto.log
+tail -f ~/.arckhe-intelecto/audit.log
 launchctl list | grep intelecto
 launchctl stop com.intelecto.agent
 launchctl start com.intelecto.agent
 launchctl unload ~/Library/LaunchAgents/com.intelecto.agent.plist
 ```
 
-Config is generated at `~/.intelecto/config.json` (gitignored). Secrets go to `~/.intelecto/.secrets` (Fernet-encrypted). Memory DB at `~/.intelecto/memory.db`. Identity workspace at `~/.intelecto/workspace/`.
+Config is generated at `~/.arckhe-intelecto/config.json` (gitignored). Secrets go to `~/.arckhe-intelecto/.secrets` (Fernet-encrypted). Memory DB at `~/.arckhe-intelecto/memory.db`. Identity workspace at `~/.arckhe-intelecto/workspace/`.
 
 ## Architecture
 
@@ -53,19 +53,19 @@ Every subsystem is built on abstract base classes — new providers, channels, t
 
 All modules MUST implement their abstract base. Do not break these signatures.
 
-**Provider** (`intelecto/providers/base.py`): `async chat(messages, tools, model, temperature) -> LLMResponse`
+**Provider** (`arckhe-intelecto/providers/base.py`): `async chat(messages, tools, model, temperature) -> LLMResponse`
 
-**Channel** (`intelecto/channels/base.py`): `async start(on_message)`, `async send(OutgoingMessage)`, `async stop()`
+**Channel** (`arckhe-intelecto/channels/base.py`): `async start(on_message)`, `async send(OutgoingMessage)`, `async stop()`
 
-**Memory** (`intelecto/memory/store.py`): `async save(content, category)`, `async search(query, limit)`, `async forget(id)`, `async recent(limit)`
+**Memory** (`arckhe-intelecto/memory/store.py`): `async save(content, category)`, `async search(query, limit)`, `async forget(id)`, `async recent(limit)`
 
-**Tool** (`intelecto/tools/base.py`): class attributes `name`, `description`, `parameters` (JSON Schema) + `async execute(**kwargs) -> ToolResult`
+**Tool** (`arckhe-intelecto/tools/base.py`): class attributes `name`, `description`, `parameters` (JSON Schema) + `async execute(**kwargs) -> ToolResult`
 
 See `doc/intelecto.md` for the full dataclass definitions (`Message`, `LLMResponse`, `IncomingMessage`, `OutgoingMessage`, `MemoryEntry`, `ToolResult`).
 
 ## Identity Stack
 
-Personality is defined by markdown files in `workspace/` (installed to `~/.intelecto/workspace/` at runtime, seeded by wizard):
+Personality is defined by markdown files in `workspace/` (installed to `~/.arckhe-intelecto/workspace/` at runtime, seeded by wizard):
 - `SOUL.md` — core personality
 - `AGENTS.md` — tool use and behavior rules
 - `USER.md` — user profile and preferences
@@ -75,18 +75,18 @@ These are loaded by `agent/context.py` to build the system prompt on every messa
 
 ## Entry Points
 
-- `intelecto/main.py` — CLI router. `intelecto` with no args auto-detects missing config and launches wizard. Exposes `cli()` function.
-- `intelecto/__main__.py` — enables `python -m intelecto`, calls `cli()`.
+- `arckhe-intelecto/main.py` — CLI router. `intelecto` with no args auto-detects missing config and launches wizard. Exposes `cli()` function.
+- `arckhe-intelecto/__main__.py` — enables `python -m intelecto`, calls `cli()`.
 - `wizard.py` — interactive setup wizard (NOT `setup.py` — pip treats `setup.py` as a build script, which conflicts).
 - `start.sh` — shell launcher: creates venv if missing, installs deps, runs wizard if no config, starts bot.
 - `com.intelecto.agent.plist` — macOS launchd plist for auto-restart on login/crash. Wizard installs it to `~/Library/LaunchAgents/`.
 
 ## Security
 
-- API keys stored in `~/.intelecto/.secrets` via Fernet encryption, keyed to macOS hardware UUID (machine-tied, useless if copied)
+- API keys stored in `~/.arckhe-intelecto/.secrets` via Fernet encryption, keyed to macOS hardware UUID (machine-tied, useless if copied)
 - `security/safety.py` enforces a command blocklist (`rm -rf /`, `mkfs`, `dd if=`, etc.) and path traversal protection
 - Filesystem tools restricted to workspace directory; shell output truncated to 10KB; file reads capped at 100KB
-- Max 60s timeout per shell command; audit log at `~/.intelecto/audit.log`
+- Max 60s timeout per shell command; audit log at `~/.arckhe-intelecto/audit.log`
 - `config.json` and `.secrets` are gitignored
 
 ## Design Constraints (Do Not Violate)

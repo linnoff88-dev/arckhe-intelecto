@@ -16,8 +16,8 @@ DEFAULTS = {
         "mock": {"model": "mock-1"},
     },
     "channels": {"telegram": {"enabled": True}},
-    "memory": {"db_path": "~/.intelecto/memory.db", "max_context_memories": 10},
-    "workspace": "~/.intelecto/workspace",
+    "memory": {"db_path": "~/.arckhe-intelecto/memory.db", "max_context_memories": 10},
+    "workspace": "~/.arckhe-intelecto/workspace",
     "identity": {
         "soul": "workspace/SOUL.md",
         "agents": "workspace/AGENTS.md",

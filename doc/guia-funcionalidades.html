@@ -227,6 +227,34 @@
     margin-top: 3rem;
   }
   footer a { color: var(--green); text-decoration: none; }
+
+/* === ARCKHÉ Responsive === */
+@media (max-width: 768px) {
+    body { font-size: 15px; }
+    .wrap, .container, .maxw { padding: 0 1rem; }
+    h1 { font-size: 1.8rem; }
+    h2 { font-size: 1.4rem; }
+    h3 { font-size: 1.2rem; }
+    .grid, .cols { grid-template-columns: 1fr; }
+    .nav, .menu { flex-wrap: wrap; }
+    .btn, .cta { width: 100%; text-align: center; }
+    .hero, .banner { padding: 2rem 1rem; }
+    table { display: block; overflow-x: auto; }
+    pre { font-size: 0.8rem; overflow-x: auto; }
+    img, video { max-width: 100%; height: auto; }
+}
+@media (max-width: 480px) {
+    body { font-size: 14px; }
+    h1 { font-size: 1.5rem; }
+    h2 { font-size: 1.2rem; }
+    .grid, .cols { grid-template-columns: 1fr; }
+    .btn, .cta { padding: 0.7rem 1rem; }
+}
+@media (min-width: 1200px) {
+    .wrap, .container { max-width: 1100px; margin: 0 auto; }
+}
+/* Viewport meta (se não existir) */
+
 </style>
 <link href="https://linnoff88-dev.github.io/arckhe-/doc/guia-funcionalidades.html" hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-/doc/en/guia-funcionalidades.html" hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-/doc/es/guia-funcionalidades.html" hreflang="es" rel="alternate"/>
 </head>
@@ -314,7 +342,7 @@
 
         <div class="file-tree-block">
           <div class="file-tree-label">Arquivos do INTELECTO</div>
-          <div class="file-tree"><span class="fd">intelecto/agent/</span>
+          <div class="file-tree"><span class="fd">arckhe-intelecto/agent/</span>
 ├── <span class="fn">context.py</span>               <span class="star">★</span> Carrega workspace/ e monta o system prompt final
 └── <span class="fn">loop.py</span>                   Repassa o system prompt ao LLM em cada turno
 
@@ -354,14 +382,14 @@
 
         <div class="file-tree-block">
           <div class="file-tree-label">Arquivos do INTELECTO</div>
-          <div class="file-tree"><span class="fd">intelecto/security/</span>
+          <div class="file-tree"><span class="fd">arckhe-intelecto/security/</span>
 ├── <span class="fn">secrets.py</span>               <span class="star">★</span> Fernet + PBKDF2: criptografa chaves com UUID do hardware
 └── <span class="fn">safety.py</span>                 Blocklist de comandos + path traversal + audit log
 
-<span class="fd">intelecto/tools/</span>
+<span class="fd">arckhe-intelecto/tools/</span>
 └── <span class="fn">shell.py</span>                  run_command com timeout de 60s e blocklist embutida
 
-<span class="fd">~/.intelecto/</span>
+<span class="fd">~/.arckhe-intelecto/</span>
 ├── <span class="fn">.secrets</span>                  Chaves criptografadas (inúteis em outro hardware)
 └── <span class="fn">audit.log</span>                 Log de todos os comandos executados</div>
         </div>
@@ -394,7 +422,7 @@
 
         <div class="file-tree-block">
           <div class="file-tree-label">Arquivos do INTELECTO</div>
-          <div class="file-tree"><span class="fd">intelecto/channels/</span>
+          <div class="file-tree"><span class="fd">arckhe-intelecto/channels/</span>
 ├── <span class="fn">base.py</span>                  <span class="star">★</span> Contrato abstrato: start(on_message), send(), stop()
 └── <span class="fn">telegram.py</span>               Long-polling, split em >4096 chars, typing indicator
 
@@ -433,13 +461,13 @@
 
         <div class="file-tree-block">
           <div class="file-tree-label">Arquivos do INTELECTO</div>
-          <div class="file-tree"><span class="fd">intelecto/memory/</span>
+          <div class="file-tree"><span class="fd">arckhe-intelecto/memory/</span>
 └── <span class="fn">store.py</span>                 <span class="star">★</span> SQLite FTS5 + BM25 + deduplicaçêo automática (>80% = atualiza)
 
-<span class="fd">intelecto/agent/</span>
+<span class="fd">arckhe-intelecto/agent/</span>
 └── <span class="fn">context.py</span>                memory.search(query) → injeta resultados no system prompt
 
-<span class="fd">~/.intelecto/</span>
+<span class="fd">~/.arckhe-intelecto/</span>
 └── <span class="fn">memory.db</span>                 Banco persistente — sobrevive a reinicializações
 
 <span class="fd"># Categorias armazenadas:</span>
@@ -477,11 +505,11 @@
 
         <div class="file-tree-block">
           <div class="file-tree-label">Arquivos do INTELECTO — Roadmap Phase 2</div>
-          <div class="file-tree"><span class="fd">intelecto/tools/</span>               <span class="fd"># planejado — nêo implementado no v0.1</span>
+          <div class="file-tree"><span class="fd">arckhe-intelecto/tools/</span>               <span class="fd"># planejado — nêo implementado no v0.1</span>
 ├── <span class="fn">cron.py</span>                   Agendamento: "toda segunda às 9h, me envie..."
 └── <span class="fn">web.py</span>                    Busca web e fetch de páginas/URLs
 
-<span class="fd">intelecto/agent/</span>
+<span class="fd">arckhe-intelecto/agent/</span>
 └── <span class="fn">loop.py</span>                   Já suporta múltiplos rounds — base para automaçêo
 
 <span class="fd"># Hoje implementado:</span>
@@ -520,12 +548,12 @@
 
         <div class="file-tree-block">
           <div class="file-tree-label">Arquivos do INTELECTO</div>
-          <div class="file-tree"><span class="fd">intelecto/providers/</span>
+          <div class="file-tree"><span class="fd">arckhe-intelecto/providers/</span>
 ├── <span class="fn">base.py</span>                  <span class="star">★</span> Contrato abstrato: async chat() → LLMResponse
 ├── <span class="fn">openrouter.py</span>              OpenRouter via LiteLLM (100+ modelos com 1 chave)
 └── <span class="fn">ollama.py</span>                  Ollama local (zero custo, zero cloud)
 
-<span class="fd">intelecto/</span>
+<span class="fd">arckhe-intelecto/</span>
 └── <span class="fn">config.py</span>                  Configura provider padrêo e modelo por tarefa
 
 <span class="fd">requirements.txt</span>
@@ -567,7 +595,7 @@
 
         <div class="file-tree-block">
           <div class="file-tree-label">Arquivos do INTELECTO</div>
-          <div class="file-tree"><span class="fd">intelecto/tools/</span>
+          <div class="file-tree"><span class="fd">arckhe-intelecto/tools/</span>
 ├── <span class="fn">base.py</span>                  <span class="star">★</span> Contrato: name, description, parameters, execute()
 ├── <span class="fn">registry.py</span>               Descoberta e dispatch de ferramentas
 ├── <span class="fn">filesystem.py</span>             read_file, write_file, list_directory
@@ -605,11 +633,11 @@
 
         <div class="file-tree-block">
           <div class="file-tree-label">Arquivos do INTELECTO</div>
-          <div class="file-tree"><span class="fd">intelecto/</span>
+          <div class="file-tree"><span class="fd">arckhe-intelecto/</span>
 ├── <span class="fn">main.py</span>                  <span class="star">★</span> Entry point: detecta config, inicia bot
-└── <span class="fn">config.py</span>                 Singleton de configuraçêo (~/.intelecto/config.json)
+└── <span class="fn">config.py</span>                 Singleton de configuraçêo (~/.arckhe-intelecto/config.json)
 
-<span class="fd">intelecto/agent/</span>
+<span class="fd">arckhe-intelecto/agent/</span>
 ├── <span class="fn">loop.py</span>                   Core: recebe → pensa → responde (max 5 rounds)
 └── <span class="fn">context.py</span>                Monta system prompt + memórias relevantes
 

@@ -57,8 +57,8 @@ VocêÂª recebe a resposta no Telegram
 # Clone
 
 <div align="center">
-  <img src="capa/logo.svg" alt="Arckhé AI" height="48" />
-  <p><strong>Arckhé AI</strong></p>
+  <img src="capa/logo.svg" alt="ARCKHÉ AI" height="48" />
+  <p><strong>ARCKHÉ AI</strong></p>
 </div>
 
 git clone https://github.com/linnoff88-dev/intelecto.git
@@ -108,14 +108,14 @@ O wizard guia vocêÂª por tudo:
 ## Arquitetura
 
 ```
-intelecto/
+arckhe-intelecto/
 ê¢âÅê¢ââ¬ê¢ââ¬ wizard.py                    # Wizard de setup (rich + questionary)
 ê¢âÅê¢ââ¬ê¢ââ¬ start.sh                     # Launcher: venv + install + run
 ê¢âÅê¢ââ¬ê¢ââ¬ com.intelecto.agent.plist    # macOS launchd ê¢â¬â auto-restart
 ê¢âÅê¢ââ¬ê¢ââ¬ pyproject.toml               # Pacote Python, entry point `intelecto`
 ê¢âÅê¢ââ¬ê¢ââ¬ requirements.txt             # 7 dependêÂªncias
 ê¢ââ
-ê¢âÅê¢ââ¬ê¢ââ¬ intelecto/
+ê¢âÅê¢ââ¬ê¢ââ¬ arckhe-intelecto/
 ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ main.py                  # Entry point + CLI router
 ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ config.py                # Loader de config (singleton)
 ê¢ââ   ê¢ââ
@@ -211,7 +211,7 @@ LIMIT 10;
 | `preference` | Como vocêÂª gosta das coisas |
 
 - **DeduplicaêÂ§êÂ£o automêÂ¡tica**: se o conteêÂºdo novo tem >80% de sobreposiêÂ§êÂ£o com uma entrada existente, atualiza em vez de duplicar
-- **PersistêÂªncia**: `~/.intelecto/memory.db` ê¢â¬â sobrevive a reinicializaêÂ§êÂµes
+- **PersistêÂªncia**: `~/.arckhe-intelecto/memory.db` ê¢â¬â sobrevive a reinicializaêÂ§êÂµes
 - **Ferramentas do LLM**: `save_memory`, `search_memory`, `forget_memory` disponêÂ­veis diretamente na conversa
 
 ---
@@ -220,7 +220,7 @@ LIMIT 10;
 
 ### Secrets encriptados (Fernet)
 ```
-API Key ê¢â â AES-128-CBC + HMAC-SHA256 ê¢â â ~/.intelecto/.secrets
+API Key ê¢â â AES-128-CBC + HMAC-SHA256 ê¢â â ~/.arckhe-intelecto/.secrets
                 ê¢â â
     Chave derivada do UUID do hardware macOS via PBKDF2
     (arquivo .secrets êÂ© inêÂºtil em outra mêÂ¡quina)
@@ -236,7 +236,7 @@ BLOCKED = ["rm -rf /", "mkfs", "dd if=", "shutdown", "reboot", "> /dev/sd"]
 - Path traversal: ferramentas de filesystem restritas ao `workspace/`
 - Timeout: 60s mêÂ¡ximo por comando shell
 - Truncamento: output de comandos limitado a 10KB, leitura de arquivo a 100KB
-- Audit log: todo comando executado em `~/.intelecto/audit.log`
+- Audit log: todo comando executado em `~/.arckhe-intelecto/audit.log`
 - Gitignore: `config.json`, `.secrets`, `.env`, `*.db`, `*.log` nunca sobem
 
 ---
@@ -270,7 +270,7 @@ launchctl load ~/Library/LaunchAgents/com.intelecto.agent.plist
 launchctl unload ~/Library/LaunchAgents/com.intelecto.agent.plist
 ```
 
-Logs ficam em `~/.intelecto/logs/` para diagnêÂ³stico.
+Logs ficam em `~/.arckhe-intelecto/logs/` para diagnêÂ³stico.
 
 ---
 
@@ -288,8 +288,8 @@ pip install -e .
 python -m pytest tests/ -v
 
 # Logs
-tail -f ~/.intelecto/logs/intelecto.log
-tail -f ~/.intelecto/audit.log
+tail -f ~/.arckhe-intelecto/logs/intelecto.log
+tail -f ~/.arckhe-intelecto/audit.log
 
 # launchd
 launchctl list | grep intelecto
@@ -301,7 +301,7 @@ launchctl start com.intelecto.agent
 
 ## ConfiguraêÂ§êÂ£o
 
-O wizard gera `~/.intelecto/config.json` (gitignored). Estrutura:
+O wizard gera `~/.arckhe-intelecto/config.json` (gitignored). Estrutura:
 
 ```json
 {
@@ -315,7 +315,7 @@ O wizard gera `~/.intelecto/config.json` (gitignored). Estrutura:
     "telegram": { "enabled": true }
   },
   "memory": {
-    "db_path": "~/.intelecto/memory.db",
+    "db_path": "~/.arckhe-intelecto/memory.db",
     "max_context_memories": 10
   },
   "safety": {
@@ -394,6 +394,6 @@ class MyChannel(BaseChannel):
 ---
 
 <div align="center">
-  <img src="capa/logo.svg" alt="Arckhé AI" height="32" />
-  <p><strong>Arckhé AI</strong></p>
+  <img src="capa/logo.svg" alt="ARCKHÉ AI" height="32" />
+  <p><strong>ARCKHÉ AI</strong></p>
 </div>
