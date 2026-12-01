@@ -6,7 +6,7 @@
 >
 > **Owner**: uso pessoal (single owner)
 > **Location**: `/home/nmaldaner/projetos/arckhe-intelecto/`
-> **Repo**: `github.com/linnoff88-dev/intelecto`
+> **Repo**: `github.com/linnoff88-dev/arckhe-intelecto`
 > **Reference repos**: Bundled in `reference-repos/` (openclaw, nanobot)
 > **Full analysis**: See `doc/relatorio-intelecto.md` (this repo)
 > **Status**: v0.1.0 shipped. All 5 workstreams complete. 35 files, 3,412 lines committed.

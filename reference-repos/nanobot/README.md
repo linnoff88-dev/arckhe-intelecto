@@ -4,7 +4,7 @@
   <p>
     <img src="https://img.shields.io/badge/python-≥3.11-blue" alt="Python">
     <img src="https://img.shields.io/badge/license-MIT-green" alt="License">
-    <a href="https://linnoff88-dev.github.io/arckhe-/"><img src="https://img.shields.io/badge/📖_Documentaçêo_Completa-GitHub_Pages-00d4ff?style=for-the-badge&logo=github" alt="Docs"></a>
+    <a href="https://linnoff88-dev.github.io/arckhe-intelecto/arckhe-/"><img src="https://img.shields.io/badge/📖_Documentaçêo_Completa-GitHub_Pages-00d4ff?style=for-the-badge&logo=github" alt="Docs"></a>
   </p>
 </div>
 
@@ -12,7 +12,7 @@
 
 ⚡️ Delivers core agent functionality in just **~4,000** lines of code.
 
-> **📖 [Documentaçêo completa no GitHub Pages](https://linnoff88-dev.github.io/arckhe-/)** — Arquitetura, Guia de Instalaçêo, Docker e Referência Técnica
+> **📖 [Documentaçêo completa no GitHub Pages](https://linnoff88-dev.github.io/arckhe-intelecto/arckhe-/)** — Arquitetura, Guia de Instalaçêo, Docker e Referência Técnica
 
 ## Key Features of nanobot:
 
@@ -31,7 +31,7 @@ Adições e melhorias feitas neste repositório sobre o projeto original (~4.400
 | Adiçêo | Detalhes | Linhas |
 |--------|----------|--------|
 | **README em PT-BR** | Instalaçêo, Quick Start, Troubleshooting, Skills, Docker, tudo em português | 1.068 |
-| **GitHub Pages** | [Arquitetura](https://linnoff88-dev.github.io/arckhe-/) · [Instalaçêo](https://linnoff88-dev.github.io/arckhe-/instalacao.html) · [Docker](https://linnoff88-dev.github.io/arckhe-/docker.html) | 2.858 |
+| **GitHub Pages** | [Arquitetura](https://linnoff88-dev.github.io/arckhe-intelecto/arckhe-/) · [Instalaçêo](https://linnoff88-dev.github.io/arckhe-intelecto/arckhe-/instalacao.html) · [Docker](https://linnoff88-dev.github.io/arckhe-intelecto/arckhe-/docker.html) | 2.858 |
 | **Guias Markdown** | `doc/GUIA_INSTALACAO.md` + `doc/GUIA_DOCKER.md` para leigos | 520 |
 | **Skill Remotion** | 35 regras + 3 exemplos TSX do [remotion-dev](https://github.com/remotion-dev/remotion) e [linnoff88-dev/remotion-skills](https://github.com/linnoff88-dev/remotion-skills) | — |
 | **Scripts auxiliares** | `start.sh` (ativa venv), `help.sh` (guia rápido), `diagnose.py` (diagnóstico) | — |

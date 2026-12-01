@@ -3,7 +3,7 @@ const DEFAULT_PORT = 18792
 const BADGE = {
   on: { text: 'ON', color: '#FF5A36' },
   off: { text: '', color: '#000000' },
-  connecting: { text: '…', color: '#F59E0B' },
+  connecting: { text: '…', color: '#6C67BD' },
   error: { text: '!', color: '#B91C1C' },
 }
 

@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Comparaçêo de Frameworks de Agentes de IA - Sua Mercearia</title>
@@ -186,7 +187,7 @@
   .source-intelecto { background:rgba(0,210,106,0.15); color:#00d26a; }
 
   .c-claudeclaw { --c:#d97757; } .c-claudeclaw .fw-icon { background:linear-gradient(135deg,#d97757,#e8a87c); }
-  .c-hermes { --c:#eab308; } .c-hermes .fw-icon { background:linear-gradient(135deg,#eab308,#fde047); }
+  .c-hermes { --c:#6c67bd; } .c-hermes .fw-icon { background:linear-gradient(135deg,#6c67bd,#fde047); }
   .c-aios { --c:#7c3aed; } .c-aios .fw-icon { background:linear-gradient(135deg,#7c3aed,#a78bfa); }
   .source-claudeclaw { background:rgba(217,119,87,0.15); color:#e8a87c; }
   .source-hermes { background:rgba(234,179,8,0.15); color:#fde047; }
@@ -463,17 +464,17 @@
       <div class="fw-card-body">
         <p>Runtime de agente open source (MIT) da Nous Research: um agente que FAZ, nêo só fala. Combina um loop de raciocínio (perceive → act → reflect → save), memória persistente local nativa (SQLite + FTS5) e um sistema de skills dinâmicas em que o próprio agente escreve novas habilidades quando detecta um padrêo repetido. Local-first, multi-canal e model-agnostic via OpenRouter (200+ modelos). Quanto mais você usa, mais ele te conhece.</p>
         <div class="fw-tags">
-          <span class="fw-tag" style="border-color:#eab308;color:#fde047">Skills Autônomas</span>
-          <span class="fw-tag" style="border-color:#eab308;color:#fde047">Loop Reflexivo</span>
-          <span class="fw-tag" style="border-color:#eab308;color:#fde047">Memória Auto-Curada</span>
-          <span class="fw-tag" style="border-color:#eab308;color:#fde047">Heartbeat 24/7</span>
-          <span class="fw-tag" style="border-color:#eab308;color:#fde047">Cliente MCP</span>
-          <span class="fw-tag" style="border-color:#eab308;color:#fde047">Honcho User Modeling</span>
+          <span class="fw-tag" style="border-color:#6c67bd;color:#fde047">Skills Autônomas</span>
+          <span class="fw-tag" style="border-color:#6c67bd;color:#fde047">Loop Reflexivo</span>
+          <span class="fw-tag" style="border-color:#6c67bd;color:#fde047">Memória Auto-Curada</span>
+          <span class="fw-tag" style="border-color:#6c67bd;color:#fde047">Heartbeat 24/7</span>
+          <span class="fw-tag" style="border-color:#6c67bd;color:#fde047">Cliente MCP</span>
+          <span class="fw-tag" style="border-color:#6c67bd;color:#fde047">Honcho User Modeling</span>
         </div>
         <div class="fw-metrics">
-          <div class="fw-metric"><div class="fw-metric-val" style="color:#eab308">200+</div><div class="fw-metric-label">Modelos via OpenRouter</div></div>
-          <div class="fw-metric"><div class="fw-metric-val" style="color:#eab308">40+</div><div class="fw-metric-label">Tools Nativas</div></div>
-          <div class="fw-metric"><div class="fw-metric-val" style="color:#eab308">7</div><div class="fw-metric-label">Backends de Deploy</div></div>
+          <div class="fw-metric"><div class="fw-metric-val" style="color:#6c67bd">200+</div><div class="fw-metric-label">Modelos via OpenRouter</div></div>
+          <div class="fw-metric"><div class="fw-metric-val" style="color:#6c67bd">40+</div><div class="fw-metric-label">Tools Nativas</div></div>
+          <div class="fw-metric"><div class="fw-metric-val" style="color:#6c67bd">7</div><div class="fw-metric-label">Backends de Deploy</div></div>
         </div>
       </div>
     </div>
@@ -621,9 +622,9 @@
     <h3>Loop Reflexivo (a IA que cria as próprias skills)</h3>
     <p style="color:var(--text-dim);margin-bottom:1rem">Um chat comum responde e esquece. O Hermes roda um <strong>loop fechado</strong>: ele percebe (perceive), age (act), <strong>reflete</strong> (reflect) e salva (save). O passo de reflexêo usa um modelo barato só para decidir <strong>o que vale a pena lembrar</strong> — assim a memória se cura sozinha. E tem mais: quando o Hermes nota que você pediu a mesma sequência de coisas 3 vezes, ele <strong>escreve uma nova skill</strong> (um arquivo SKILL.md em rascunho) e te pede aprovaçêo. Em outras palavras, a IA aprende um novo "truque" a partir do uso, sem você programar nada.</p>
     <div class="concept-flow">
-      <div class="concept-node" style="border-color:#eab308"><strong>perceive</strong><small>Lê a mensagem</small></div>
+      <div class="concept-node" style="border-color:#6c67bd"><strong>perceive</strong><small>Lê a mensagem</small></div>
       <span class="concept-arrow">&rarr;</span>
-      <div class="concept-node" style="border-color:#eab308"><strong>act</strong><small>Usa tools</small></div>
+      <div class="concept-node" style="border-color:#6c67bd"><strong>act</strong><small>Usa tools</small></div>
       <span class="concept-arrow">&rarr;</span>
       <div class="concept-node" style="border-color:var(--accent);background:rgba(234,179,8,0.1)"><strong>reflect</strong><small>Modelo barato cura memória</small></div>
       <span class="concept-arrow">&rarr;</span>
@@ -1553,7 +1554,7 @@
           <th style="color:#ab47bc">TinyClaw</th>
           <th style="color:#66bb6a">Agent Zero</th>
           <th style="color:#d97757">ClaudeClaw</th>
-          <th style="color:#eab308">Hermes</th>
+          <th style="color:#6c67bd">Hermes</th>
           <th style="color:#7c3aed">AIOS</th>
         </tr>
       </thead>
@@ -1760,7 +1761,7 @@
     </div>
 
     <div class="arch-card">
-      <div class="arch-card-header"><div class="fw-icon" style="width:36px;height:36px;font-size:1rem;background:linear-gradient(135deg,#eab308,#fde047)">HM</div><h4>Hermes: Loop Reflexivo + Skills Autônomas</h4></div>
+      <div class="arch-card-header"><div class="fw-icon" style="width:36px;height:36px;font-size:1rem;background:linear-gradient(135deg,#6c67bd,#fde047)">HM</div><h4>Hermes: Loop Reflexivo + Skills Autônomas</h4></div>
       <div class="arch-body"><div class="arch-diagram">  CLI Discord Slack WhatsApp HTTP cron
        \    |     |      |      |    /
         v   v     v      v      v   v
@@ -1875,7 +1876,7 @@
     <div class="verdict-card">
       <h4>"Quero uma IA que melhore sozinha"</h4>
       <p>Cria as próprias skills ao detectar padrões repetidos e cura a própria memória no passo reflect. Local-first, model-agnostic, proativa 24/7. A abordagem "agente que cresce com você".</p>
-      <div class="pick" style="color:#eab308">Escolha: Hermes</div>
+      <div class="pick" style="color:#6c67bd">Escolha: Hermes</div>
     </div>
     <div class="verdict-card">
       <h4>"Preciso de muitos agentes concorrentes, como um SO"</h4>
