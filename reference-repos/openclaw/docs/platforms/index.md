@@ -17,25 +17,25 @@ Native companion apps for Windows are also planned; the Gateway is recommended v
 
 ## Choose your OS
 
-- macOS: [macOS](/platforms/macos)
-- iOS: [iOS](/platforms/ios)
-- Android: [Android](/platforms/android)
-- Windows: [Windows](/platforms/windows)
-- Linux: [Linux](/platforms/linux)
+- macOS: [macOS](/)
+- iOS: [iOS](/)
+- Android: [Android](/)
+- Windows: [Windows](/)
+- Linux: [Linux](/)
 
 ## VPS & hosting
 
-- VPS hub: [VPS hosting](/vps)
-- Fly.io: [Fly.io](/platforms/fly)
-- Hetzner (Docker): [Hetzner](/platforms/hetzner)
-- GCP (Compute Engine): [GCP](/platforms/gcp)
-- exe.dev (VM + HTTPS proxy): [exe.dev](/platforms/exe-dev)
+- VPS hub: [VPS hosting](/)
+- Fly.io: [Fly.io](/)
+- Hetzner (Docker): [Hetzner](/)
+- GCP (Compute Engine): [GCP](/)
+- exe.dev (VM + HTTPS proxy): [exe.dev](/)
 
 ## Common links
 
-- Install guide: [Getting Started](/start/getting-started)
-- Gateway runbook: [Gateway](/gateway)
-- Gateway configuration: [Configuration](/gateway/configuration)
+- Install guide: [Getting Started](/)
+- Gateway runbook: [Gateway](/)
+- Gateway configuration: [Configuration](//configuration)
 - Service status: `openclaw gateway status`
 
 ## Gateway service install (CLI)

@@ -296,8 +296,8 @@ tar -czvf openclaw-backup.tar.gz ~/.openclaw ~/.openclaw/workspace
 
 ## See Also
 
-- [Gateway remote access](/gateway/remote) — other remote access patterns
-- [Tailscale integration](/gateway/tailscale) — full Tailscale docs
-- [Gateway configuration](/gateway/configuration) — all config options
-- [DigitalOcean guide](/platforms/digitalocean) — if you want paid + easier signup
-- [Hetzner guide](/platforms/hetzner) — Docker-based alternative
+- [Gateway remote access](/) — other remote access patterns
+- [Tailscale integration](/) — full Tailscale docs
+- [Gateway configuration](/) — all config options
+- [DigitalOcean guide](/) — if you want paid + easier signup
+- [Hetzner guide](/) — Docker-based alternative

@@ -119,7 +119,7 @@ OpenClaw **blocks** Control UI connections without device identity.
 This disables device identity + pairing for the Control UI (even on HTTPS). Use
 only if you trust the network.
 
-See [Tailscale](/gateway/tailscale) for HTTPS setup guidance.
+See [Tailscale](/) for HTTPS setup guidance.
 
 ## Building the UI
 
@@ -168,4 +168,4 @@ Notes:
 - `token` is stored in localStorage; `password` is kept in memory only.
 - Use `wss://` when the Gateway is behind TLS (Tailscale Serve, HTTPS proxy, etc.).
 
-Remote access setup details: [Remote access](/gateway/remote).
+Remote access setup details: [Remote access](/).

@@ -14,17 +14,17 @@ devices across localhost, LAN, and tailnet.
 
 ## Core model
 
-- [Gateway architecture](/concepts/architecture)
-- [Gateway protocol](/gateway/protocol)
-- [Gateway runbook](/gateway)
-- [Web surfaces + bind modes](/web)
+- [Gateway architecture](/)
+- [Gateway protocol](/)
+- [Gateway runbook](/)
+- [Web surfaces + bind modes](/)
 
 ## Pairing + identity
 
-- [Pairing overview (DM + nodes)](/start/pairing)
-- [Gateway-owned node pairing](/gateway/pairing)
-- [Devices CLI (pairing + token rotation)](/cli/devices)
-- [Pairing CLI (DM approvals)](/cli/pairing)
+- [Pairing overview (DM + nodes)](/)
+- [Gateway-owned node pairing](//pairing)
+- [Devices CLI (pairing + token rotation)](/)
+- [Pairing CLI (DM approvals)](/)
 
 Local trust:
 
@@ -34,21 +34,21 @@ Local trust:
 
 ## Discovery + transports
 
-- [Discovery & transports](/gateway/discovery)
-- [Bonjour / mDNS](/gateway/bonjour)
-- [Remote access (SSH)](/gateway/remote)
-- [Tailscale](/gateway/tailscale)
+- [Discovery & transports](//discovery)
+- [Bonjour / mDNS](//bonjour)
+- [Remote access (SSH)](//remote)
+- [Tailscale](//tailscale)
 
 ## Nodes + transports
 
-- [Nodes overview](/nodes)
-- [Bridge protocol (legacy nodes)](/gateway/bridge-protocol)
-- [Node runbook: iOS](/platforms/ios)
-- [Node runbook: Android](/platforms/android)
+- [Nodes overview](/)
+- [Bridge protocol (legacy nodes)](//bridge-protocol)
+- [Node runbook: iOS](/)
+- [Node runbook: Android](/)
 
 ## Security
 
-- [Security overview](/gateway/security)
-- [Gateway config reference](/gateway/configuration)
-- [Troubleshooting](/gateway/troubleshooting)
-- [Doctor](/gateway/doctor)
+- [Security overview](//security)
+- [Gateway config reference](//configuration)
+- [Troubleshooting](//troubleshooting)
+- [Doctor](//doctor)

@@ -8,7 +8,7 @@ Data: 25/09/2026. Complementa a **Task 4.2** de [intelecto.md](intelecto.md). Al
 - Portanto, hoje **nêo há voz**. Abaixo estêo o modo de uso e a implementaçêo para quando o canal real existir.
 - Referências que já funcionam no ecossistema:
   - **openpcbotv2**: voz em produçêo, com Groq para transcrever e ElevenLabs para falar.
-  - **openpcbotv3**: [docs/VOZ-TELEGRAM.md](https://github.com/linnoff88-dev/openpcbotv3/blob/main/docs/VOZ-TELEGRAM.md), com o plano de voz local via ARCKHÉvox.
+  - **openpcbotv3**: [docs/VOZ-TELEGRAM.md](https://github.com/linnoff88-dev/arckhe-openpcbotv3//blob/main/docs/VOZ-TELEGRAM.md), com o plano de voz local via ARCKHÉvox.
 
 ## 1. Como vai funcionar para quem usa
 

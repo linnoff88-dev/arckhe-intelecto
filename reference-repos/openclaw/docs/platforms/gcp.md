@@ -32,7 +32,7 @@ The Gateway can be accessed via:
 
 This guide uses Debian on GCP Compute Engine.
 Ubuntu also works; map packages accordingly.
-For the generic Docker flow, see [Docker](/install/docker).
+For the generic Docker flow, see [Docker](/).
 
 ---
 
@@ -498,6 +498,6 @@ See https://cloud.google.com/iam/docs/understanding-roles for IAM role details.
 
 ## Next steps
 
-- Set up messaging channels: [Channels](/channels)
-- Pair local devices as nodes: [Nodes](/nodes)
-- Configure the Gateway: [Gateway configuration](/gateway/configuration)
+- Set up messaging channels: [Channels](/)
+- Pair local devices as nodes: [Nodes](/)
+- Configure the Gateway: [Gateway configuration](/)

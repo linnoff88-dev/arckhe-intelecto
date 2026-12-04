@@ -351,8 +351,8 @@ echo 'wireless-power off' | sudo tee -a /etc/network/interfaces
 
 ## See Also
 
-- [Linux guide](/platforms/linux) — general Linux setup
-- [DigitalOcean guide](/platforms/digitalocean) — cloud alternative
-- [Hetzner guide](/platforms/hetzner) — Docker setup
-- [Tailscale](/gateway/tailscale) — remote access
-- [Nodes](/nodes) — pair your laptop/phone with the Pi gateway
+- [Linux guide](/) — general Linux setup
+- [DigitalOcean guide](/) — cloud alternative
+- [Hetzner guide](/) — Docker setup
+- [Tailscale](/) — remote access
+- [Nodes](/) — pair your laptop/phone with the Pi gateway

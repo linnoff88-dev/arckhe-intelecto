@@ -15,13 +15,13 @@ It is used in two places:
 1. **DM pairing** (who is allowed to talk to the bot)
 2. **Node pairing** (which devices/nodes are allowed to join the gateway network)
 
-Security context: [Security](/gateway/security)
+Security context: [Security](/)
 
 ## 1) DM pairing (inbound chat access)
 
 When a channel is configured with DM policy `pairing`, unknown senders get a short code and their message is **not processed** until you approve.
 
-Default DM policies are documented in: [Security](/gateway/security)
+Default DM policies are documented in: [Security](/)
 
 Pairing codes:
 
@@ -74,12 +74,12 @@ Stored under `~/.openclaw/devices/`:
 
 ## Related docs
 
-- Security model + prompt injection: [Security](/gateway/security)
-- Updating safely (run doctor): [Updating](/install/updating)
+- Security model + prompt injection: [Security](/)
+- Updating safely (run doctor): [Updating](/)
 - Channel configs:
-  - Telegram: [Telegram](/channels/telegram)
-  - WhatsApp: [WhatsApp](/channels/whatsapp)
-  - Signal: [Signal](/channels/signal)
-  - iMessage: [iMessage](/channels/imessage)
-  - Discord: [Discord](/channels/discord)
-  - Slack: [Slack](/channels/slack)
+  - Telegram: [Telegram](/)
+  - WhatsApp: [WhatsApp](/)
+  - Signal: [Signal](/)
+  - iMessage: [iMessage](/)
+  - Discord: [Discord](/)
+  - Slack: [Slack](/)

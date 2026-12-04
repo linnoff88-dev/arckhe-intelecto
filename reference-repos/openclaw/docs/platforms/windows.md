@@ -17,14 +17,14 @@ Native Windows companion apps are planned.
 
 ## Install (WSL2)
 
-- [Getting Started](/start/getting-started) (use inside WSL)
-- [Install & updates](/install/updating)
+- [Getting Started](/) (use inside WSL)
+- [Install & updates](/)
 - Official WSL2 guide (Microsoft): https://learn.microsoft.com/windows/wsl/install
 
 ## Gateway
 
-- [Gateway runbook](/gateway)
-- [Configuration](/gateway/configuration)
+- [Gateway runbook](/)
+- [Configuration](//configuration)
 
 ## Gateway service install (CLI)
 
@@ -150,7 +150,7 @@ pnpm build
 openclaw onboard
 ```
 
-Full guide: [Getting Started](/start/getting-started)
+Full guide: [Getting Started](/)
 
 ## Windows companion app
 

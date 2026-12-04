@@ -10,12 +10,12 @@ title: "Help"
 
 If you want a quick “get unstuck” flow, start here:
 
-- **Troubleshooting:** [Start here](/help/troubleshooting)
-- **Install sanity (Node/npm/PATH):** [Install](/install#nodejs--npm-path-sanity)
-- **Gateway issues:** [Gateway troubleshooting](/gateway/troubleshooting)
-- **Logs:** [Logging](/logging) and [Gateway logging](/gateway/logging)
-- **Repairs:** [Doctor](/gateway/doctor)
+- **Troubleshooting:** [Start here](/)
+- **Install sanity (Node/npm/PATH):** [Install](/)
+- **Gateway issues:** [Gateway troubleshooting](/)
+- **Logs:** [Logging](/) and [Gateway logging](/gateway/)
+- **Repairs:** [Doctor](/)
 
 If you’re looking for conceptual questions (not “something broke”):
 
-- [FAQ (concepts)](/help/faq)
+- [FAQ (concepts)](/)

@@ -172,6 +172,6 @@ Recommendations:
 
 Related:
 
-- Browser tool overview: [Browser](/tools/browser)
-- Security audit: [Security](/gateway/security)
-- Tailscale setup: [Tailscale](/gateway/tailscale)
+- Browser tool overview: [Browser](/)
+- Security audit: [Security](/)
+- Tailscale setup: [Tailscale](/)

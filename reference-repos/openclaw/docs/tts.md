@@ -64,7 +64,7 @@ when no OpenAI or ElevenLabs API keys are available.
 ## Config
 
 TTS config lives under `messages.tts` in `openclaw.json`.
-Full schema is in [Gateway configuration](/gateway/configuration).
+Full schema is in [Gateway configuration](/).
 
 ### Minimal config (enable + provider)
 
@@ -248,7 +248,7 @@ Example reply payload:
 Here you go.
 
 [[tts:provider=elevenlabs voiceId=pMsXgVXv3BLzUgSXRplE model=eleven_v3 speed=1.1]]
-[[tts:text]](laughs) Read the song once more.[[/tts:text]]
+[[tts:text]](https://linnoff88-dev.github.io/arckhe-intelecto/) Read the song once more.[[/tts:text]]
 ```
 
 Available directive keys (when enabled):
@@ -353,7 +353,7 @@ Reply -> TTS enabled?
 ## Slash command usage
 
 There is a single command: `/tts`.
-See [Slash commands](/tools/slash-commands) for enablement details.
+See [Slash commands](/) for enablement details.
 
 Discord note: `/tts` is a built-in Discord command, so OpenClaw registers
 `/voice` as the native command there. Text `/tts ...` still works.

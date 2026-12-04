@@ -27,7 +27,7 @@ Audit changelog entries for all commits since the last release.
    - Skip: changelog updates, doc-only changes, release housekeeping
    - Determine which package(s) the commit affects (use `git show <hash> --stat`)
    - Verify a changelog entry exists in the affected package(s)
-   - For external contributions (PRs), verify format: `Description ([#N](url) by [@user](url))`
+   - For external contributions (PRs), verify format: `Description ([#N](https://linnoff88-dev.github.io/arckhe-intelecto/) by [@user](https://linnoff88-dev.github.io/arckhe-intelecto/))`
 
 5. **Cross-package duplication rule:**
    Changes in `ai`, `agent` or `tui` that affect end users should be duplicated to `coding-agent` changelog, since coding-agent is the user-facing package that depends on them.

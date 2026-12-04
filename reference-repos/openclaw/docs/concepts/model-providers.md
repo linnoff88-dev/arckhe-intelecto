@@ -9,7 +9,7 @@ title: "Model Providers"
 # Model providers
 
 This page covers **LLM/model providers** (not chat channels like WhatsApp/Telegram).
-For model selection rules, see [/concepts/models](/concepts/models).
+For model selection rules, see [/](/).
 
 ## Quick rules
 
@@ -193,7 +193,7 @@ Model refs:
 - `qwen-portal/coder-model`
 - `qwen-portal/vision-model`
 
-See [/providers/qwen](/providers/qwen) for setup details and notes.
+See [/](/) for setup details and notes.
 
 ### Synthetic
 
@@ -230,7 +230,7 @@ MiniMax is configured via `models.providers` because it uses custom endpoints:
 - MiniMax (Anthropic‑compatible): `--auth-choice minimax-api`
 - Auth: `MINIMAX_API_KEY`
 
-See [/providers/minimax](/providers/minimax) for setup details, model options, and config snippets.
+See [/](/) for setup details, model options, and config snippets.
 
 ### Ollama
 
@@ -254,7 +254,7 @@ ollama pull llama3.3
 }
 ```
 
-Ollama is automatically detected when running locally at `http://127.0.0.1:11434/v1`. See [/providers/ollama](/providers/ollama) for model recommendations and custom configuration.
+Ollama is automatically detected when running locally at `http://127.0.0.1:11434/v1`. See [/](/) for model recommendations and custom configuration.
 
 ### Local proxies (LM Studio, vLLM, LiteLLM, etc.)
 
@@ -310,4 +310,4 @@ openclaw models set opencode/claude-opus-4-5
 openclaw models list
 ```
 
-See also: [/gateway/configuration](/gateway/configuration) for full configuration examples.
+See also: [/](/) for full configuration examples.

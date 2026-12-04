@@ -45,7 +45,7 @@ Last updated: 2026-01-22
 
 Protocol details:
 
-- [Gateway protocol](/gateway/protocol)
+- [Gateway protocol](/)
 
 ### WebChat
 
@@ -97,8 +97,8 @@ Client                    Gateway
 - Gateway auth (`gateway.auth.*`) still applies to **all** connections, local or
   remote.
 
-Details: [Gateway protocol](/gateway/protocol), [Pairing](/start/pairing),
-[Security](/gateway/security).
+Details: [Gateway protocol](/), [Pairing](/),
+[Security](/).
 
 ## Protocol typing and codegen
 

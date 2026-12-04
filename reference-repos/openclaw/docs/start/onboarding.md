@@ -93,7 +93,7 @@ Gmail Pub/Sub setup is currently a manual step. Use:
 openclaw webhooks gmail setup --account you@gmail.com
 ```
 
-See [/automation/gmail-pubsub](/automation/gmail-pubsub) for details.
+See [/](/) for details.
 
 ## Remote mode notes
 

@@ -5,7 +5,7 @@ title: "FAQ"
 
 # FAQ
 
-Quick answers plus deeper troubleshooting for real-world setups (local dev, VPS, multi-agent, OAuth/API keys, model failover). For runtime diagnostics, see [Troubleshooting](/gateway/troubleshooting). For the full config reference, see [Configuration](/gateway/configuration).
+Quick answers plus deeper troubleshooting for real-world setups (local dev, VPS, multi-agent, OAuth/API keys, model failover). For runtime diagnostics, see [Troubleshooting](/). For the full config reference, see [Configuration](/).
 
 ## Table of contents
 
@@ -227,7 +227,7 @@ Quick answers plus deeper troubleshooting for real-world setups (local dev, VPS,
    openclaw status --deep
    ```
 
-   Runs gateway health checks + provider probes (requires a reachable gateway). See [Health](/gateway/health).
+   Runs gateway health checks + provider probes (requires a reachable gateway). See [Health](/).
 
 5. **Tail the latest log**
 
@@ -241,7 +241,7 @@ Quick answers plus deeper troubleshooting for real-world setups (local dev, VPS,
    tail -f "$(ls -t /tmp/openclaw/openclaw-*.log | head -1)"
    ```
 
-   File logs are separate from service logs; see [Logging](/logging) and [Troubleshooting](/gateway/troubleshooting).
+   File logs are separate from service logs; see [Logging](/) and [Troubleshooting](/).
 
 6. **Run the doctor (repairs)**
 
@@ -249,14 +249,14 @@ Quick answers plus deeper troubleshooting for real-world setups (local dev, VPS,
    openclaw doctor
    ```
 
-   Repairs/migrates config/state + runs health checks. See [Doctor](/gateway/doctor).
+   Repairs/migrates config/state + runs health checks. See [Doctor](/).
 
 7. **Gateway snapshot**
    ```bash
    openclaw health --json
    openclaw health --verbose   # shows the target URL + config path on errors
    ```
-   Asks the running gateway for a full snapshot (WS-only). See [Health](/gateway/health).
+   Asks the running gateway for a full snapshot (WS-only). See [Health](/).
 
 ## Quick start and first-run setup
 
@@ -274,7 +274,7 @@ setup (PATH, services, permissions, auth files). Give them the **full source che
 the hackable (git) install:
 
 ```bash
-curl -fsSL https://openclaw.ai/install.sh | bash -s -- --install-method git
+curl -fsSL https://openclaw.ai/.sh | bash -s -- --install-method git
 ```
 
 This installs OpenClaw **from a git checkout**, so the agent can read the code + docs and
@@ -306,14 +306,14 @@ Other useful CLI checks: `openclaw status --all`, `openclaw logs --follow`,
 `openclaw gateway status`, `openclaw health --verbose`.
 
 Quick debug loop: [First 60 seconds if something's broken](#first-60-seconds-if-somethings-broken).
-Install docs: [Install](/install), [Installer flags](/install/installer), [Updating](/install/updating).
+Install docs: [Install](/), [Installer flags](//er), [Updating](//updating).
 
 ### What's the recommended way to install and set up OpenClaw
 
 The repo recommends running from source and using the onboarding wizard:
 
 ```bash
-curl -fsSL https://openclaw.ai/install.sh | bash
+curl -fsSL https://openclaw.ai/.sh | bash
 openclaw onboard --install-daemon
 ```
 
@@ -350,7 +350,7 @@ The wizard now opens your browser with a tokenized dashboard URL right after onb
 - **Tailnet bind**: run `openclaw gateway --bind tailnet --token "<token>"`, open `http://<tailscale-ip>:18789/`, paste token in dashboard settings.
 - **SSH tunnel**: `ssh -N -L 18789:127.0.0.1:18789 user@host` then open `http://127.0.0.1:18789/?token=...` from `openclaw dashboard`.
 
-See [Dashboard](/web/dashboard) and [Web surfaces](/web) for bind modes and auth details.
+See [Dashboard](/) and [Web surfaces](/) for bind modes and auth details.
 
 ### What runtime do I need
 
@@ -365,7 +365,7 @@ If you want extra headroom (logs, media, other services), **2GB is recommended**
 not a hard minimum.
 
 Tip: a small Pi/VPS can host the Gateway, and you can pair **nodes** on your laptop/phone for
-local screen/camera/canvas or command execution. See [Nodes](/nodes).
+local screen/camera/canvas or command execution. See [Nodes](/).
 
 ### Any tips for Raspberry Pi installs
 
@@ -376,7 +376,7 @@ Short version: it works, but expect rough edges.
 - Start without channels/skills, then add them one by one.
 - If you hit weird binary issues, it is usually an **ARM compatibility** problem.
 
-Docs: [Linux](/platforms/linux), [Install](/install).
+Docs: [Linux](/), [Install](/).
 
 ### It is stuck on wake up my friend onboarding will not hatch What now
 
@@ -405,7 +405,7 @@ openclaw doctor
 ```
 
 If the Gateway is remote, ensure the tunnel/Tailscale connection is up and that the UI
-is pointed at the right Gateway. See [Remote access](/gateway/remote).
+is pointed at the right Gateway. See [Remote access](/).
 
 ### Can I migrate my setup to a new machine Mac mini without redoing onboarding
 
@@ -425,9 +425,9 @@ remote mode, remember the gateway host owns the session store and workspace.
 up **memory + bootstrap files**, but **not** session history or auth. Those live
 under `~/.openclaw/` (for example `~/.openclaw/agents/<agentId>/sessions/`).
 
-Related: [Migrating](/install/migrating), [Where things live on disk](/help/faq#where-does-openclaw-store-its-data),
-[Agent workspace](/concepts/agent-workspace), [Doctor](/gateway/doctor),
-[Remote mode](/gateway/remote).
+Related: [Migrating](//migrating), [Where things live on disk](/),
+[Agent workspace](/), [Doctor](/),
+[Remote mode](/).
 
 ### Where do I see whats new in the latest version
 
@@ -442,7 +442,7 @@ section is the latest shipped version. Entries are grouped by **Highlights**, **
 
 Some Comcast/Xfinity connections incorrectly block `docs.openclaw.ai` via Xfinity
 Advanced Security. Disable it or allowlist `docs.openclaw.ai`, then retry. More
-detail: [Troubleshooting](/help/troubleshooting#docsopenclawai-shows-an-ssl-error-comcastxfinity).
+detail: [Troubleshooting](/).
 Please help us unblock it by reporting here: https://spa.xfinity.com/check_url_status.
 
 If you still can't reach the site, the docs are mirrored on GitHub:
@@ -470,17 +470,17 @@ https://github.com/openclaw/openclaw/blob/main/CHANGELOG.md
 One‑liners (macOS/Linux):
 
 ```bash
-curl -fsSL --proto '=https' --tlsv1.2 https://openclaw.ai/install.sh | bash -s -- --beta
+curl -fsSL --proto '=https' --tlsv1.2 https://openclaw.ai/.sh | bash -s -- --beta
 ```
 
 ```bash
-curl -fsSL --proto '=https' --tlsv1.2 https://openclaw.ai/install.sh | bash -s -- --install-method git
+curl -fsSL --proto '=https' --tlsv1.2 https://openclaw.ai/.sh | bash -s -- --install-method git
 ```
 
 Windows installer (PowerShell):
-https://openclaw.ai/install.ps1
+https://openclaw.ai/.ps1
 
-More detail: [Development channels](/install/development-channels) and [Installer flags](/install/installer).
+More detail: [Development channels](//development-channels) and [Installer flags](//er).
 
 ### How long does install and onboarding usually take
 
@@ -489,8 +489,8 @@ Rough guide:
 - **Install:** 2-5 minutes
 - **Onboarding:** 5-15 minutes depending on how many channels/models you configure
 
-If it hangs, use [Installer stuck](/help/faq#installer-stuck-how-do-i-get-more-feedback)
-and the fast debug loop in [Im stuck](/help/faq#im-stuck--whats-the-fastest-way-to-get-unstuck).
+If it hangs, use [Installer stuck](/)
+and the fast debug loop in [Im stuck](/).
 
 ### How do I try the latest bits
 
@@ -507,7 +507,7 @@ This switches to the `main` branch and updates from source.
 2. **Hackable install (from the installer site):**
 
 ```bash
-curl -fsSL https://openclaw.ai/install.sh | bash -s -- --install-method git
+curl -fsSL https://openclaw.ai/.sh | bash -s -- --install-method git
 ```
 
 That gives you a local repo you can edit, then update via git.
@@ -521,30 +521,30 @@ pnpm install
 pnpm build
 ```
 
-Docs: [Update](/cli/update), [Development channels](/install/development-channels),
-[Install](/install).
+Docs: [Update](/), [Development channels](//development-channels),
+[Install](/).
 
 ### Installer stuck How do I get more feedback
 
 Re-run the installer with **verbose output**:
 
 ```bash
-curl -fsSL https://openclaw.ai/install.sh | bash -s -- --verbose
+curl -fsSL https://openclaw.ai/.sh | bash -s -- --verbose
 ```
 
 Beta install with verbose:
 
 ```bash
-curl -fsSL https://openclaw.ai/install.sh | bash -s -- --beta --verbose
+curl -fsSL https://openclaw.ai/.sh | bash -s -- --beta --verbose
 ```
 
 For a hackable (git) install:
 
 ```bash
-curl -fsSL https://openclaw.ai/install.sh | bash -s -- --install-method git --verbose
+curl -fsSL https://openclaw.ai/.sh | bash -s -- --install-method git --verbose
 ```
 
-More options: [Installer flags](/install/installer).
+More options: [Installer flags](//er).
 
 ### Windows install says git not found or openclaw not recognized
 
@@ -566,7 +566,7 @@ Two common Windows issues:
 - Close and reopen PowerShell after updating PATH.
 
 If you want the smoothest Windows setup, use **WSL2** instead of native Windows.
-Docs: [Windows](/platforms/windows).
+Docs: [Windows](/).
 
 ### The docs didnt answer my question how do I get a better answer
 
@@ -574,34 +574,34 @@ Use the **hackable (git) install** so you have the full source and docs locally,
 your bot (or Claude/Codex) _from that folder_ so it can read the repo and answer precisely.
 
 ```bash
-curl -fsSL https://openclaw.ai/install.sh | bash -s -- --install-method git
+curl -fsSL https://openclaw.ai/.sh | bash -s -- --install-method git
 ```
 
-More detail: [Install](/install) and [Installer flags](/install/installer).
+More detail: [Install](/) and [Installer flags](//er).
 
 ### How do I install OpenClaw on Linux
 
 Short answer: follow the Linux guide, then run the onboarding wizard.
 
-- Linux quick path + service install: [Linux](/platforms/linux).
-- Full walkthrough: [Getting Started](/start/getting-started).
-- Installer + updates: [Install & updates](/install/updating).
+- Linux quick path + service install: [Linux](/).
+- Full walkthrough: [Getting Started](/).
+- Installer + updates: [Install & updates](//updating).
 
 ### How do I install OpenClaw on a VPS
 
 Any Linux VPS works. Install on the server, then use SSH/Tailscale to reach the Gateway.
 
-Guides: [exe.dev](/platforms/exe-dev), [Hetzner](/platforms/hetzner), [Fly.io](/platforms/fly).  
-Remote access: [Gateway remote](/gateway/remote).
+Guides: [exe.dev](/), [Hetzner](/), [Fly.io](/).  
+Remote access: [Gateway remote](/).
 
 ### Where are the cloudVPS install guides
 
 We keep a **hosting hub** with the common providers. Pick one and follow the guide:
 
-- [VPS hosting](/vps) (all providers in one place)
-- [Fly.io](/platforms/fly)
-- [Hetzner](/platforms/hetzner)
-- [exe.dev](/platforms/exe-dev)
+- [VPS hosting](/) (all providers in one place)
+- [Fly.io](/)
+- [Hetzner](/)
+- [exe.dev](/)
 
 How it works in the cloud: the **Gateway runs on the server**, and you access it
 from your laptop/phone via the Control UI (or Tailscale/SSH). Your state + workspace
@@ -611,8 +611,8 @@ You can pair **nodes** (Mac/iOS/Android/headless) to that cloud Gateway to acces
 local screen/camera/canvas or run commands on your laptop while keeping the
 Gateway in the cloud.
 
-Hub: [Platforms](/platforms). Remote access: [Gateway remote](/gateway/remote).
-Nodes: [Nodes](/nodes), [Nodes CLI](/cli/nodes).
+Hub: [Platforms](/). Remote access: [Gateway remote](/).
+Nodes: [Nodes](/), [Nodes CLI](/cli/).
 
 ### Can I ask OpenClaw to update itself
 
@@ -637,7 +637,7 @@ openclaw update --yes --no-restart
 openclaw gateway restart
 ```
 
-Docs: [Update](/cli/update), [Updating](/install/updating).
+Docs: [Update](/), [Updating](//updating).
 
 ### What does the onboarding wizard actually do
 
@@ -658,8 +658,8 @@ No. You can run OpenClaw with **API keys** (Anthropic/OpenAI/others) or with
 **local‑only models** so your data stays on your device. Subscriptions (Claude
 Pro/Max or OpenAI Codex) are optional ways to authenticate those providers.
 
-Docs: [Anthropic](/providers/anthropic), [OpenAI](/providers/openai),
-[Local models](/gateway/local-models), [Models](/concepts/models).
+Docs: [Anthropic](/), [OpenAI](/),
+[Local models](/), [Models](/).
 
 ### Can I use Claude Max subscription without an API key
 
@@ -673,7 +673,7 @@ If you want the most explicit, supported path, use an Anthropic API key.
 
 ### How does Anthropic setuptoken auth work
 
-`claude setup-token` generates a **token string** via the Claude Code CLI (it is not available in the web console). You can run it on **any machine**. Choose **Anthropic token (paste setup-token)** in the wizard or paste it with `openclaw models auth paste-token --provider anthropic`. The token is stored as an auth profile for the **anthropic** provider and used like an API key (no auto-refresh). More detail: [OAuth](/concepts/oauth).
+`claude setup-token` generates a **token string** via the Claude Code CLI (it is not available in the web console). You can run it on **any machine**. Choose **Anthropic token (paste setup-token)** in the wizard or paste it with `openclaw models auth paste-token --provider anthropic`. The token is stored as an auth profile for the **anthropic** provider and used like an API key (no auto-refresh). More detail: [OAuth](/).
 
 ### Where do I find an Anthropic setuptoken
 
@@ -683,11 +683,11 @@ It is **not** in the Anthropic Console. The setup-token is generated by the **Cl
 claude setup-token
 ```
 
-Copy the token it prints, then choose **Anthropic token (paste setup-token)** in the wizard. If you want to run it on the gateway host, use `openclaw models auth setup-token --provider anthropic`. If you ran `claude setup-token` elsewhere, paste it on the gateway host with `openclaw models auth paste-token --provider anthropic`. See [Anthropic](/providers/anthropic).
+Copy the token it prints, then choose **Anthropic token (paste setup-token)** in the wizard. If you want to run it on the gateway host, use `openclaw models auth setup-token --provider anthropic`. If you ran `claude setup-token` elsewhere, paste it on the gateway host with `openclaw models auth paste-token --provider anthropic`. See [Anthropic](/).
 
 ### Do you support Claude subscription auth (Claude Pro/Max)
 
-Yes — via **setup-token**. OpenClaw no longer reuses Claude Code CLI OAuth tokens; use a setup-token or an Anthropic API key. Generate the token anywhere and paste it on the gateway host. See [Anthropic](/providers/anthropic) and [OAuth](/concepts/oauth).
+Yes — via **setup-token**. OpenClaw no longer reuses Claude Code CLI OAuth tokens; use a setup-token or an Anthropic API key. Generate the token anywhere and paste it on the gateway host. See [Anthropic](/) and [OAuth](/).
 
 Note: Claude subscription access is governed by Anthropic’s terms. For production or multi‑user workloads, API keys are usually the safer choice.
 
@@ -699,22 +699,22 @@ reset or upgrade your plan. If you use an **Anthropic API key**, check the Anthr
 for usage/billing and raise limits as needed.
 
 Tip: set a **fallback model** so OpenClaw can keep replying while a provider is rate‑limited.
-See [Models](/cli/models) and [OAuth](/concepts/oauth).
+See [Models](/) and [OAuth](/).
 
 ### Is AWS Bedrock supported
 
-Yes - via pi‑ai’s **Amazon Bedrock (Converse)** provider with **manual config**. You must supply AWS credentials/region on the gateway host and add a Bedrock provider entry in your models config. See [Amazon Bedrock](/bedrock) and [Model providers](/providers/models). If you prefer a managed key flow, an OpenAI‑compatible proxy in front of Bedrock is still a valid option.
+Yes - via pi‑ai’s **Amazon Bedrock (Converse)** provider with **manual config**. You must supply AWS credentials/region on the gateway host and add a Bedrock provider entry in your models config. See [Amazon Bedrock](/) and [Model providers](/). If you prefer a managed key flow, an OpenAI‑compatible proxy in front of Bedrock is still a valid option.
 
 ### How does Codex auth work
 
-OpenClaw supports **OpenAI Code (Codex)** via OAuth (ChatGPT sign-in). The wizard can run the OAuth flow and will set the default model to `openai-codex/gpt-5.2` when appropriate. See [Model providers](/concepts/model-providers) and [Wizard](/start/wizard).
+OpenClaw supports **OpenAI Code (Codex)** via OAuth (ChatGPT sign-in). The wizard can run the OAuth flow and will set the default model to `openai-codex/gpt-5.2` when appropriate. See [Model providers](/) and [Wizard](/).
 
 ### Do you support OpenAI subscription auth Codex OAuth
 
 Yes. OpenClaw fully supports **OpenAI Code (Codex) subscription OAuth**. The onboarding wizard
 can run the OAuth flow for you.
 
-See [OAuth](/concepts/oauth), [Model providers](/concepts/model-providers), and [Wizard](/start/wizard).
+See [OAuth](/), [Model providers](/), and [Wizard](/).
 
 ### How do I set up Gemini CLI OAuth
 
@@ -725,11 +725,11 @@ Steps:
 1. Enable the plugin: `openclaw plugins enable google-gemini-cli-auth`
 2. Login: `openclaw models auth login --provider google-gemini-cli --set-default`
 
-This stores OAuth tokens in auth profiles on the gateway host. Details: [Model providers](/concepts/model-providers).
+This stores OAuth tokens in auth profiles on the gateway host. Details: [Model providers](/).
 
 ### Is a local model OK for casual chats
 
-Usually no. OpenClaw needs large context + strong safety; small cards truncate and leak. If you must, run the **largest** MiniMax M2.1 build you can locally (LM Studio) and see [/gateway/local-models](/gateway/local-models). Smaller/quantized models increase prompt-injection risk - see [Security](/gateway/security).
+Usually no. OpenClaw needs large context + strong safety; small cards truncate and leak. If you must, run the **largest** MiniMax M2.1 build you can locally (LM Studio) and see [/](/). Smaller/quantized models increase prompt-injection risk - see [Security](/).
 
 ### How do I keep hosted model traffic in a specific region
 
@@ -744,7 +744,7 @@ You only need a Mac **for macOS‑only tools**. For iMessage, you can keep the G
 and run `imsg` on any Mac over SSH by pointing `channels.imessage.cliPath` at an SSH wrapper.
 If you want other macOS‑only tools, run the Gateway on a Mac or pair a macOS node.
 
-Docs: [iMessage](/channels/imessage), [Nodes](/nodes), [Mac remote mode](/platforms/mac/remote).
+Docs: [iMessage](/), [Nodes](/), [Mac remote mode](//mac/remote).
 
 ### Do I need a Mac mini for iMessage support
 
@@ -758,8 +758,8 @@ Common setups:
   runs `imsg` on the Mac.
 - Run everything on the Mac if you want the simplest single‑machine setup.
 
-Docs: [iMessage](/channels/imessage), [BlueBubbles](/channels/bluebubbles),
-[Mac remote mode](/platforms/mac/remote).
+Docs: [iMessage](/), [BlueBubbles](/),
+[Mac remote mode](//mac/remote).
 
 ### If I buy a Mac mini to run OpenClaw can I connect it to my MacBook Pro
 
@@ -773,7 +773,7 @@ Common pattern:
 - MacBook Pro runs the macOS app or a node host and pairs to the Gateway.
 - Use `openclaw nodes status` / `openclaw nodes list` to see it.
 
-Docs: [Nodes](/nodes), [Nodes CLI](/cli/nodes).
+Docs: [Nodes](/), [Nodes CLI](/cli/).
 
 ### Can I use Bun
 
@@ -799,22 +799,22 @@ Third-party (less private):
 
 - DM `@userinfobot` or `@getidsbot`.
 
-See [/channels/telegram](/channels/telegram#access-control-dms--groups).
+See [//telegram](/).
 
 ### Can multiple people use one WhatsApp number with different OpenClaw instances
 
-Yes, via **multi‑agent routing**. Bind each sender’s WhatsApp **DM** (peer `kind: "dm"`, sender E.164 like `+15551234567`) to a different `agentId`, so each person gets their own workspace and session store. Replies still come from the **same WhatsApp account**, and DM access control (`channels.whatsapp.dmPolicy` / `channels.whatsapp.allowFrom`) is global per WhatsApp account. See [Multi-Agent Routing](/concepts/multi-agent) and [WhatsApp](/channels/whatsapp).
+Yes, via **multi‑agent routing**. Bind each sender’s WhatsApp **DM** (peer `kind: "dm"`, sender E.164 like `+15551234567`) to a different `agentId`, so each person gets their own workspace and session store. Replies still come from the **same WhatsApp account**, and DM access control (`channels.whatsapp.dmPolicy` / `channels.whatsapp.allowFrom`) is global per WhatsApp account. See [Multi-Agent Routing](/) and [WhatsApp](/).
 
 ### Can I run a fast chat agent and an Opus for coding agent
 
-Yes. Use multi‑agent routing: give each agent its own default model, then bind inbound routes (provider account or specific peers) to each agent. Example config lives in [Multi-Agent Routing](/concepts/multi-agent). See also [Models](/concepts/models) and [Configuration](/gateway/configuration).
+Yes. Use multi‑agent routing: give each agent its own default model, then bind inbound routes (provider account or specific peers) to each agent. Example config lives in [Multi-Agent Routing](/). See also [Models](/) and [Configuration](/).
 
 ### Does Homebrew work on Linux
 
 Yes. Homebrew supports Linux (Linuxbrew). Quick setup:
 
 ```bash
-/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew//HEAD/.sh)"
 echo 'eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"' >> ~/.profile
 eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
 brew install <formula>
@@ -830,7 +830,7 @@ Recent builds also prepend common user bin dirs on Linux systemd services (for e
 - **npm install:** global CLI install, no repo, best for “just run it.”
   Updates come from npm dist‑tags.
 
-Docs: [Getting started](/start/getting-started), [Updating](/install/updating).
+Docs: [Getting started](/), [Updating](//updating).
 
 ### Can I switch between npm and git installs later
 
@@ -859,7 +859,7 @@ openclaw gateway restart
 
 Doctor detects a gateway service entrypoint mismatch and offers to rewrite the service config to match the current install (use `--repair` in automation).
 
-Backup tips: see [Backup strategy](/help/faq#whats-the-recommended-backup-strategy).
+Backup tips: see [Backup strategy](/).
 
 ### Should I run the Gateway on my laptop or a VPS
 
@@ -876,7 +876,7 @@ lowest friction and you’re okay with sleep/restarts, run it locally.
 - **Pros:** always‑on, stable network, no laptop sleep issues, easier to keep running.
 - **Cons:** often run headless (use screenshots), remote file access only, you must SSH for updates.
 
-**OpenClaw-specific note:** WhatsApp/Telegram/Slack/Mattermost (plugin)/Discord all work fine from a VPS. The only real trade-off is **headless browser** vs a visible window. See [Browser](/tools/browser).
+**OpenClaw-specific note:** WhatsApp/Telegram/Slack/Mattermost (plugin)/Discord all work fine from a VPS. The only real trade-off is **headless browser** vs a visible window. See [Browser](/).
 
 **Recommended default:** VPS if you had gateway disconnects before. Local is great when you’re actively using the Mac and want local file access or UI automation with a visible browser.
 
@@ -887,8 +887,8 @@ Not required, but **recommended for reliability and isolation**.
 - **Dedicated host (VPS/Mac mini/Pi):** always‑on, fewer sleep/reboot interruptions, cleaner permissions, easier to keep running.
 - **Shared laptop/desktop:** totally fine for testing and active use, but expect pauses when the machine sleeps or updates.
 
-If you want the best of both worlds, keep the Gateway on a dedicated host and pair your laptop as a **node** for local screen/camera/exec tools. See [Nodes](/nodes).
-For security guidance, read [Security](/gateway/security).
+If you want the best of both worlds, keep the Gateway on a dedicated host and pair your laptop as a **node** for local screen/camera/exec tools. See [Nodes](/).
+For security guidance, read [Security](/).
 
 ### What are the minimum VPS requirements and recommended OS
 
@@ -899,7 +899,7 @@ OpenClaw is lightweight. For a basic Gateway + one chat channel:
 
 OS: use **Ubuntu LTS** (or any modern Debian/Ubuntu). The Linux install path is best tested there.
 
-Docs: [Linux](/platforms/linux), [VPS hosting](/vps).
+Docs: [Linux](/), [VPS hosting](/).
 
 ### Can I run OpenClaw in a VM and what are the requirements
 
@@ -913,8 +913,8 @@ Baseline guidance:
 - **OS:** Ubuntu LTS or another modern Debian/Ubuntu.
 
 If you are on Windows, **WSL2 is the easiest VM style setup** and has the best tooling
-compatibility. See [Windows](/platforms/windows), [VPS hosting](/vps).
-If you are running macOS in a VM, see [macOS VM](/platforms/macos-vm).
+compatibility. See [Windows](/), [VPS hosting](/).
+If you are running macOS in a VM, see [macOS VM](//macos-vm).
 
 ## What is OpenClaw?
 
@@ -942,8 +942,8 @@ Highlights:
   workspace and defaults.
 - **Open source and hackable:** inspect, extend, and self-host without vendor lock‑in.
 
-Docs: [Gateway](/gateway), [Channels](/channels), [Multi‑agent](/concepts/multi-agent),
-[Memory](/concepts/memory).
+Docs: [Gateway](/), [Channels](/), [Multi‑agent](/),
+[Memory](/).
 
 ### I just set it up what should I do first
 
@@ -976,7 +976,7 @@ For **outreach or ad runs**, keep a human in the loop. Avoid spam, follow local 
 platform policies, and review anything before it is sent. The safest pattern is to let
 OpenClaw draft and you approve.
 
-Docs: [Security](/gateway/security).
+Docs: [Security](/).
 
 ### What are the advantages vs Claude Code for web development
 
@@ -1012,7 +1012,7 @@ Today the supported patterns are:
 - **Sub-agents**: route tasks to separate agents with different default models.
 - **On-demand switch**: use `/model` to switch the current session model at any time.
 
-See [Cron jobs](/automation/cron-jobs), [Multi-Agent Routing](/concepts/multi-agent), and [Slash commands](/tools/slash-commands).
+See [Cron jobs](/), [Multi-Agent Routing](/), and [Slash commands](/).
 
 ### The bot freezes while doing heavy work How do I offload that
 
@@ -1025,7 +1025,7 @@ Use `/status` in chat to see what the Gateway is doing right now (and whether it
 Token tip: long tasks and sub-agents both consume tokens. If cost is a concern, set a
 cheaper model for sub-agents via `agents.defaults.subagents.model`.
 
-Docs: [Sub-agents](/tools/subagents).
+Docs: [Sub-agents](/).
 
 ### Cron or reminders do not fire What should I check
 
@@ -1045,7 +1045,7 @@ openclaw cron run <jobId> --force
 openclaw cron runs --id <jobId> --limit 50
 ```
 
-Docs: [Cron jobs](/automation/cron-jobs), [Cron vs Heartbeat](/automation/cron-vs-heartbeat).
+Docs: [Cron jobs](/), [Cron vs Heartbeat](/).
 
 ### How do I install skills on Linux
 
@@ -1070,8 +1070,8 @@ Yes. Use the Gateway scheduler:
 - **Heartbeat** for “main session” periodic checks.
 - **Isolated jobs** for autonomous agents that post summaries or deliver to chats.
 
-Docs: [Cron jobs](/automation/cron-jobs), [Cron vs Heartbeat](/automation/cron-vs-heartbeat),
-[Heartbeat](/gateway/heartbeat).
+Docs: [Cron jobs](/), [Cron vs Heartbeat](/),
+[Heartbeat](//heartbeat).
 
 **Can I run Apple macOS only skills from Linux**
 
@@ -1105,7 +1105,7 @@ Keep the Gateway on Linux, but make the required CLI binaries resolve to SSH wra
    ```
 4. Start a new session so the skills snapshot refreshes.
 
-For iMessage specifically, you can also point `channels.imessage.cliPath` at an SSH wrapper (OpenClaw only needs stdio). See [iMessage](/channels/imessage).
+For iMessage specifically, you can also point `channels.imessage.cliPath` at an SSH wrapper (OpenClaw only needs stdio). See [iMessage](/).
 
 ### Do you have a Notion or HeyGen integration
 
@@ -1131,7 +1131,7 @@ clawhub install <skill-slug>
 clawhub update --all
 ```
 
-ClawHub installs into `./skills` under your current directory (or falls back to your configured OpenClaw workspace); OpenClaw treats that as `<workspace>/skills` on the next session. For shared skills across agents, place them in `~/.openclaw/skills/<name>/SKILL.md`. Some skills expect binaries installed via Homebrew; on Linux that means Linuxbrew (see the Homebrew Linux FAQ entry above). See [Skills](/tools/skills) and [ClawHub](/tools/clawhub).
+ClawHub installs into `./skills` under your current directory (or falls back to your configured OpenClaw workspace); OpenClaw treats that as `<workspace>/skills` on the next session. For shared skills across agents, place them in `~/.openclaw/skills/<name>/SKILL.md`. Some skills expect binaries installed via Homebrew; on Linux that means Linuxbrew (see the Homebrew Linux FAQ entry above). See [Skills](/) and [ClawHub](/).
 
 ### How do I install the Chrome extension for browser takeover
 
@@ -1144,7 +1144,7 @@ openclaw browser extension path
 
 Then Chrome → `chrome://extensions` → enable “Developer mode” → “Load unpacked” → pick that folder.
 
-Full guide (including remote Gateway + security notes): [Chrome extension](/tools/chrome-extension)
+Full guide (including remote Gateway + security notes): [Chrome extension](/)
 
 If the Gateway runs on the same machine as Chrome (default setup), you usually **do not** need anything extra.
 If the Gateway runs elsewhere, run a node host on the browser machine so the Gateway can proxy browser actions.
@@ -1154,7 +1154,7 @@ You still need to click the extension button on the tab you want to control (it 
 
 ### Is there a dedicated sandboxing doc
 
-Yes. See [Sandboxing](/gateway/sandboxing). For Docker-specific setup (full gateway in Docker or sandbox images), see [Docker](/install/docker).
+Yes. See [Sandboxing](//sandboxing). For Docker-specific setup (full gateway in Docker or sandbox images), see [Docker](//docker).
 
 **Can I keep DMs personal but make groups public sandboxed with one agent**
 
@@ -1162,13 +1162,13 @@ Yes - if your private traffic is **DMs** and your public traffic is **groups**.
 
 Use `agents.defaults.sandbox.mode: "non-main"` so group/channel sessions (non-main keys) run in Docker, while the main DM session stays on-host. Then restrict what tools are available in sandboxed sessions via `tools.sandbox.tools`.
 
-Setup walkthrough + example config: [Groups: personal DMs + public groups](/concepts/groups#pattern-personal-dms-public-groups-single-agent)
+Setup walkthrough + example config: [Groups: personal DMs + public groups](/)
 
-Key config reference: [Gateway configuration](/gateway/configuration#agentsdefaultssandbox)
+Key config reference: [Gateway configuration](/#agentsdefaultssandbox)
 
 ### How do I bind a host folder into the sandbox
 
-Set `agents.defaults.sandbox.docker.binds` to `["host:path:mode"]` (e.g., `"/home/user/src:/src:ro"`). Global + per-agent binds merge; per-agent binds are ignored when `scope: "shared"`. Use `:ro` for anything sensitive and remember binds bypass the sandbox filesystem walls. See [Sandboxing](/gateway/sandboxing#custom-bind-mounts) and [Sandbox vs Tool Policy vs Elevated](/gateway/sandbox-vs-tool-policy-vs-elevated#bind-mounts-security-quick-check) for examples and safety notes.
+Set `agents.defaults.sandbox.docker.binds` to `["host:path:mode"]` (e.g., `"/home/user/src:/src:ro"`). Global + per-agent binds merge; per-agent binds are ignored when `scope: "shared"`. Use `:ro` for anything sensitive and remember binds bypass the sandbox filesystem walls. See [Sandboxing](//sandboxing#custom-bind-mounts) and [Sandbox vs Tool Policy vs Elevated](//sandbox-vs-tool-policy-vs-elevated#bind-mounts-security-quick-check) for examples and safety notes.
 
 ### How does memory work
 
@@ -1179,7 +1179,7 @@ OpenClaw memory is just Markdown files in the agent workspace:
 
 OpenClaw also runs a **silent pre-compaction memory flush** to remind the model
 to write durable notes before auto-compaction. This only runs when the workspace
-is writable (read-only sandboxes skip it). See [Memory](/concepts/memory).
+is writable (read-only sandboxes skip it). See [Memory](/).
 
 ### Memory keeps forgetting things How do I make it stick
 
@@ -1190,7 +1190,7 @@ This is still an area we are improving. It helps to remind the model to store me
 it will know what to do. If it keeps forgetting, verify the Gateway is using the same
 workspace on every run.
 
-Docs: [Memory](/concepts/memory), [Agent workspace](/concepts/agent-workspace).
+Docs: [Memory](/), [Agent workspace](/).
 
 ### Does semantic memory search require an OpenAI API key
 
@@ -1210,7 +1210,7 @@ If you’d rather stay local, set `memorySearch.provider = "local"` (and optiona
 `memorySearch.fallback = "none"`). If you want Gemini embeddings, set
 `memorySearch.provider = "gemini"` and provide `GEMINI_API_KEY` (or
 `memorySearch.remote.apiKey`). We support **OpenAI, Gemini, or local** embedding
-models - see [Memory](/concepts/memory) for the setup details.
+models - see [Memory](/) for the setup details.
 
 ### Does memory persist forever What are the limits
 
@@ -1219,7 +1219,7 @@ storage, not the model. The **session context** is still limited by the model
 context window, so long conversations can compact or truncate. That is why
 memory search exists - it pulls only the relevant parts back into context.
 
-Docs: [Memory](/concepts/memory), [Context](/concepts/context).
+Docs: [Memory](/), [Context](/).
 
 ## Where things live on disk
 
@@ -1235,7 +1235,7 @@ No - **OpenClaw’s state is local**, but **external services still see what you
 - **You control the footprint:** using local models keeps prompts on your machine, but channel
   traffic still goes through the channel’s servers.
 
-Related: [Agent workspace](/concepts/agent-workspace), [Memory](/concepts/memory).
+Related: [Agent workspace](/), [Memory](/).
 
 ### Where does OpenClaw store its data
 
@@ -1280,7 +1280,7 @@ workspace, not your local laptop).
 Tip: if you want a durable behavior or preference, ask the bot to **write it into
 AGENTS.md or MEMORY.md** rather than relying on chat history.
 
-See [Agent workspace](/concepts/agent-workspace) and [Memory](/concepts/memory).
+See [Agent workspace](/) and [Memory](/).
 
 ### What's the recommended backup strategy
 
@@ -1292,18 +1292,18 @@ Do **not** commit anything under `~/.openclaw` (credentials, sessions, tokens).
 If you need a full restore, back up both the workspace and the state directory
 separately (see the migration question above).
 
-Docs: [Agent workspace](/concepts/agent-workspace).
+Docs: [Agent workspace](/).
 
 ### How do I completely uninstall OpenClaw
 
-See the dedicated guide: [Uninstall](/install/uninstall).
+See the dedicated guide: [Uninstall](//uninstall).
 
 ### Can agents work outside the workspace
 
 Yes. The workspace is the **default cwd** and memory anchor, not a hard sandbox.
 Relative paths resolve inside the workspace, but absolute paths can access other
 host locations unless sandboxing is enabled. If you need isolation, use
-[`agents.defaults.sandbox`](/gateway/sandboxing) or per‑agent sandbox settings. If you
+[`agents.defaults.sandbox`](//sandboxing) or per‑agent sandbox settings. If you
 want a repo to be the default working directory, point that agent’s
 `workspace` to the repo root. The OpenClaw repo is just source code; keep the
 workspace separate unless you intentionally want the agent to work inside it.
@@ -1322,7 +1322,7 @@ Example (repo as default cwd):
 
 ### Im in remote mode where is the session store
 
-Session state is owned by the **gateway host**. If you’re in remote mode, the session store you care about is on the remote machine, not your local laptop. See [Session management](/concepts/session).
+Session state is owned by the **gateway host**. If you’re in remote mode, the session store you care about is on the remote machine, not your local laptop. See [Session management](/).
 
 ## Config basics
 
@@ -1400,7 +1400,7 @@ Notes:
 - `web_fetch` is enabled by default (unless explicitly disabled).
 - Daemons read env vars from `~/.openclaw/.env` (or the service environment).
 
-Docs: [Web tools](/tools/web).
+Docs: [Web tools](/tools/).
 
 ### How do I run a central Gateway with specialized workers across devices
 
@@ -1412,7 +1412,7 @@ The common pattern is **one Gateway** (e.g. Raspberry Pi) plus **nodes** and **a
 - **Sub‑agents:** spawn background work from a main agent when you want parallelism.
 - **TUI:** connect to the Gateway and switch agents/sessions.
 
-Docs: [Nodes](/nodes), [Remote access](/gateway/remote), [Multi-Agent Routing](/concepts/multi-agent), [Sub-agents](/tools/subagents), [TUI](/tui).
+Docs: [Nodes](/), [Remote access](/), [Multi-Agent Routing](/), [Sub-agents](/), [TUI](/).
 
 ### Can the OpenClaw browser run headless
 
@@ -1429,7 +1429,7 @@ Yes. It’s a config option:
 }
 ```
 
-Default is `false` (headful). Headless is more likely to trigger anti‑bot checks on some sites. See [Browser](/tools/browser).
+Default is `false` (headful). Headless is more likely to trigger anti‑bot checks on some sites. See [Browser](/).
 
 Headless uses the **same Chromium engine** and works for most automation (forms, clicks, scraping, logins). The main differences:
 
@@ -1440,7 +1440,7 @@ Headless uses the **same Chromium engine** and works for most automation (forms,
 ### How do I use Brave for browser control
 
 Set `browser.executablePath` to your Brave binary (or any Chromium-based browser) and restart the Gateway.
-See the full config examples in [Browser](/tools/browser#use-brave-or-another-chromium-based-browser).
+See the full config examples in [Browser](/#use-brave-or-another-chromium-based-browser).
 
 ## Remote gateways + nodes
 
@@ -1474,9 +1474,9 @@ Typical setup:
 No separate TCP bridge is required; nodes connect over the Gateway WebSocket.
 
 Security reminder: pairing a macOS node allows `system.run` on that machine. Only
-pair devices you trust, and review [Security](/gateway/security).
+pair devices you trust, and review [Security](/).
 
-Docs: [Nodes](/nodes), [Gateway protocol](/gateway/protocol), [macOS remote mode](/platforms/mac/remote), [Security](/gateway/security).
+Docs: [Nodes](/), [Gateway protocol](//protocol), [macOS remote mode](//mac/remote), [Security](/).
 
 ### Tailscale is connected but I get no replies What now
 
@@ -1492,7 +1492,7 @@ Then verify auth and routing:
 - If you connect via SSH tunnel, confirm the local tunnel is up and points at the right port.
 - Confirm your allowlists (DM or group) include your account.
 
-Docs: [Tailscale](/gateway/tailscale), [Remote access](/gateway/remote), [Channels](/channels).
+Docs: [Tailscale](//tailscale), [Remote access](/), [Channels](/).
 
 ### Can two OpenClaw instances talk to each other local VPS
 
@@ -1505,7 +1505,7 @@ Have Bot A send a message to Bot B, then let Bot B reply as usual.
 **CLI bridge (generic):** run a script that calls the other Gateway with
 `openclaw agent --message ... --deliver`, targeting a chat where the other bot
 listens. If one bot is on a remote VPS, point your CLI at that remote Gateway
-via SSH/Tailscale (see [Remote access](/gateway/remote)).
+via SSH/Tailscale (see [Remote access](/)).
 
 Example pattern (run from a machine that can reach the target Gateway):
 
@@ -1516,7 +1516,7 @@ openclaw agent --message "Hello from local bot" --deliver --channel telegram --r
 Tip: add a guardrail so the two bots do not loop endlessly (mention-only, channel
 allowlists, or a "do not reply to bot messages" rule).
 
-Docs: [Remote access](/gateway/remote), [Agent CLI](/cli/agent), [Agent send](/tools/agent-send).
+Docs: [Remote access](/), [Agent CLI](/), [Agent send](/).
 
 ### Do I need separate VPSes for multiple agents
 
@@ -1544,7 +1544,7 @@ setup is an always‑on host plus your laptop as a node.
 SSH is fine for ad‑hoc shell access, but nodes are simpler for ongoing agent workflows and
 device automation.
 
-Docs: [Nodes](/nodes), [Nodes CLI](/cli/nodes), [Chrome extension](/tools/chrome-extension).
+Docs: [Nodes](/), [Nodes CLI](/cli/), [Chrome extension](/).
 
 ### Should I install on a second laptop or just add a node
 
@@ -1554,13 +1554,13 @@ currently macOS-only, but we plan to extend them to other OSes.
 
 Install a second Gateway only when you need **hard isolation** or two fully separate bots.
 
-Docs: [Nodes](/nodes), [Nodes CLI](/cli/nodes), [Multiple gateways](/gateway/multiple-gateways).
+Docs: [Nodes](/), [Nodes CLI](/cli/), [Multiple gateways](//multiple-gateways).
 
 ### Do nodes run a gateway service
 
-No. Only **one gateway** should run per host unless you intentionally run isolated profiles (see [Multiple gateways](/gateway/multiple-gateways)). Nodes are peripherals that connect
+No. Only **one gateway** should run per host unless you intentionally run isolated profiles (see [Multiple gateways](//multiple-gateways)). Nodes are peripherals that connect
 to the gateway (iOS/Android nodes, or macOS “node mode” in the menubar app). For headless node
-hosts and CLI control, see [Node host CLI](/cli/node).
+hosts and CLI control, see [Node host CLI](/).
 
 A full restart is required for `gateway`, `discovery`, and `canvasHost` changes.
 
@@ -1585,7 +1585,7 @@ Avoid it:
 - Use `openclaw config set` for small changes.
 - Use `openclaw configure` for interactive edits.
 
-Docs: [Config](/cli/config), [Configure](/cli/configure), [Doctor](/gateway/doctor).
+Docs: [Config](/), [Configure](/ure), [Doctor](/).
 
 ### What's a minimal sane config for a first install
 
@@ -1604,7 +1604,7 @@ Minimal steps:
 
 1. **Install + login on the VPS**
    ```bash
-   curl -fsSL https://tailscale.com/install.sh | sh
+   curl -fsSL https://tailscale.com/.sh | sh
    sudo tailscale up
    ```
 2. **Install + login on your Mac**
@@ -1621,7 +1621,7 @@ If you want the Control UI without SSH, use Tailscale Serve on the VPS:
 openclaw gateway --tailscale serve
 ```
 
-This keeps the gateway bound to loopback and exposes HTTPS via Tailscale. See [Tailscale](/gateway/tailscale).
+This keeps the gateway bound to loopback and exposes HTTPS via Tailscale. See [Tailscale](//tailscale).
 
 ### How do I connect a Mac node to a remote Gateway Tailscale Serve
 
@@ -1638,7 +1638,7 @@ Recommended setup:
    openclaw nodes approve <requestId>
    ```
 
-Docs: [Gateway protocol](/gateway/protocol), [Discovery](/gateway/discovery), [macOS remote mode](/platforms/mac/remote).
+Docs: [Gateway protocol](//protocol), [Discovery](//discovery), [macOS remote mode](//mac/remote).
 
 ## Env vars and .env loading
 
@@ -1662,7 +1662,7 @@ You can also define inline env vars in config (applied only if missing from the 
 }
 ```
 
-See [/environment](/environment) for full precedence and sources.
+See [/](/) for full precedence and sources.
 
 ### I started the Gateway via the service and my env vars disappeared What now
 
@@ -1708,13 +1708,13 @@ openclaw models status
 ```
 
 Copilot tokens are read from `COPILOT_GITHUB_TOKEN` (also `GH_TOKEN` / `GITHUB_TOKEN`).
-See [/concepts/model-providers](/concepts/model-providers) and [/environment](/environment).
+See [/](/) and [/](/).
 
 ## Sessions & multiple chats
 
 ### How do I start a fresh conversation
 
-Send `/new` or `/reset` as a standalone message. See [Session management](/concepts/session).
+Send `/new` or `/reset` as a standalone message. See [Session management](/).
 
 ### Do sessions reset automatically if I never send new
 
@@ -1740,7 +1740,7 @@ less efficient than using one bot with separate sessions. The typical model we
 envision is one bot you talk to, with different sessions for parallel work. That
 bot can also spawn sub-agents when needed.
 
-Docs: [Multi-agent routing](/concepts/multi-agent), [Sub-agents](/tools/subagents), [Agents CLI](/cli/agents).
+Docs: [Multi-agent routing](/), [Sub-agents](/), [Agents CLI](/s).
 
 ### Why did context get truncated midtask How do I prevent it
 
@@ -1777,7 +1777,7 @@ openclaw onboard --install-daemon
 
 Notes:
 
-- The onboarding wizard also offers **Reset** if it sees an existing config. See [Wizard](/start/wizard).
+- The onboarding wizard also offers **Reset** if it sees an existing config. See [Wizard](/).
 - If you used profiles (`--profile` / `OPENCLAW_PROFILE`), reset each state dir (defaults are `~/.openclaw-<profile>`).
 - Dev reset: `openclaw gateway --dev --reset` (dev-only; wipes dev config + credentials + sessions + workspace).
 
@@ -1804,7 +1804,7 @@ If it keeps happening:
 - Enable or tune **session pruning** (`agents.defaults.contextPruning`) to trim old tool output.
 - Use a model with a larger context window.
 
-Docs: [Compaction](/concepts/compaction), [Session pruning](/concepts/session-pruning), [Session management](/concepts/session).
+Docs: [Compaction](/), [Session pruning](/-pruning), [Session management](/).
 
 ### Why am I seeing LLM request rejected messagesNcontentXtooluseinput Field required
 
@@ -1834,7 +1834,7 @@ If `HEARTBEAT.md` exists but is effectively empty (only blank lines and markdown
 headers like `# Heading`), OpenClaw skips the heartbeat run to save API calls.
 If the file is missing, the heartbeat still runs and the model decides what to do.
 
-Per-agent overrides use `agents.list[].heartbeat`. Docs: [Heartbeat](/gateway/heartbeat).
+Per-agent overrides use `agents.list[].heartbeat`. Docs: [Heartbeat](//heartbeat).
 
 ### Do I need to add a bot account to a WhatsApp group
 
@@ -1871,7 +1871,7 @@ Option 2 (if already configured/allowlisted): list groups from config:
 openclaw directory groups list --channel whatsapp
 ```
 
-Docs: [WhatsApp](/channels/whatsapp), [Directory](/cli/directory), [Logs](/cli/logs).
+Docs: [WhatsApp](/), [Directory](/), [Logs](/).
 
 ### Why doesnt OpenClaw reply in a group
 
@@ -1880,11 +1880,11 @@ Two common causes:
 - Mention gating is on (default). You must @mention the bot (or match `mentionPatterns`).
 - You configured `channels.whatsapp.groups` without `"*"` and the group isn’t allowlisted.
 
-See [Groups](/concepts/groups) and [Group messages](/concepts/group-messages).
+See [Groups](/) and [Group messages](/).
 
 ### Do groupsthreads share context with DMs
 
-Direct chats collapse to the main session by default. Groups/channels have their own session keys, and Telegram topics / Discord threads are separate sessions. See [Groups](/concepts/groups) and [Group messages](/concepts/group-messages).
+Direct chats collapse to the main session by default. Groups/ have their own session keys, and Telegram topics / Discord threads are separate sessions. See [Groups](/) and [Group messages](/).
 
 ### How many workspaces and agents can I create
 
@@ -1916,8 +1916,8 @@ Best‑practice setup:
 - Slack channel(s) bound to those agents.
 - Local browser via extension relay (or a node) when needed.
 
-Docs: [Multi‑Agent Routing](/concepts/multi-agent), [Slack](/channels/slack),
-[Browser](/tools/browser), [Chrome extension](/tools/chrome-extension), [Nodes](/nodes).
+Docs: [Multi‑Agent Routing](/), [Slack](//slack),
+[Browser](/), [Chrome extension](/), [Nodes](/).
 
 ## Models: defaults, selection, aliases, switching
 
@@ -1938,18 +1938,18 @@ Models are referenced as `provider/model` (example: `anthropic/claude-opus-4-5`)
 **Reliable (less character):** `openai/gpt-5.2` - nearly as good as Opus, just less personality.  
 **Budget:** `zai/glm-4.7`.
 
-MiniMax M2.1 has its own docs: [MiniMax](/providers/minimax) and
-[Local models](/gateway/local-models).
+MiniMax M2.1 has its own docs: [MiniMax](/) and
+[Local models](/).
 
 Rule of thumb: use the **best model you can afford** for high-stakes work, and a cheaper
 model for routine chat or summaries. You can route models per agent and use sub-agents to
-parallelize long tasks (each sub-agent consumes tokens). See [Models](/concepts/models) and
-[Sub-agents](/tools/subagents).
+parallelize long tasks (each sub-agent consumes tokens). See [Models](/) and
+[Sub-agents](/).
 
 Strong warning: weaker/over-quantized models are more vulnerable to prompt
-injection and unsafe behavior. See [Security](/gateway/security).
+injection and unsafe behavior. See [Security](/).
 
-More context: [Models](/concepts/models).
+More context: [Models](/).
 
 ### Can I use selfhosted models llamacpp vLLM Ollama
 
@@ -1960,9 +1960,9 @@ Security note: smaller or heavily quantized models are more vulnerable to prompt
 injection. We strongly recommend **large models** for any bot that can use tools.
 If you still want small models, enable sandboxing and strict tool allowlists.
 
-Docs: [Ollama](/providers/ollama), [Local models](/gateway/local-models),
-[Model providers](/concepts/model-providers), [Security](/gateway/security),
-[Sandboxing](/gateway/sandboxing).
+Docs: [Ollama](/), [Local models](/),
+[Model providers](/), [Security](/),
+[Sandboxing](//sandboxing).
 
 ### How do I switch models without wiping my config
 
@@ -1978,12 +1978,12 @@ Safe options:
 Avoid `config.apply` with a partial object unless you intend to replace the whole config.
 If you did overwrite config, restore from backup or re-run `openclaw doctor` to repair.
 
-Docs: [Models](/concepts/models), [Configure](/cli/configure), [Config](/cli/config), [Doctor](/gateway/doctor).
+Docs: [Models](/), [Configure](/ure), [Config](/), [Doctor](/).
 
 ### What do OpenClaw, Flawd, and Krill use for models
 
-- **OpenClaw + Flawd:** Anthropic Opus (`anthropic/claude-opus-4-5`) - see [Anthropic](/providers/anthropic).
-- **Krill:** MiniMax M2.1 (`minimax/MiniMax-M2.1`) - see [MiniMax](/providers/minimax).
+- **OpenClaw + Flawd:** Anthropic Opus (`anthropic/claude-opus-4-5`) - see [Anthropic](/).
+- **Krill:** MiniMax M2.1 (`minimax/MiniMax-M2.1`) - see [MiniMax](/).
 
 ### How do I switch models on the fly without restarting
 
@@ -2036,7 +2036,7 @@ Yes. Set one as default and switch as needed:
 - **Default + switch:** set `agents.defaults.model.primary` to `openai-codex/gpt-5.2`, then switch to `openai-codex/gpt-5.2-codex` when coding (or the other way around).
 - **Sub-agents:** route coding tasks to sub-agents with a different default model.
 
-See [Models](/concepts/models) and [Slash commands](/tools/slash-commands).
+See [Models](/) and [Slash commands](/).
 
 ### Why do I see Model is not allowed and then no reply
 
@@ -2069,7 +2069,7 @@ Fix checklist:
    ```
    and pick from the list (or `/model list` in chat).
 
-See [MiniMax](/providers/minimax) and [Models](/concepts/models).
+See [MiniMax](/) and [Models](/).
 
 ### Can I use MiniMax as my default and OpenAI for complex tasks
 
@@ -2105,7 +2105,7 @@ Then:
 - Agent B default: OpenAI
 - Route by agent or use `/agent` to switch
 
-Docs: [Models](/concepts/models), [Multi-Agent Routing](/concepts/multi-agent), [MiniMax](/providers/minimax), [OpenAI](/providers/openai).
+Docs: [Models](/), [Multi-Agent Routing](/), [MiniMax](/), [OpenAI](/).
 
 ### Are opus sonnet gpt builtin shortcuts
 
@@ -2252,7 +2252,7 @@ Fix: OpenClaw now strips unsigned thinking blocks for Google Antigravity Claude.
 
 ## Auth profiles: what they are and how to manage them
 
-Related: [/concepts/oauth](/concepts/oauth) (OAuth flows, token storage, multi-account patterns)
+Related: [/](/) (OAuth flows, token storage, multi-account patterns)
 
 ### What is an auth profile
 
@@ -2356,7 +2356,7 @@ Set `gateway.mode: "remote"` and point to a remote WebSocket URL, optionally wit
   gateway: {
     mode: "remote",
     remote: {
-      url: "ws://gateway.tailnet:18789",
+      url: "ws://.tailnet:18789",
       token: "your-token",
       password: "your-password",
     },
@@ -2385,7 +2385,7 @@ Fix:
 - If remote, tunnel first: `ssh -N -L 18789:127.0.0.1:18789 user@host` then open `http://127.0.0.1:18789/?token=...`.
 - Set `gateway.auth.token` (or `OPENCLAW_GATEWAY_TOKEN`) on the gateway host.
 - In the Control UI settings, paste the same token (or refresh with a one-time `?token=...` link).
-- Still stuck? Run `openclaw status --all` and follow [Troubleshooting](/gateway/troubleshooting). See [Dashboard](/web/dashboard) for auth details.
+- Still stuck? Run `openclaw status --all` and follow [Troubleshooting](/). See [Dashboard](/) for auth details.
 
 ### I set gatewaybind tailnet but it cant bind nothing listens
 
@@ -2416,7 +2416,7 @@ Quick setup (recommended):
 - Install a per-profile service: `openclaw --profile <name> gateway install`.
 
 Profiles also suffix service names (`bot.molt.<profile>`; legacy `com.openclaw.*`, `openclaw-gateway-<profile>.service`, `OpenClaw Gateway (<profile>)`).
-Full guide: [Multiple gateways](/gateway/multiple-gateways).
+Full guide: [Multiple gateways](//multiple-gateways).
 
 ### What does invalid handshake code 1008 mean
 
@@ -2442,7 +2442,7 @@ If you’re using the CLI or TUI, the URL should look like:
 openclaw tui --url ws://<host>:18789 --token <token>
 ```
 
-Protocol details: [Gateway protocol](/gateway/protocol).
+Protocol details: [Gateway protocol](//protocol).
 
 ## Logging and debugging
 
@@ -2464,11 +2464,11 @@ openclaw logs --follow
 
 Service/supervisor logs (when the gateway runs via launchd/systemd):
 
-- macOS: `$OPENCLAW_STATE_DIR/logs/gateway.log` and `gateway.err.log` (default: `~/.openclaw/logs/...`; profiles use `~/.openclaw-<profile>/logs/...`)
+- macOS: `$OPENCLAW_STATE_DIR/logs/.log` and `gateway.err.log` (default: `~/.openclaw/logs/...`; profiles use `~/.openclaw-<profile>/logs/...`)
 - Linux: `journalctl --user -u openclaw-gateway[-<profile>].service -n 200 --no-pager`
 - Windows: `schtasks /Query /TN "OpenClaw Gateway (<profile>)" /V /FO LIST`
 
-See [Troubleshooting](/gateway/troubleshooting#log-locations) for more.
+See [Troubleshooting](/#log-locations) for more.
 
 ### How do I startstoprestart the Gateway service
 
@@ -2479,7 +2479,7 @@ openclaw gateway status
 openclaw gateway restart
 ```
 
-If you run the gateway manually, `openclaw gateway --force` can reclaim the port. See [Gateway](/gateway).
+If you run the gateway manually, `openclaw gateway --force` can reclaim the port. See [Gateway](/).
 
 ### I closed my terminal on Windows how do I restart OpenClaw
 
@@ -2516,7 +2516,7 @@ If you run it manually (no service), use:
 openclaw gateway run
 ```
 
-Docs: [Windows (WSL2)](/platforms/windows), [Gateway service runbook](/gateway).
+Docs: [Windows (WSL2)](/), [Gateway service runbook](/).
 
 ### The Gateway is up but replies never arrive What should I check
 
@@ -2538,7 +2538,7 @@ Common causes:
 If you are remote, confirm the tunnel/Tailscale connection is up and that the
 Gateway WebSocket is reachable.
 
-Docs: [Channels](/channels), [Troubleshooting](/gateway/troubleshooting), [Remote access](/gateway/remote).
+Docs: [Channels](/), [Troubleshooting](/), [Remote access](/).
 
 ### Disconnected from gateway no reason what now
 
@@ -2555,7 +2555,7 @@ Then tail logs:
 openclaw logs --follow
 ```
 
-Docs: [Dashboard](/web/dashboard), [Remote access](/gateway/remote), [Troubleshooting](/gateway/troubleshooting).
+Docs: [Dashboard](/), [Remote access](/), [Troubleshooting](/).
 
 ### Telegram setMyCommands fails with network errors What should I check
 
@@ -2569,7 +2569,7 @@ openclaw channels logs --channel telegram
 If you are on a VPS or behind a proxy, confirm outbound HTTPS is allowed and DNS works.
 If the Gateway is remote, make sure you are looking at logs on the Gateway host.
 
-Docs: [Telegram](/channels/telegram), [Channel troubleshooting](/channels/troubleshooting).
+Docs: [Telegram](//telegram), [Channel troubleshooting](//troubleshooting).
 
 ### TUI shows no output What should I check
 
@@ -2584,7 +2584,7 @@ openclaw logs --follow
 In the TUI, use `/status` to see the current state. If you expect replies in a chat
 channel, make sure delivery is enabled (`/deliver on`).
 
-Docs: [TUI](/tui), [Slash commands](/tools/slash-commands).
+Docs: [TUI](/), [Slash commands](/).
 
 ### How do I completely stop then start the Gateway
 
@@ -2604,7 +2604,7 @@ If you’re running in the foreground, stop with Ctrl‑C, then:
 openclaw gateway run
 ```
 
-Docs: [Gateway service runbook](/gateway).
+Docs: [Gateway service runbook](/).
 
 ### ELI5 openclaw gateway restart vs openclaw gateway
 
@@ -2622,7 +2622,7 @@ Start the Gateway with `--verbose` to get more console detail. Then inspect the 
 
 ### My skill generated an imagePDF but nothing was sent
 
-Outbound attachments from the agent must include a `MEDIA:<path-or-url>` line (on its own line). See [OpenClaw assistant setup](/start/openclaw) and [Agent send](/tools/agent-send).
+Outbound attachments from the agent must include a `MEDIA:<path-or-url>` line (on its own line). See [OpenClaw assistant setup](/) and [Agent send](/).
 
 CLI sending:
 
@@ -2635,7 +2635,7 @@ Also check:
 - The target channel supports outbound media and isn’t blocked by allowlists.
 - The file is within the provider’s size limits (images are resized to max 2048px).
 
-See [Images](/nodes/images).
+See [Images](//images).
 
 ## Security and access control
 
@@ -2665,7 +2665,7 @@ exfiltrating context or calling tools on your behalf. Reduce the blast radius by
 - keeping `web_search` / `web_fetch` / `browser` off for tool-enabled agents
 - sandboxing and strict tool allowlists
 
-Details: [Security](/gateway/security).
+Details: [Security](/).
 
 ### Should my bot have its own email GitHub account or phone number
 
@@ -2676,7 +2676,7 @@ credentials or revoke access without impacting your personal accounts.
 Start small. Give access only to the tools and accounts you actually need, and expand
 later if required.
 
-Docs: [Security](/gateway/security), [Pairing](/start/pairing).
+Docs: [Security](/), [Pairing](/).
 
 ### Can I give it autonomy over my text messages and is that safe
 
@@ -2687,14 +2687,14 @@ We do **not** recommend full autonomy over your personal messages. The safest pa
 - Let it draft, then **approve before sending**.
 
 If you want to experiment, do it on a dedicated account and keep it isolated. See
-[Security](/gateway/security).
+[Security](/).
 
 ### Can I use cheaper models for personal assistant tasks
 
 Yes, **if** the agent is chat-only and the input is trusted. Smaller tiers are
 more susceptible to instruction hijacking, so avoid them for tool-enabled agents
 or when reading untrusted content. If you must use a smaller model, lock down
-tools and run inside a sandbox. See [Security](/gateway/security).
+tools and run inside a sandbox. See [Security](/).
 
 ### I ran start in Telegram but didnt get a pairing code
 
@@ -2746,7 +2746,7 @@ If it is still noisy, check the session settings in the Control UI and set verbo
 to **inherit**. Also confirm you are not using a bot profile with `verboseDefault` set
 to `on` in config.
 
-Docs: [Thinking and verbose](/tools/thinking), [Security](/gateway/security#reasoning--verbose-output-in-groups).
+Docs: [Thinking and verbose](/), [Security](/#reasoning--verbose-output-in-groups).
 
 ### How do I stopcancel a running task
 
@@ -2769,7 +2769,7 @@ For background processes (from the exec tool), you can ask the agent to run:
 process action:kill sessionId:XXX
 ```
 
-Slash commands overview: see [Slash commands](/tools/slash-commands).
+Slash commands overview: see [Slash commands](/).
 
 Most commands must be sent as a **standalone** message that starts with `/`, but a few shortcuts (like `/status`) also work inline for allowlisted senders.
 

@@ -44,14 +44,14 @@ Plugins can ship their own skills by listing `skills` directories in
 `openclaw.plugin.json` (paths relative to the plugin root). Plugin skills load
 when the plugin is enabled and participate in the normal skill precedence rules.
 You can gate them via `metadata.openclaw.requires.config` on the plugin’s config
-entry. See [Plugins](/plugin) for discovery/config and [Tools](/tools) for the
+entry. See [Plugins](/) for discovery/config and [Tools](/) for the
 tool surface those skills teach.
 
 ## ClawHub (install + sync)
 
 ClawHub is the public skills registry for OpenClaw. Browse at
 https://clawhub.com. Use it to discover, install, update, and back up skills.
-Full guide: [ClawHub](/tools/clawhub).
+Full guide: [ClawHub](//clawhub).
 
 Common flows:
 
@@ -69,10 +69,10 @@ that up as `<workspace>/skills` on the next session.
 ## Security notes
 
 - Treat third-party skills as **trusted code**. Read them before enabling.
-- Prefer sandboxed runs for untrusted inputs and risky tools. See [Sandboxing](/gateway/sandboxing).
+- Prefer sandboxed runs for untrusted inputs and risky tools. See [Sandboxing](/).
 - `skills.entries.*.env` and `skills.entries.*.apiKey` inject secrets into the **host** process
   for that agent turn (not the sandbox). Keep secrets out of prompts and logs.
-- For a broader threat model and checklists, see [Security](/gateway/security).
+- For a broader threat model and checklists, see [Security](/).
 
 ## Format (AgentSkills + Pi-compatible)
 
@@ -180,7 +180,7 @@ Notes:
   This only affects **skill installs**; the Gateway runtime should still be Node
   (Bun is not recommended for WhatsApp/Telegram).
 - Go installs: if `go` is missing and `brew` is available, the gateway installs Go via Homebrew first and sets `GOBIN` to Homebrew’s `bin` when possible.
-- Download installs: `url` (required), `archive` (`tar.gz` | `tar.bz2` | `zip`), `extract` (default: auto when archive detected), `stripComponents`, `targetDir` (default: `~/.openclaw/tools/<skillKey>`).
+- Download installs: `url` (required), `archive` (`tar.gz` | `tar.bz2` | `zip`), `extract` (default: auto when archive detected), `stripComponents`, `targetDir` (default: `~/.openclaw//<skillKey>`).
 
 If no `metadata.openclaw` is present, the skill is always eligible (unless
 disabled in config or blocked by `skills.allowBundled` for bundled skills).
@@ -291,7 +291,7 @@ copy). Workspace skills are user-owned and override both on name conflicts.
 
 ## Config reference
 
-See [Skills config](/tools/skills-config) for the full configuration schema.
+See [Skills config](//skills-config) for the full configuration schema.
 
 ## Looking for more skills?
 

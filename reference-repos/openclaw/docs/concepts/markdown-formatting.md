@@ -32,9 +32,9 @@ stay consistent across channels.
    - Chunking happens on the IR text before rendering.
    - Inline formatting does not split across chunks; spans are sliced per chunk.
 3. **Render per channel**
-   - **Slack:** mrkdwn tokens (bold/italic/strike/code), links as `<url|label>`.
+   - **Slack:** mrkdwn tokens (bold/italic/strike/code), links as `<https://linnoff88-dev.github.io/arckhe-intelecto/|label>`.
    - **Telegram:** HTML tags (`<b>`, `<i>`, `<s>`, `<code>`, `<pre><code>`, `<a href>`).
-   - **Signal:** plain text + `text-style` ranges; links become `label (url)` when label differs.
+   - **Signal:** plain text + `text-style` ranges; links become `label (https://linnoff88-dev.github.io/arckhe-intelecto/)` when label differs.
 
 ## IR example
 
@@ -94,14 +94,14 @@ channels:
   chunks; the renderer reopens styles inside each chunk.
 
 If you need more on chunking behavior across channels, see
-[Streaming + chunking](/concepts/streaming).
+[Streaming + chunking](/).
 
 ## Link policy
 
-- **Slack:** `[label](url)` -> `<url|label>`; bare URLs remain bare. Autolink
+- **Slack:** `[label](https://linnoff88-dev.github.io/arckhe-intelecto/)` -> `<https://linnoff88-dev.github.io/arckhe-intelecto/|label>`; bare URLs remain bare. Autolink
   is disabled during parse to avoid double-linking.
-- **Telegram:** `[label](url)` -> `<a href="url">label</a>` (HTML parse mode).
-- **Signal:** `[label](url)` -> `label (url)` unless label matches the URL.
+- **Telegram:** `[label](https://linnoff88-dev.github.io/arckhe-intelecto/)` -> `<a href="https://linnoff88-dev.github.io/arckhe-intelecto/">label</a>` (HTML parse mode).
+- **Signal:** `[label](https://linnoff88-dev.github.io/arckhe-intelecto/)` -> `label (https://linnoff88-dev.github.io/arckhe-intelecto/)` unless label matches the URL.
 
 ## Spoilers
 
