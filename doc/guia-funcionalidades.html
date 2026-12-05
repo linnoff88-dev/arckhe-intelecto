@@ -1,390 +1,295 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>INTELECTO — Guia de Funcionalidades e Arquiteturas</title>
-<style>
-  :root {
-    --bg: #0a0a0f;
-    --surface: #12121a;
-    --surface2: #1a1a2e;
-    --border: #2a2a3e;
-    --text: #e4e4ef;
-    --text-dim: #8888a0;
-    --green: #00D26A;
-    --green-dim: #00a854;
-    --cyan: #00BCD4;
-    --purple: #6c63ff;
-    --red: #ef5350;
-    --teal: #00d4aa;
-    --amber: #ffa726;
-    --blue: #42a5f5;
-    --gray: #607d8b;
-    --violet: #ab47bc;
-    --lime: #66bb6a;
-  }
+<!DOCTYPE html><html lang="pt-BR"><head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script><link rel="icon" href="/capa/favicon.ico" type="image/x-icon"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>INTELECTO — Guia de Funcionalidades e Arquiteturas</title><style>
+:root {
+--bg: #0a0a0f;
+--surface: #12121a;
+--surface2: #1a1a2e;
+--border: #2a2a3e;
+--text: #e4e4ef;
+--text-dim: #8888a0;
+--green: #00D26A;
+--green-dim: #00a854;
+--cyan: #00BCD4;
+--purple: #6c63ff;
+--red: #ef5350;
+--teal: #00d4aa;
+--amber: #ffa726;
+--blue: #42a5f5;
+--gray: #607d8b;
+--violet: #ab47bc;
+--lime: #66bb6a;
+}
 
-  * { margin: 0; padding: 0; box-sizing: border-box; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
 
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-    line-height: 1.7;
-  }
+body {
+background: var(--bg);
+color: var(--text);
+font-family: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+line-height: 1.7;
+}
 
-  nav {
-    border-bottom: 1px solid var(--border);
-    padding: 1rem 2rem;
-    display: flex;
-    align-items: center;
-    gap: 2rem;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    background: rgba(10,10,15,0.95);
-    backdrop-filter: blur(20px);
-  }
-  .nav-logo { font-family: monospace; font-size: 1.1rem; color: var(--green); font-weight: 700; text-decoration: none; }
-  .nav-links { display: flex; gap: 1.5rem; margin-left: auto; flex-wrap: wrap; }
-  .nav-links a { color: var(--text-dim); text-decoration: none; font-size: 0.875rem; transition: color 0.2s; }
-  .nav-links a:hover { color: var(--green); }
+nav {
+border-bottom: 1px solid var(--border);
+padding: 1rem 2rem;
+display: flex;
+align-items: center;
+gap: 2rem;
+position: sticky;
+top: 0;
+z-index: 100;
+background: rgba(10,10,15,0.95);
+backdrop-filter: blur(20px);
+}
+.nav-logo { font-family: monospace; font-size: 1.1rem; color: var(--green); font-weight: 700; text-decoration: none; }
+.nav-links { display: flex; gap: 1.5rem; margin-left: auto; flex-wrap: wrap; }
+.nav-links a { color: var(--text-dim); text-decoration: none; font-size: 0.875rem; transition: color 0.2s; }
+.nav-links a:hover { color: var(--green); }
 
-  .hero {
-    padding: 4rem 2rem 3rem;
-    max-width: 900px;
-    margin: 0 auto;
-  }
-  .hero h1 { font-size: clamp(1.75rem, 4vw, 2.75rem); font-weight: 800; margin-bottom: 1rem; }
-  .hero h1 span { color: var(--green); }
-  .hero p { font-size: 1.1rem; color: var(--text-dim); max-width: 700px; }
+.hero {
+padding: 4rem 2rem 3rem;
+max-width: 900px;
+margin: 0 auto;
+}
+.hero h1 { font-size: clamp(1.75rem, 4vw, 2.75rem); font-weight: 800; margin-bottom: 1rem; }
+.hero h1 span { color: var(--green); }
+.hero p { font-size: 1.1rem; color: var(--text-dim); max-width: 700px; }
 
-  .container { max-width: 900px; margin: 0 auto; padding: 0 2rem; }
+.container { max-width: 900px; margin: 0 auto; padding: 0 2rem; }
 
-  section { padding: 3rem 0; border-top: 1px solid var(--border); }
+section { padding: 3rem 0; border-top: 1px solid var(--border); }
 
-  h2 {
-    font-size: 1.6rem;
-    font-weight: 700;
-    margin-bottom: 0.5rem;
-  }
-  .section-sub { color: var(--text-dim); margin-bottom: 2.5rem; font-size: 0.95rem; }
+h2 {
+font-size: 1.6rem;
+font-weight: 700;
+margin-bottom: 0.5rem;
+}
+.section-sub { color: var(--text-dim); margin-bottom: 2.5rem; font-size: 0.95rem; }
 
-  /* CORREDOR */
-  .corredor {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 1rem;
-    overflow: hidden;
-    margin-bottom: 2rem;
-  }
-  .corredor-header {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    padding: 1.25rem 1.5rem;
-    border-bottom: 1px solid var(--border);
-  }
-  .corredor-icon { font-size: 1.75rem; }
-  .corredor-title { font-size: 1.15rem; font-weight: 700; }
-  .corredor-sub { font-size: 0.8rem; color: var(--text-dim); margin-top: 0.15rem; }
-  .corredor-body { padding: 1.5rem; }
-  .corredor-intro { color: var(--text-dim); font-size: 0.95rem; margin-bottom: 1.25rem; line-height: 1.7; }
+/* CORREDOR */
+.corredor {
+background: var(--surface);
+border: 1px solid var(--border);
+border-radius: 1rem;
+overflow: hidden;
+margin-bottom: 2rem;
+}
+.corredor-header {
+display: flex;
+align-items: center;
+gap: 1rem;
+padding: 1.25rem 1.5rem;
+border-bottom: 1px solid var(--border);
+}
+.corredor-icon { font-size: 1.75rem; }
+.corredor-title { font-size: 1.15rem; font-weight: 700; }
+.corredor-sub { font-size: 0.8rem; color: var(--text-dim); margin-top: 0.15rem; }
+.corredor-body { padding: 1.5rem; }
+.corredor-intro { color: var(--text-dim); font-size: 0.95rem; margin-bottom: 1.25rem; line-height: 1.7; }
 
-  .items-list { display: flex; flex-direction: column; gap: 0.75rem; }
-  .item {
-    display: flex;
-    gap: 1rem;
-    padding: 0.875rem 1rem;
-    background: var(--surface2);
-    border: 1px solid var(--border);
-    border-radius: 0.625rem;
-    align-items: flex-start;
-  }
-  .item-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--green);
-    flex-shrink: 0;
-    margin-top: 0.45rem;
-  }
-  .item-dot.claudeclaw { background: #d97757; }
-  .item-dot.hermes { background: #6c67bd; }
-  .item-dot.aios { background: #7c3aed; }
-  .item-content { flex: 1; }
-  .item-name { font-weight: 600; font-size: 0.9rem; margin-bottom: 0.2rem; }
-  .item-desc { font-size: 0.82rem; color: var(--text-dim); line-height: 1.5; }
+.items-list { display: flex; flex-direction: column; gap: 0.75rem; }
+.item {
+display: flex;
+gap: 1rem;
+padding: 0.875rem 1rem;
+background: var(--surface2);
+border: 1px solid var(--border);
+border-radius: 0.625rem;
+align-items: flex-start;
+}
+.item-dot {
+width: 8px;
+height: 8px;
+border-radius: 50%;
+background: var(--green);
+flex-shrink: 0;
+margin-top: 0.45rem;
+}
+.item-dot.claudeclaw { background: #d97757; }
+.item-dot.hermes { background: #6c67bd; }
+.item-dot.aios { background: #7c3aed; }
+.item-content { flex: 1; }
+.item-name { font-weight: 600; font-size: 0.9rem; margin-bottom: 0.2rem; }
+.item-desc { font-size: 0.82rem; color: var(--text-dim); line-height: 1.5; }
 
-  /* ARQUITETURA */
-  .arch-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 1rem;
-    overflow: hidden;
-    margin-bottom: 2rem;
-  }
-  .arch-header {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    padding: 1.25rem 1.5rem;
-    border-bottom: 1px solid var(--border);
-  }
-  .arch-badge {
-    width: 44px;
-    height: 44px;
-    border-radius: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 0.9rem;
-    font-weight: 800;
-    color: #fff;
-    flex-shrink: 0;
-  }
-  .arch-title { font-size: 1.1rem; font-weight: 700; }
-  .arch-lang { font-size: 0.75rem; color: var(--text-dim); margin-top: 0.15rem; }
-  .arch-body { padding: 1.5rem; }
-  .arch-desc { color: var(--text-dim); font-size: 0.95rem; margin-bottom: 1.25rem; line-height: 1.7; }
+/* ARQUITETURA */
+.arch-card {
+background: var(--surface);
+border: 1px solid var(--border);
+border-radius: 1rem;
+overflow: hidden;
+margin-bottom: 2rem;
+}
+.arch-header {
+display: flex;
+align-items: center;
+gap: 1rem;
+padding: 1.25rem 1.5rem;
+border-bottom: 1px solid var(--border);
+}
+.arch-badge {
+width: 44px;
+height: 44px;
+border-radius: 10px;
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 0.9rem;
+font-weight: 800;
+color: #fff;
+flex-shrink: 0;
+}
+.arch-title { font-size: 1.1rem; font-weight: 700; }
+.arch-lang { font-size: 0.75rem; color: var(--text-dim); margin-top: 0.15rem; }
+.arch-body { padding: 1.5rem; }
+.arch-desc { color: var(--text-dim); font-size: 0.95rem; margin-bottom: 1.25rem; line-height: 1.7; }
 
-  .arch-diagram {
-    background: var(--bg);
-    border: 1px solid var(--border);
-    border-radius: 0.5rem;
-    padding: 1.25rem 1.5rem;
-    font-family: 'SF Mono', 'Fira Code', 'Courier New', monospace;
-    font-size: 0.72rem;
-    line-height: 1.6;
-    color: var(--text-dim);
-    overflow-x: auto;
-    white-space: pre;
-    margin-bottom: 1.25rem;
-  }
+.arch-diagram {
+background: var(--bg);
+border: 1px solid var(--border);
+border-radius: 0.5rem;
+padding: 1.25rem 1.5rem;
+font-family: 'SF Mono', 'Fira Code', 'Courier New', monospace;
+font-size: 0.72rem;
+line-height: 1.6;
+color: var(--text-dim);
+overflow-x: auto;
+white-space: pre;
+margin-bottom: 1.25rem;
+}
 
-  .arch-pillars {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 0.75rem;
-  }
-  .pillar {
-    background: var(--surface2);
-    border: 1px solid var(--border);
-    border-radius: 0.5rem;
-    padding: 0.875rem 1rem;
-  }
-  .pillar-title { font-size: 0.8rem; font-weight: 700; margin-bottom: 0.35rem; }
-  .pillar-desc { font-size: 0.78rem; color: var(--text-dim); line-height: 1.5; }
+.arch-pillars {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+gap: 0.75rem;
+}
+.pillar {
+background: var(--surface2);
+border: 1px solid var(--border);
+border-radius: 0.5rem;
+padding: 0.875rem 1rem;
+}
+.pillar-title { font-size: 0.8rem; font-weight: 700; margin-bottom: 0.35rem; }
+.pillar-desc { font-size: 0.78rem; color: var(--text-dim); line-height: 1.5; }
 
-  .tag {
-    display: inline-block;
-    font-size: 0.7rem;
-    font-weight: 600;
-    padding: 0.2rem 0.6rem;
-    border-radius: 1rem;
-    border: 1px solid;
-    margin-right: 0.35rem;
-    margin-bottom: 0.35rem;
-  }
+.tag {
+display: inline-block;
+font-size: 0.7rem;
+font-weight: 600;
+padding: 0.2rem 0.6rem;
+border-radius: 1rem;
+border: 1px solid;
+margin-right: 0.35rem;
+margin-bottom: 0.35rem;
+}
 
-  /* FILE TREE */
-  .file-tree-block {
-    margin-top: 1.25rem;
-    padding-top: 1.25rem;
-    border-top: 1px solid rgba(255,255,255,0.06);
-  }
-  .file-tree-label {
-    font-size: 0.65rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--text-dim);
-    margin-bottom: 0.6rem;
-  }
-  .file-tree {
-    background: var(--bg);
-    border: 1px solid var(--border);
-    border-radius: 0.5rem;
-    padding: 1rem 1.25rem;
-    font-family: 'SF Mono', 'Fira Code', 'Courier New', monospace;
-    font-size: 0.7rem;
-    line-height: 1.85;
-    color: var(--text-dim);
-    overflow-x: auto;
-    white-space: pre;
-  }
-  .file-tree .fn { color: var(--green); }
-  .file-tree .fd { color: var(--cyan); }
-  .file-tree .star { color: var(--amber); }
+/* FILE TREE */
+.file-tree-block {
+margin-top: 1.25rem;
+padding-top: 1.25rem;
+border-top: 1px solid rgba(255,255,255,0.06);
+}
+.file-tree-label {
+font-size: 0.65rem;
+font-weight: 700;
+letter-spacing: 0.1em;
+text-transform: uppercase;
+color: var(--text-dim);
+margin-bottom: 0.6rem;
+}
+.file-tree {
+background: var(--bg);
+border: 1px solid var(--border);
+border-radius: 0.5rem;
+padding: 1rem 1.25rem;
+font-family: 'SF Mono', 'Fira Code', 'Courier New', monospace;
+font-size: 0.7rem;
+line-height: 1.85;
+color: var(--text-dim);
+overflow-x: auto;
+white-space: pre;
+}
+.file-tree .fn { color: var(--green); }
+.file-tree .fd { color: var(--cyan); }
+.file-tree .star { color: var(--amber); }
 
-  footer {
-    border-top: 1px solid var(--border);
-    padding: 1.5rem 2rem;
-    text-align: center;
-    color: var(--text-dim);
-    font-size: 0.85rem;
-    margin-top: 3rem;
-  }
-  footer a { color: var(--green); text-decoration: none; }
+footer {
+border-top: 1px solid var(--border);
+padding: 1.5rem 2rem;
+text-align: center;
+color: var(--text-dim);
+font-size: 0.85rem;
+margin-top: 3rem;
+}
+footer a { color: var(--green); text-decoration: none; }
 
 /* === ARCKHÉ Responsive === */
 @media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
+body { font-size: 15px; }
+.wrap, .container, .maxw { padding: 0 1rem; }
+h1 { font-size: 1.8rem; }
+h2 { font-size: 1.4rem; }
+h3 { font-size: 1.2rem; }
+.grid, .cols { grid-template-columns: 1fr; }
+.nav, .menu { flex-wrap: wrap; }
+.btn, .cta { width: 100%; text-align: center; }
+.hero, .banner { padding: 2rem 1rem; }
+table { display: block; overflow-x: auto; }
+pre { font-size: 0.8rem; overflow-x: auto; }
+img, video { max-width: 100%; height: auto; }
 }
 @media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
+body { font-size: 14px; }
+h1 { font-size: 1.5rem; }
+h2 { font-size: 1.2rem; }
+.grid, .cols { grid-template-columns: 1fr; }
+.btn, .cta { padding: 0.7rem 1rem; }
 }
 @media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
+.wrap, .container { max-width: 1100px; margin: 0 auto; }
 }
 /* Viewport meta (se não existir) */
 
-</style>
-<link href="https://linnoff88-dev.github.io/arckhe-intelecto/doc/guia-funcionalidades.html" hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-intelecto/doc/en/guia-funcionalidades.html" hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-intelecto/doc/es/guia-funcionalidades.html" hreflang="es" rel="alternate"/>
-</head>
-<body>
-<div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="guia-funcionalidades.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6C67BD">PT</a><a href="en/guia-funcionalidades.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">EN</a><a href="es/guia-funcionalidades.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">ES</a></div>
-
-<nav>
-  <a href="../index.html" class="nav-logo">INTELECTO</a>
-  <div class="nav-links">
-    <a href="../index.html">Início</a>
-    <a href="framework-comparison-pt.html">Comparar Frameworks</a>
-    <a href="como-construir.html">Como Construir</a>
-    <a href="https://github.com/linnoff88-dev/arckhe-intelecto" target="_blank">GitHub</a>
-  </div>
-</nav>
-
-<div class="hero container">
-  <h1>Guia de <span>Funcionalidades</span> e Arquiteturas</h1>
-  <p>O que cada corredor da mercearia de frameworks oferece — e como os 9 principais padrões de arquitetura funcionam por dentro.</p>
-</div>
-
-<!-- ÍNDICE -->
-<div class="container" style="padding-bottom: 3rem;">
-  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
-
-    <div style="background: var(--surface); border: 1px solid var(--border); border-radius: 1rem; padding: 1.5rem;">
-      <div style="font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--green); margin-bottom: 1rem;">8 Corredores</div>
-      <ol style="list-style: none; display: flex; flex-direction: column; gap: 0.5rem;">
-        <li><a href="#corredor-identidade" style="text-decoration:none; color:var(--text); display:flex; align-items:center; gap:0.6rem; font-size:0.9rem; transition: color 0.2s;" onmouseover="this.style.color='var(--green)'" onmouseout="this.style.color='var(--text)'"><span style="color:var(--text-dim); font-size:0.75rem; width:1rem">1</span>🧬 Identidade e Personalidade</a></li>
-        <li><a href="#corredor-seguranca" style="text-decoration:none; color:var(--text); display:flex; align-items:center; gap:0.6rem; font-size:0.9rem; transition: color 0.2s;" onmouseover="this.style.color='var(--green)'" onmouseout="this.style.color='var(--text)'"><span style="color:var(--text-dim); font-size:0.75rem; width:1rem">2</span>🛡 Segurança e Proteçêo</a></li>
-        <li><a href="#corredor-comunicacao" style="text-decoration:none; color:var(--text); display:flex; align-items:center; gap:0.6rem; font-size:0.9rem; transition: color 0.2s;" onmouseover="this.style.color='var(--green)'" onmouseout="this.style.color='var(--text)'"><span style="color:var(--text-dim); font-size:0.75rem; width:1rem">3</span>💬 Canais de Comunicaçêo</a></li>
-        <li><a href="#corredor-memoria" style="text-decoration:none; color:var(--text); display:flex; align-items:center; gap:0.6rem; font-size:0.9rem; transition: color 0.2s;" onmouseover="this.style.color='var(--green)'" onmouseout="this.style.color='var(--text)'"><span style="color:var(--text-dim); font-size:0.75rem; width:1rem">4</span>🧠 Memória e Conhecimento</a></li>
-        <li><a href="#corredor-automacao" style="text-decoration:none; color:var(--text); display:flex; align-items:center; gap:0.6rem; font-size:0.9rem; transition: color 0.2s;" onmouseover="this.style.color='var(--green)'" onmouseout="this.style.color='var(--text)'"><span style="color:var(--text-dim); font-size:0.75rem; width:1rem">5</span>⚙ Automaçêo e Agendamento</a></li>
-        <li><a href="#corredor-integracoes" style="text-decoration:none; color:var(--text); display:flex; align-items:center; gap:0.6rem; font-size:0.9rem; transition: color 0.2s;" onmouseover="this.style.color='var(--green)'" onmouseout="this.style.color='var(--text)'"><span style="color:var(--text-dim); font-size:0.75rem; width:1rem">6</span>🔗 Integrações e Protocolos</a></li>
-        <li><a href="#corredor-skills" style="text-decoration:none; color:var(--text); display:flex; align-items:center; gap:0.6rem; font-size:0.9rem; transition: color 0.2s;" onmouseover="this.style.color='var(--green)'" onmouseout="this.style.color='var(--text)'"><span style="color:var(--text-dim); font-size:0.75rem; width:1rem">7</span>🧰 Skills e Ferramentas Prontas</a></li>
-        <li><a href="#corredor-arquitetura" style="text-decoration:none; color:var(--text); display:flex; align-items:center; gap:0.6rem; font-size:0.9rem; transition: color 0.2s;" onmouseover="this.style.color='var(--green)'" onmouseout="this.style.color='var(--text)'"><span style="color:var(--text-dim); font-size:0.75rem; width:1rem">8</span>🏗 Padrões de Arquitetura</a></li>
-      </ol>
-    </div>
-
-    <div style="background: var(--surface); border: 1px solid var(--border); border-radius: 1rem; padding: 1.5rem;">
-      <div style="font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--purple); margin-bottom: 1rem;">9 Arquiteturas</div>
-      <ol style="list-style: none; display: flex; flex-direction: column; gap: 0.5rem;">
-        <li><a href="#arch-openclaw" style="text-decoration:none; color:var(--text); display:flex; align-items:center; gap:0.6rem; font-size:0.9rem; transition: color 0.2s;" onmouseover="this.style.color='var(--purple)'" onmouseout="this.style.color='var(--text)'"><span style="background:linear-gradient(135deg,#6c63ff,#8b5cf6); color:#fff; font-size:0.65rem; font-weight:800; padding:0.15rem 0.4rem; border-radius:4px;">OC</span>OpenClaw — Hub Gateway</a></li>
-        <li><a href="#arch-zeroclaw" style="text-decoration:none; color:var(--text); display:flex; align-items:center; gap:0.6rem; font-size:0.9rem; transition: color 0.2s;" onmouseover="this.style.color='var(--red)'" onmouseout="this.style.color='var(--text)'"><span style="background:linear-gradient(135deg,#ef5350,#ff7043); color:#fff; font-size:0.65rem; font-weight:800; padding:0.15rem 0.4rem; border-radius:4px;">ZC</span>ZeroClaw — Contratos de Trait</a></li>
-        <li><a href="#arch-nanoclaw" style="text-decoration:none; color:var(--text); display:flex; align-items:center; gap:0.6rem; font-size:0.9rem; transition: color 0.2s;" onmouseover="this.style.color='var(--teal)'" onmouseout="this.style.color='var(--text)'"><span style="background:linear-gradient(135deg,#00d4aa,#26c6da); color:#fff; font-size:0.65rem; font-weight:800; padding:0.15rem 0.4rem; border-radius:4px;">NC</span>NanoClaw — Isolamento por Container</a></li>
-        <li><a href="#arch-tinyclaw" style="text-decoration:none; color:var(--text); display:flex; align-items:center; gap:0.6rem; font-size:0.9rem; transition: color 0.2s;" onmouseover="this.style.color='var(--violet)'" onmouseout="this.style.color='var(--text)'"><span style="background:linear-gradient(135deg,#ab47bc,#ce93d8); color:#fff; font-size:0.65rem; font-weight:800; padding:0.15rem 0.4rem; border-radius:4px;">TC</span>TinyClaw — Equipes de Agentes</a></li>
-        <li><a href="#arch-ironclaw" style="text-decoration:none; color:var(--text); display:flex; align-items:center; gap:0.6rem; font-size:0.9rem; transition: color 0.2s;" onmouseover="this.style.color='var(--gray)'" onmouseout="this.style.color='var(--text)'"><span style="background:linear-gradient(135deg,#607d8b,#90a4ae); color:#fff; font-size:0.65rem; font-weight:800; padding:0.15rem 0.4rem; border-radius:4px;">IC</span>IronClaw — Segurança Zero-Trust</a></li>
-        <li><a href="#arch-agentzero" style="text-decoration:none; color:var(--text); display:flex; align-items:center; gap:0.6rem; font-size:0.9rem; transition: color 0.2s;" onmouseover="this.style.color='var(--lime)'" onmouseout="this.style.color='var(--text)'"><span style="background:linear-gradient(135deg,#66bb6a,#81c784); color:#fff; font-size:0.65rem; font-weight:800; padding:0.15rem 0.4rem; border-radius:4px;">A0</span>Agent Zero — Loop de Aprendizado</a></li>
-        <li><a href="#arch-claudeclaw" style="text-decoration:none; color:var(--text); display:flex; align-items:center; gap:0.6rem; font-size:0.9rem; transition: color 0.2s;" onmouseover="this.style.color='#d97757'" onmouseout="this.style.color='var(--text)'"><span style="background:linear-gradient(135deg,#d97757,#e8956f); color:#fff; font-size:0.65rem; font-weight:800; padding:0.15rem 0.4rem; border-radius:4px;">CC</span>ClaudeClaw — Enxame Local + Hive Bus</a></li>
-        <li><a href="#arch-hermes" style="text-decoration:none; color:var(--text); display:flex; align-items:center; gap:0.6rem; font-size:0.9rem; transition: color 0.2s;" onmouseover="this.style.color='#6c67bd'" onmouseout="this.style.color='var(--text)'"><span style="background:linear-gradient(135deg,#6c67bd,#6c67bd); color:#fff; font-size:0.65rem; font-weight:800; padding:0.15rem 0.4rem; border-radius:4px;">HM</span>Hermes — Loop Reflexivo Auto-Curado</a></li>
-        <li><a href="#arch-aios" style="text-decoration:none; color:var(--text); display:flex; align-items:center; gap:0.6rem; font-size:0.9rem; transition: color 0.2s;" onmouseover="this.style.color='#7c3aed'" onmouseout="this.style.color='var(--text)'"><span style="background:linear-gradient(135deg,#7c3aed,#a78bfa); color:#fff; font-size:0.65rem; font-weight:800; padding:0.15rem 0.4rem; border-radius:4px;">AI</span>AIOS — Agente-como-Processo-de-SO</a></li>
-      </ol>
-    </div>
-
-  </div>
-</div>
-
-<!-- CORREDORES -->
-<section>
-  <div class="container">
-    <h2>Os 8 Corredores de Funcionalidades</h2>
-    <p class="section-sub">Cada corredor agrupa um tipo de capacidade que você pode adicionar ao seu assistente. Pense neles como seções de uma mercearia — você escolhe os ingredientes que fazem sentido para o seu projeto.</p>
-
-    <!-- 1. Identidade -->
-    <div id="corredor-identidade" class="corredor">
-      <div class="corredor-header">
-        <span class="corredor-icon">🧬</span>
-        <div>
-          <div class="corredor-title">Identidade e Personalidade</div>
-          <div class="corredor-sub">Como sua IA se apresenta</div>
-        </div>
-      </div>
-      <div class="corredor-body">
-        <p class="corredor-intro">Define quem é sua IA — seu tom, valores, forma de falar e como ela se adapta a diferentes contextos. Sem isso, você tem um chatbot genérico. Com isso, você tem um assistente com voz própria.</p>
-        <div class="items-list">
-          <div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">Arquivo de Personalidade Soul.md</div><div class="item-desc">Defina personalidade, valores e estilo de comunicaçêo em um arquivo de texto simples. Como escrever uma ficha de personagem para sua IA.</div></div></div>
-          <div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">Padrêo de Identidade Portátil AIEOS</div><div class="item-desc">Formato universal para exportar a personalidade da IA (psicologia, linguística, motivações) para qualquer sistema compatível.</div></div></div>
-          <div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">Memória Isolada por Grupo</div><div class="item-desc">Cada grupo de conversa tem seu próprio cérebro. Chat de trabalho e o de família nunca misturam contexto.</div></div></div>
-          <div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">Perfis de Agente Intercambiáveis</div><div class="item-desc">Personas pré-criadas (desenvolvedor, pesquisador, escritor) entre as quais você pode alternar instantaneamente.</div></div></div>
-          <div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">Regras de Comportamento Dinâmicas</div><div class="item-desc">Altere o comportamento da IA no meio da conversa, sem reinicializaçêo. Adaptaçêo imediata ao contexto.</div></div></div>
-          <div class="item"><div class="item-dot claudeclaw"></div><div class="item-content"><div class="item-name">Bots por Agente no Telegram <span class="tag" style="color:#d97757; border-color:#d97757">ClaudeClaw</span></div><div class="item-desc">Cada agente especialista (comms/content/ops/research) é seu próprio bot no Telegram, com personalidade, janela de contexto e avatar próprios, delegáveis via @agente: prompt.</div></div></div>
-          <div class="item"><div class="item-dot hermes"></div><div class="item-content"><div class="item-name">Modelagem de Usuário (Honcho) <span class="tag" style="color:#6c67bd; border-color:#6c67bd">Hermes</span></div><div class="item-desc">Engine de user representations (dialectic agent) que constrói um modelo evolutivo de quem você é a cada conversa; roda local ou na nuvem.</div></div></div>
-          <div class="item"><div class="item-dot aios"></div><div class="item-content"><div class="item-name">Agent Hub — Publicar e Instalar Personas <span class="tag" style="color:#7c3aed; border-color:#7c3aed">AIOS</span></div><div class="item-desc">O "PyPI dos agentes": registry onde se publica um agente versionado (semver) e instala com 1 comando. Reuso de persona sai do laboratório.</div></div></div>
-        </div>
-
-        <div class="file-tree-block">
-          <div class="file-tree-label">Arquivos do INTELECTO</div>
-          <div class="file-tree"><span class="fd">arckhe-intelecto/agent/</span>
-├── <span class="fn">context.py</span>               <span class="star">★</span> Carrega workspace/ e monta o system prompt final
+/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style><link href="https://linnoff88-dev.github.io/arckhe-intelecto/doc/guia-funcionalidades.html" hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-intelecto/doc/en/guia-funcionalidades.html" hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-intelecto/doc/es/guia-funcionalidades.html" hreflang="es" rel="alternate"/></head><body><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(108,103,189,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="guia-funcionalidades.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6C67BD">PT</a><a href="en/guia-funcionalidades.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">EN</a><a href="es/guia-funcionalidades.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">ES</a></div><nav><a href="../index.html" class="nav-logo">INTELECTO</a><div class="nav-links"><a href="../index.html">Início</a><a href="framework-comparison-pt.html">Comparar Frameworks</a><a href="como-construir.html">Como Construir</a><a href="https://github.com/linnoff88-dev/arckhe-intelecto" target="_blank">GitHub</a></div></nav><div class="hero container"><h1>Guia de <span>Funcionalidades</span> e Arquiteturas</h1><p>O que cada corredor da mercearia de frameworks oferece — e como os 9 principais padrões de arquitetura funcionam por dentro.</p></div><!-- ÍNDICE --><div class="container" style="padding-bottom: 3rem;"><div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;"><div style="background: var(--surface); border: 1px solid var(--border); border-radius: 1rem; padding: 1.5rem;"><div style="font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--green); margin-bottom: 1rem;">8 Corredores</div><ol style="list-style: none; display: flex; flex-direction: column; gap: 0.5rem;"><li><a href="#corredor-identidade" style="text-decoration:none; color:var(--text); display:flex; align-items:center; gap:0.6rem; font-size:0.9rem; transition: color 0.2s;" onmouseover="this.style.color='var(--green)'" onmouseout="this.style.color='var(--text)'"><span style="color:var(--text-dim); font-size:0.75rem; width:1rem">1</span>🧬 Identidade e Personalidade</a></li><li><a href="#corredor-seguranca" style="text-decoration:none; color:var(--text); display:flex; align-items:center; gap:0.6rem; font-size:0.9rem; transition: color 0.2s;" onmouseover="this.style.color='var(--green)'" onmouseout="this.style.color='var(--text)'"><span style="color:var(--text-dim); font-size:0.75rem; width:1rem">2</span>🛡 Segurança e Proteção</a></li><li><a href="#corredor-comunicacao" style="text-decoration:none; color:var(--text); display:flex; align-items:center; gap:0.6rem; font-size:0.9rem; transition: color 0.2s;" onmouseover="this.style.color='var(--green)'" onmouseout="this.style.color='var(--text)'"><span style="color:var(--text-dim); font-size:0.75rem; width:1rem">3</span>💬 Canais de Comunicação</a></li><li><a href="#corredor-memoria" style="text-decoration:none; color:var(--text); display:flex; align-items:center; gap:0.6rem; font-size:0.9rem; transition: color 0.2s;" onmouseover="this.style.color='var(--green)'" onmouseout="this.style.color='var(--text)'"><span style="color:var(--text-dim); font-size:0.75rem; width:1rem">4</span>🧠 Memória e Conhecimento</a></li><li><a href="#corredor-automacao" style="text-decoration:none; color:var(--text); display:flex; align-items:center; gap:0.6rem; font-size:0.9rem; transition: color 0.2s;" onmouseover="this.style.color='var(--green)'" onmouseout="this.style.color='var(--text)'"><span style="color:var(--text-dim); font-size:0.75rem; width:1rem">5</span>⚙ Automação e Agendamento</a></li><li><a href="#corredor-integracoes" style="text-decoration:none; color:var(--text); display:flex; align-items:center; gap:0.6rem; font-size:0.9rem; transition: color 0.2s;" onmouseover="this.style.color='var(--green)'" onmouseout="this.style.color='var(--text)'"><span style="color:var(--text-dim); font-size:0.75rem; width:1rem">6</span>🔗 Integrações e Protocolos</a></li><li><a href="#corredor-skills" style="text-decoration:none; color:var(--text); display:flex; align-items:center; gap:0.6rem; font-size:0.9rem; transition: color 0.2s;" onmouseover="this.style.color='var(--green)'" onmouseout="this.style.color='var(--text)'"><span style="color:var(--text-dim); font-size:0.75rem; width:1rem">7</span>🧰 Skills e Ferramentas Prontas</a></li><li><a href="#corredor-arquitetura" style="text-decoration:none; color:var(--text); display:flex; align-items:center; gap:0.6rem; font-size:0.9rem; transition: color 0.2s;" onmouseover="this.style.color='var(--green)'" onmouseout="this.style.color='var(--text)'"><span style="color:var(--text-dim); font-size:0.75rem; width:1rem">8</span>🏗 Padrões de Arquitetura</a></li></ol></div><div style="background: var(--surface); border: 1px solid var(--border); border-radius: 1rem; padding: 1.5rem;"><div style="font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--purple); margin-bottom: 1rem;">9 Arquiteturas</div><ol style="list-style: none; display: flex; flex-direction: column; gap: 0.5rem;"><li><a href="#arch-openclaw" style="text-decoration:none; color:var(--text); display:flex; align-items:center; gap:0.6rem; font-size:0.9rem; transition: color 0.2s;" onmouseover="this.style.color='var(--purple)'" onmouseout="this.style.color='var(--text)'"><span style="background:linear-gradient(135deg,#6c63ff,#8b5cf6); color:#fff; font-size:0.65rem; font-weight:800; padding:0.15rem 0.4rem; border-radius:4px;">OC</span>OpenClaw — Hub Gateway</a></li><li><a href="#arch-zeroclaw" style="text-decoration:none; color:var(--text); display:flex; align-items:center; gap:0.6rem; font-size:0.9rem; transition: color 0.2s;" onmouseover="this.style.color='var(--red)'" onmouseout="this.style.color='var(--text)'"><span style="background:linear-gradient(135deg,#ef5350,#ff7043); color:#fff; font-size:0.65rem; font-weight:800; padding:0.15rem 0.4rem; border-radius:4px;">ZC</span>ZeroClaw — Contratos de Trait</a></li><li><a href="#arch-nanoclaw" style="text-decoration:none; color:var(--text); display:flex; align-items:center; gap:0.6rem; font-size:0.9rem; transition: color 0.2s;" onmouseover="this.style.color='var(--teal)'" onmouseout="this.style.color='var(--text)'"><span style="background:linear-gradient(135deg,#00d4aa,#26c6da); color:#fff; font-size:0.65rem; font-weight:800; padding:0.15rem 0.4rem; border-radius:4px;">NC</span>NanoClaw — Isolamento por Container</a></li><li><a href="#arch-tinyclaw" style="text-decoration:none; color:var(--text); display:flex; align-items:center; gap:0.6rem; font-size:0.9rem; transition: color 0.2s;" onmouseover="this.style.color='var(--violet)'" onmouseout="this.style.color='var(--text)'"><span style="background:linear-gradient(135deg,#ab47bc,#ce93d8); color:#fff; font-size:0.65rem; font-weight:800; padding:0.15rem 0.4rem; border-radius:4px;">TC</span>TinyClaw — Equipes de Agentes</a></li><li><a href="#arch-ironclaw" style="text-decoration:none; color:var(--text); display:flex; align-items:center; gap:0.6rem; font-size:0.9rem; transition: color 0.2s;" onmouseover="this.style.color='var(--gray)'" onmouseout="this.style.color='var(--text)'"><span style="background:linear-gradient(135deg,#607d8b,#90a4ae); color:#fff; font-size:0.65rem; font-weight:800; padding:0.15rem 0.4rem; border-radius:4px;">IC</span>IronClaw — Segurança Zero-Trust</a></li><li><a href="#arch-agentzero" style="text-decoration:none; color:var(--text); display:flex; align-items:center; gap:0.6rem; font-size:0.9rem; transition: color 0.2s;" onmouseover="this.style.color='var(--lime)'" onmouseout="this.style.color='var(--text)'"><span style="background:linear-gradient(135deg,#66bb6a,#81c784); color:#fff; font-size:0.65rem; font-weight:800; padding:0.15rem 0.4rem; border-radius:4px;">A0</span>Agent Zero — Loop de Aprendizado</a></li><li><a href="#arch-claudeclaw" style="text-decoration:none; color:var(--text); display:flex; align-items:center; gap:0.6rem; font-size:0.9rem; transition: color 0.2s;" onmouseover="this.style.color='#d97757'" onmouseout="this.style.color='var(--text)'"><span style="background:linear-gradient(135deg,#d97757,#e8956f); color:#fff; font-size:0.65rem; font-weight:800; padding:0.15rem 0.4rem; border-radius:4px;">CC</span>ClaudeClaw — Enxame Local + Hive Bus</a></li><li><a href="#arch-hermes" style="text-decoration:none; color:var(--text); display:flex; align-items:center; gap:0.6rem; font-size:0.9rem; transition: color 0.2s;" onmouseover="this.style.color='#6c67bd'" onmouseout="this.style.color='var(--text)'"><span style="background:linear-gradient(135deg,#6c67bd,#6c67bd); color:#fff; font-size:0.65rem; font-weight:800; padding:0.15rem 0.4rem; border-radius:4px;">HM</span>Hermes — Loop Reflexivo Auto-Curado</a></li><li><a href="#arch-aios" style="text-decoration:none; color:var(--text); display:flex; align-items:center; gap:0.6rem; font-size:0.9rem; transition: color 0.2s;" onmouseover="this.style.color='#7c3aed'" onmouseout="this.style.color='var(--text)'"><span style="background:linear-gradient(135deg,#7c3aed,#a78bfa); color:#fff; font-size:0.65rem; font-weight:800; padding:0.15rem 0.4rem; border-radius:4px;">AI</span>AIOS — Agente-como-Processo-de-SO</a></li></ol></div></div></div><!-- CORREDORES --><section><div class="container"><h2>Os 8 Corredores de Funcionalidades</h2><p class="section-sub">Cada corredor agrupa um tipo de capacidade que você pode adicionar ao seu assistente. Pense neles como seções de uma mercearia — você escolhe os ingredientes que fazem sentido para o seu projeto.</p><!-- 1. Identidade --><div id="corredor-identidade" class="corredor"><div class="corredor-header"><span class="corredor-icon">🧬</span><div><div class="corredor-title">Identidade e Personalidade</div><div class="corredor-sub">Como sua IA se apresenta</div></div></div><div class="corredor-body"><p class="corredor-intro">Define quem é sua IA — seu tom, valores, forma de falar e como ela se adapta a diferentes contextos. Sem isso, você tem um chatbot genérico. Com isso, você tem um assistente com voz própria.</p><div class="items-list"><div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">Arquivo de Personalidade Soul.md</div><div class="item-desc">Defina personalidade, valores e estilo de comunicação em um arquivo de texto simples. Como escrever uma ficha de personagem para sua IA.</div></div></div><div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">Padrão de Identidade Portátil AIEOS</div><div class="item-desc">Formato universal para exportar a personalidade da IA (psicologia, linguística, motivações) para qualquer sistema compatível.</div></div></div><div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">Memória Isolada por Grupo</div><div class="item-desc">Cada grupo de conversa tem seu próprio cérebro. Chat de trabalho e o de família nunca misturam contexto.</div></div></div><div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">Perfis de Agente Intercambiáveis</div><div class="item-desc">Personas pré-criadas (desenvolvedor, pesquisador, escritor) entre as quais você pode alternar instantaneamente.</div></div></div><div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">Regras de Comportamento Dinâmicas</div><div class="item-desc">Altere o comportamento da IA no meio da conversa, sem reinicialização. Adaptação imediata ao contexto.</div></div></div><div class="item"><div class="item-dot claudeclaw"></div><div class="item-content"><div class="item-name">Bots por Agente no Telegram <span class="tag" style="color:#d97757; border-color:#d97757">ClaudeClaw</span></div><div class="item-desc">Cada agente especialista (comms/content/ops/research) é seu próprio bot no Telegram, com personalidade, janela de contexto e avatar próprios, delegáveis via @agente: prompt.</div></div></div><div class="item"><div class="item-dot hermes"></div><div class="item-content"><div class="item-name">Modelagem de Usuário (Honcho) <span class="tag" style="color:#6c67bd; border-color:#6c67bd">Hermes</span></div><div class="item-desc">Engine de user representations (dialectic agent) que constrói um modelo evolutivo de quem você é a cada conversa; roda local ou na nuvem.</div></div></div><div class="item"><div class="item-dot aios"></div><div class="item-content"><div class="item-name">Agent Hub — Publicar e Instalar Personas <span class="tag" style="color:#7c3aed; border-color:#7c3aed">AIOS</span></div><div class="item-desc">O "PyPI dos agentes": registry onde se publica um agente versionado (semver) e instala com 1 comando. Reuso de persona sai do laboratório.</div></div></div></div><div class="file-tree-block"><div class="file-tree-label">Arquivos do INTELECTO</div><div class="file-tree"><span class="fd">arckhe-intelecto/agent/</span>
+├── <span class="fn">context.py</span><span class="star">★</span> Carrega workspace/ e monta o system prompt final
 └── <span class="fn">loop.py</span>                   Repassa o system prompt ao LLM em cada turno
 
 <span class="fd">workspace/</span>
-├── <span class="fn">SOUL.md</span>                  <span class="star">★</span> Personalidade: tom, valores, estilo de resposta
+├── <span class="fn">SOUL.md</span><span class="star">★</span> Personalidade: tom, valores, estilo de resposta
 ├── <span class="fn">AGENTS.md</span>                 Regras de comportamento e uso de ferramentas
 ├── <span class="fn">USER.md</span>                   Perfil e preferências do usuário
-└── <span class="fn">MEMORY.md</span>                 Fatos de bootstrap carregados na inicializaçêo</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- 2. Segurança -->
-    <div id="corredor-seguranca" class="corredor">
-      <div class="corredor-header">
-        <span class="corredor-icon">🛡</span>
-        <div>
-          <div class="corredor-title">Segurança e Proteçêo</div>
-          <div class="corredor-sub">Protegendo seus dados e sistemas</div>
-        </div>
-      </div>
-      <div class="corredor-body">
-        <p class="corredor-intro">Camadas de proteçêo entre sua IA e o mundo externo — desde sandboxing de ferramentas até detecçêo de ataques de prompt injection. Essencial em qualquer ambiente que acesse dados sensíveis.</p>
-        <div class="items-list">
-          <div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">WASM Sandbox para Ferramentas</div><div class="item-desc">Ferramentas rodam em contêineres WebAssembly isolados. Fisicamente nêo podem acessar seus arquivos ou segredos. Mais leve que Docker.</div></div></div>
-          <div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">Isolamento por Container VM</div><div class="item-desc">Cada conversa roda em sua própria máquina virtual. A barreira mais forte entre a IA e seu sistema operacional.</div></div></div>
-          <div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">Defesa contra Injeçêo de Prompt</div><div class="item-desc">Detecta e bloqueia tentativas de enganar sua IA com instruções ocultas em páginas web ou mensagens recebidas.</div></div></div>
-          <div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">Detecçêo de Vazamento de Segredos</div><div class="item-desc">Verifica saídas das ferramentas antes de chegarem à IA para garantir que chaves de API e senhas nêo sejam expostas acidentalmente.</div></div></div>
-          <div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">Armazenamento Criptografado de Segredos</div><div class="item-desc">Chaves de API criptografadas com ChaCha20 ou Fernet. Mesmo roubando o arquivo, nêo dá para ler.</div></div></div>
-          <div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">Gates de Aprovaçêo de Execuçêo</div><div class="item-desc">Três níveis de controle: somente leitura, supervisionado (pede permissêo) e autonomia total. Você decide quanto confiar.</div></div></div>
-          <div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">Lista de Bloqueio de Comandos Perigosos</div><div class="item-desc">Bloqueia automaticamente comandos destrutivos (deletar tudo, formatar discos, reiniciar) por correspondência de substring.</div></div></div>
-          <div class="item"><div class="item-dot claudeclaw"></div><div class="item-content"><div class="item-name">Guarda de Exfiltraçêo de Saída <span class="tag" style="color:#d97757; border-color:#d97757">ClaudeClaw</span></div><div class="item-desc">Varre toda resposta de saída por regex (chaves de API, tokens Slack/GitHub, AWS, hex longos) e redige segredos antes de mandar pro chat — barreira contra vazamento por prompt-injection.</div></div></div>
-          <div class="item"><div class="item-dot claudeclaw"></div><div class="item-content"><div class="item-name">Kill Switches com Hot-Reload <span class="tag" style="color:#d97757; border-color:#d97757">ClaudeClaw</span></div><div class="item-desc">Flags no .env relidas a cada ~1,5s: desliga spawn de LLM, mutações do dashboard, scheduler ou War Room em menos de 2s, sem reiniciar o processo, com contador de recusas.</div></div></div>
-          <div class="item"><div class="item-dot hermes"></div><div class="item-content"><div class="item-name">Allowlist de Egress + Hardening de Sandbox <span class="tag" style="color:#6c67bd; border-color:#6c67bd">Hermes</span></div><div class="item-desc">Sandbox de execuçêo (firejail/bubblewrap/docker), allowlist de egress e audit log imutável; blacklist de ~/.ssh e ~/.aws para conter exfiltraçêo.</div></div></div>
-          <div class="item"><div class="item-dot hermes"></div><div class="item-content"><div class="item-name">Defesa contra Prompt-Injection (OWASP #1) <span class="tag" style="color:#6c67bd; border-color:#6c67bd">Hermes</span></div><div class="item-desc">Tratamento do OWASP #1 de LLM Apps: separa dado de instruçêo ao ler conteúdo web/de terceiros, com threat model de 4 atacantes mapeado.</div></div></div>
-        </div>
-
-        <div class="file-tree-block">
-          <div class="file-tree-label">Arquivos do INTELECTO</div>
-          <div class="file-tree"><span class="fd">arckhe-intelecto/security/</span>
-├── <span class="fn">secrets.py</span>               <span class="star">★</span> Fernet + PBKDF2: criptografa chaves com UUID do hardware
+└── <span class="fn">MEMORY.md</span>                 Fatos de bootstrap carregados na inicialização</div></div></div></div><!-- 2. Segurança --><div id="corredor-seguranca" class="corredor"><div class="corredor-header"><span class="corredor-icon">🛡</span><div><div class="corredor-title">Segurança e Proteção</div><div class="corredor-sub">Protegendo seus dados e sistemas</div></div></div><div class="corredor-body"><p class="corredor-intro">Camadas de proteção entre sua IA e o mundo externo — desde sandboxing de ferramentas até detecção de ataques de prompt injection. Essencial em qualquer ambiente que acesse dados sensíveis.</p><div class="items-list"><div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">WASM Sandbox para Ferramentas</div><div class="item-desc">Ferramentas rodam em contêineres WebAssembly isolados. Fisicamente não podem acessar seus arquivos ou segredos. Mais leve que Docker.</div></div></div><div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">Isolamento por Container VM</div><div class="item-desc">Cada conversa roda em sua própria máquina virtual. A barreira mais forte entre a IA e seu sistema operacional.</div></div></div><div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">Defesa contra Injeção de Prompt</div><div class="item-desc">Detecta e bloqueia tentativas de enganar sua IA com instruções ocultas em páginas web ou mensagens recebidas.</div></div></div><div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">Detecção de Vazamento de Segredos</div><div class="item-desc">Verifica saídas das ferramentas antes de chegarem à IA para garantir que chaves de API e senhas não sejam expostas acidentalmente.</div></div></div><div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">Armazenamento Criptografado de Segredos</div><div class="item-desc">Chaves de API criptografadas com ChaCha20 ou Fernet. Mesmo roubando o arquivo, não dá para ler.</div></div></div><div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">Gates de Aprovação de Execução</div><div class="item-desc">Três níveis de controle: somente leitura, supervisionado (pede permissão) e autonomia total. Você decide quanto confiar.</div></div></div><div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">Lista de Bloqueio de Comandos Perigosos</div><div class="item-desc">Bloqueia automaticamente comandos destrutivos (deletar tudo, formatar discos, reiniciar) por correspondência de substring.</div></div></div><div class="item"><div class="item-dot claudeclaw"></div><div class="item-content"><div class="item-name">Guarda de Exfiltração de Saída <span class="tag" style="color:#d97757; border-color:#d97757">ClaudeClaw</span></div><div class="item-desc">Varre toda resposta de saída por regex (chaves de API, tokens Slack/GitHub, AWS, hex longos) e redige segredos antes de mandar pro chat — barreira contra vazamento por prompt-injection.</div></div></div><div class="item"><div class="item-dot claudeclaw"></div><div class="item-content"><div class="item-name">Kill Switches com Hot-Reload <span class="tag" style="color:#d97757; border-color:#d97757">ClaudeClaw</span></div><div class="item-desc">Flags no .env relidas a cada ~1,5s: desliga spawn de LLM, mutações do dashboard, scheduler ou War Room em menos de 2s, sem reiniciar o processo, com contador de recusas.</div></div></div><div class="item"><div class="item-dot hermes"></div><div class="item-content"><div class="item-name">Allowlist de Egress + Hardening de Sandbox <span class="tag" style="color:#6c67bd; border-color:#6c67bd">Hermes</span></div><div class="item-desc">Sandbox de execução (firejail/bubblewrap/docker), allowlist de egress e audit log imutável; blacklist de ~/.ssh e ~/.aws para conter exfiltração.</div></div></div><div class="item"><div class="item-dot hermes"></div><div class="item-content"><div class="item-name">Defesa contra Prompt-Injection (OWASP #1) <span class="tag" style="color:#6c67bd; border-color:#6c67bd">Hermes</span></div><div class="item-desc">Tratamento do OWASP #1 de LLM Apps: separa dado de instrução ao ler conteúdo web/de terceiros, com threat model de 4 atacantes mapeado.</div></div></div></div><div class="file-tree-block"><div class="file-tree-label">Arquivos do INTELECTO</div><div class="file-tree"><span class="fd">arckhe-intelecto/security/</span>
+├── <span class="fn">secrets.py</span><span class="star">★</span> Fernet + PBKDF2: criptografa chaves com UUID do hardware
 └── <span class="fn">safety.py</span>                 Blocklist de comandos + path traversal + audit log
 
 <span class="fd">arckhe-intelecto/tools/</span>
@@ -392,78 +297,14 @@
 
 <span class="fd">~/.arckhe-intelecto/</span>
 ├── <span class="fn">.secrets</span>                  Chaves criptografadas (inúteis em outro hardware)
-└── <span class="fn">audit.log</span>                 Log de todos os comandos executados</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- 3. Comunicaçêo -->
-    <div id="corredor-comunicacao" class="corredor">
-      <div class="corredor-header">
-        <span class="corredor-icon">💬</span>
-        <div>
-          <div class="corredor-title">Canais de Comunicaçêo</div>
-          <div class="corredor-sub">Onde sua IA vive</div>
-        </div>
-      </div>
-      <div class="corredor-body">
-        <p class="corredor-intro">O canal é a "porta de entrada" da sua IA. Define em qual aplicativo o usuário vai interagir com ela. Cada canal tem características distintas — escolha onde seu público já está.</p>
-        <div class="items-list">
-          <div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">WhatsApp</div><div class="item-desc">O mais natural para uso empresarial diário no Brasil. Suporte a texto, imagens e notas de voz.</div></div></div>
-          <div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">Telegram</div><div class="item-desc">Configuraçêo mais simples (só um token). Mídia rica, botões inline, compartilhamento de arquivos. Ótimo para equipes técnicas.</div></div></div>
-          <div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">Discord</div><div class="item-desc">Ideal para gerenciamento de comunidades e canais de equipe. Suporte a comandos com slash.</div></div></div>
-          <div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">Slack</div><div class="item-desc">Integraçêo sem IP público via Socket Mode. Perfeito para automaçêo de processos internos.</div></div></div>
-          <div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">E-mail (IMAP/SMTP)</div><div class="item-desc">A IA lê seu e-mail e pode responder. Filtra spam, resume newsletters, rascunha respostas.</div></div></div>
-          <div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">Painel Web</div><div class="item-desc">Interface no navegador com status em tempo real, memória visível e progresso de tarefas.</div></div></div>
-          <div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">Palavra de Ativaçêo por Voz</div><div class="item-desc">Diga "hey claude" e sua IA escuta. Controle de voz sempre ativo, como um alto-falante inteligente privado.</div></div></div>
-          <div class="item"><div class="item-dot claudeclaw"></div><div class="item-content"><div class="item-name">Avatar em Reuniêo de Vídeo ao Vivo <span class="tag" style="color:#d97757; border-color:#d97757">ClaudeClaw</span></div><div class="item-desc">Manda um agente pra dentro de uma chamada de vídeo real (Daily.co/Meet/Zoom) como participante com avatar Pika que fala em tempo real.</div></div></div>
-          <div class="item"><div class="item-dot claudeclaw"></div><div class="item-content"><div class="item-name">War Room em Voz ao Vivo <span class="tag" style="color:#d97757; border-color:#d97757">ClaudeClaw</span></div><div class="item-desc">Sala de reuniêo com seu time de agentes em voz ao vivo via Gemini Live, cada agente com sua própria voz, sub-segundo, sem Deepgram nem Cartesia.</div></div></div>
-          <div class="item"><div class="item-dot hermes"></div><div class="item-content"><div class="item-name">Gateway de Mensagens Unificado <span class="tag" style="color:#6c67bd; border-color:#6c67bd">Hermes</span></div><div class="item-desc">Um gateway normaliza CLI, Discord, Slack, WhatsApp, HTTP e cron no mesmo objeto Message — um cérebro, todas as bocas, agente desacoplado do canal.</div></div></div>
-        </div>
-
-        <div class="file-tree-block">
-          <div class="file-tree-label">Arquivos do INTELECTO</div>
-          <div class="file-tree"><span class="fd">arckhe-intelecto/channels/</span>
-├── <span class="fn">base.py</span>                  <span class="star">★</span> Contrato abstrato: start(on_message), send(), stop()
+└── <span class="fn">audit.log</span>                 Log de todos os comandos executados</div></div></div></div><!-- 3. Comunicação --><div id="corredor-comunicacao" class="corredor"><div class="corredor-header"><span class="corredor-icon">💬</span><div><div class="corredor-title">Canais de Comunicação</div><div class="corredor-sub">Onde sua IA vive</div></div></div><div class="corredor-body"><p class="corredor-intro">O canal é a "porta de entrada" da sua IA. Define em qual aplicativo o usuário vai interagir com ela. Cada canal tem características distintas — escolha onde seu público já está.</p><div class="items-list"><div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">WhatsApp</div><div class="item-desc">O mais natural para uso empresarial diário no Brasil. Suporte a texto, imagens e notas de voz.</div></div></div><div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">Telegram</div><div class="item-desc">Configuração mais simples (só um token). Mídia rica, botões inline, compartilhamento de arquivos. Ótimo para equipes técnicas.</div></div></div><div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">Discord</div><div class="item-desc">Ideal para gerenciamento de comunidades e canais de equipe. Suporte a comandos com slash.</div></div></div><div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">Slack</div><div class="item-desc">Integração sem IP público via Socket Mode. Perfeito para automação de processos internos.</div></div></div><div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">E-mail (IMAP/SMTP)</div><div class="item-desc">A IA lê seu e-mail e pode responder. Filtra spam, resume newsletters, rascunha respostas.</div></div></div><div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">Painel Web</div><div class="item-desc">Interface no navegador com status em tempo real, memória visível e progresso de tarefas.</div></div></div><div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">Palavra de Ativação por Voz</div><div class="item-desc">Diga "hey claude" e sua IA escuta. Controle de voz sempre ativo, como um alto-falante inteligente privado.</div></div></div><div class="item"><div class="item-dot claudeclaw"></div><div class="item-content"><div class="item-name">Avatar em Reunião de Vídeo ao Vivo <span class="tag" style="color:#d97757; border-color:#d97757">ClaudeClaw</span></div><div class="item-desc">Manda um agente pra dentro de uma chamada de vídeo real (Daily.co/Meet/Zoom) como participante com avatar Pika que fala em tempo real.</div></div></div><div class="item"><div class="item-dot claudeclaw"></div><div class="item-content"><div class="item-name">War Room em Voz ao Vivo <span class="tag" style="color:#d97757; border-color:#d97757">ClaudeClaw</span></div><div class="item-desc">Sala de reunião com seu time de agentes em voz ao vivo via Gemini Live, cada agente com sua própria voz, sub-segundo, sem Deepgram nem Cartesia.</div></div></div><div class="item"><div class="item-dot hermes"></div><div class="item-content"><div class="item-name">Gateway de Mensagens Unificado <span class="tag" style="color:#6c67bd; border-color:#6c67bd">Hermes</span></div><div class="item-desc">Um gateway normaliza CLI, Discord, Slack, WhatsApp, HTTP e cron no mesmo objeto Message — um cérebro, todas as bocas, agente desacoplado do canal.</div></div></div></div><div class="file-tree-block"><div class="file-tree-label">Arquivos do INTELECTO</div><div class="file-tree"><span class="fd">arckhe-intelecto/channels/</span>
+├── <span class="fn">base.py</span><span class="star">★</span> Contrato abstrato: start(on_message), send(), stop()
 └── <span class="fn">telegram.py</span>               Long-polling, split em >4096 chars, typing indicator
 
-<span class="fd"># Para adicionar novos canais — implemente BaseChannel:</span>
-<span class="fn">channels/whatsapp.py</span>          WhatsApp (sem tocar no código do agente)
+<span class="fd"># Para adicionar novos canais — implemente BaseChannel:</span><span class="fn">channels/whatsapp.py</span>          WhatsApp (sem tocar no código do agente)
 <span class="fn">channels/discord.py</span>           Discord (mesmo contrato)
-<span class="fn">channels/slack.py</span>             Slack Socket Mode</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- 4. Memória -->
-    <div id="corredor-memoria" class="corredor">
-      <div class="corredor-header">
-        <span class="corredor-icon">🧠</span>
-        <div>
-          <div class="corredor-title">Memória e Conhecimento</div>
-          <div class="corredor-sub">Como sua IA lembra</div>
-        </div>
-      </div>
-      <div class="corredor-body">
-        <p class="corredor-intro">A diferença entre uma IA que esquece tudo ao reiniciar e uma que conhece você há meses. A escolha do sistema de memória define o custo, a precisêo e a capacidade de recall a longo prazo.</p>
-        <div class="items-list">
-          <div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">Busca Híbrida Vetorial + por Palavras-Chave</div><div class="item-desc">Combina entendimento semântico (o que você quer dizer) com busca exata (palavras específicas). O mais preciso, mas com custo de embedding.</div></div></div>
-          <div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">SQLite FTS5 (Busca por Palavras-Chave)</div><div class="item-desc">Full-text search com ranking BM25. Zero custo de API, sem modelos de embedding. Cobre 90% das necessidades de recall.</div></div></div>
-          <div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">Sistema de Memória em Duas Camadas</div><div class="item-desc">Camada 1: fatos rápidos em MEMORY.md. Camada 2: log de histórico pesquisável. Simples e eficaz para projetos pequenos.</div></div></div>
-          <div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">Memória de Soluções</div><div class="item-desc">A IA salva automaticamente soluções bem-sucedidas. Na próxima vez que enfrentar um problema similar, ela lembra do que funcionou.</div></div></div>
-          <div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">Base de Conhecimento em Documentos</div><div class="item-desc">Faça upload de PDFs, planilhas e documentos. A IA pesquisa e analisa. O conhecimento da sua empresa ao alcance do chat.</div></div></div>
-          <div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">Compactaçêo Automática de Sessêo</div><div class="item-desc">Quando conversas ficam longas demais, resume automaticamente as partes antigas para manter a IA rápida.</div></div></div>
-          <div class="item"><div class="item-dot claudeclaw"></div><div class="item-content"><div class="item-name">Memória de 5 Camadas com Decaimento <span class="tag" style="color:#d97757; border-color:#d97757">ClaudeClaw</span></div><div class="item-desc">Memória que extrai fatos via Gemini (score de importância), guarda embeddings vetoriais, busca em 5 frentes, consolida padrões a cada 30min e decai/ganha saliência conforme o uso.</div></div></div>
-          <div class="item"><div class="item-dot claudeclaw"></div><div class="item-content"><div class="item-name">Higiene e Compartilhamento de Memória <span class="tag" style="color:#d97757; border-color:#d97757">ClaudeClaw</span></div><div class="item-desc">Revisêo periódica que propõe (nunca escreve sozinha) o que fixar, quais conflitos resolver e duplicatas colapsar, mais promoçêo seletiva de fatos universais pro tier compartilhado entre agentes.</div></div></div>
-          <div class="item"><div class="item-dot hermes"></div><div class="item-content"><div class="item-name">Curadoria de Memória no Passo Reflect <span class="tag" style="color:#6c67bd; border-color:#6c67bd">Hermes</span></div><div class="item-desc">Loop perceive→act→reflect→save: um modelo barato (&lt;1k tokens) decide o que vale ser lembrado e cura a memória sozinho, em vez de você ditar tudo.</div></div></div>
-          <div class="item"><div class="item-dot aios"></div><div class="item-content"><div class="item-name">Sistema de Arquivos Semântico (LSFS) <span class="tag" style="color:#7c3aed; border-color:#7c3aed">AIOS</span></div><div class="item-desc">Storage que indexa por embeddings: você acha o arquivo por significado em linguagem natural ("o PDF sobre AIOS da semana passada"), nêo por path. Paper ICLR 2025; complementa o FS, nêo substitui.</div></div></div>
-          <div class="item"><div class="item-dot aios"></div><div class="item-content"><div class="item-name">Memória Agêntica Curada (A-MEM) <span class="tag" style="color:#7c3aed; border-color:#7c3aed">AIOS</span></div><div class="item-desc">Memória em que o próprio agente decide o que guardar, comprime o redundante e indexa o buscável — combate o context bloat de agentes long-running.</div></div></div>
-        </div>
-
-        <div class="file-tree-block">
-          <div class="file-tree-label">Arquivos do INTELECTO</div>
-          <div class="file-tree"><span class="fd">arckhe-intelecto/memory/</span>
-└── <span class="fn">store.py</span>                 <span class="star">★</span> SQLite FTS5 + BM25 + deduplicaçêo automática (>80% = atualiza)
+<span class="fn">channels/slack.py</span>             Slack Socket Mode</div></div></div></div><!-- 4. Memória --><div id="corredor-memoria" class="corredor"><div class="corredor-header"><span class="corredor-icon">🧠</span><div><div class="corredor-title">Memória e Conhecimento</div><div class="corredor-sub">Como sua IA lembra</div></div></div><div class="corredor-body"><p class="corredor-intro">A diferença entre uma IA que esquece tudo ao reiniciar e uma que conhece você há meses. A escolha do sistema de memória define o custo, a precisão e a capacidade de recall a longo prazo.</p><div class="items-list"><div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">Busca Híbrida Vetorial + por Palavras-Chave</div><div class="item-desc">Combina entendimento semântico (o que você quer dizer) com busca exata (palavras específicas). O mais preciso, mas com custo de embedding.</div></div></div><div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">SQLite FTS5 (Busca por Palavras-Chave)</div><div class="item-desc">Full-text search com ranking BM25. Zero custo de API, sem modelos de embedding. Cobre 90% das necessidades de recall.</div></div></div><div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">Sistema de Memória em Duas Camadas</div><div class="item-desc">Camada 1: fatos rápidos em MEMORY.md. Camada 2: log de histórico pesquisável. Simples e eficaz para projetos pequenos.</div></div></div><div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">Memória de Soluções</div><div class="item-desc">A IA salva automaticamente soluções bem-sucedidas. Na próxima vez que enfrentar um problema similar, ela lembra do que funcionou.</div></div></div><div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">Base de Conhecimento em Documentos</div><div class="item-desc">Faça upload de PDFs, planilhas e documentos. A IA pesquisa e analisa. O conhecimento da sua empresa ao alcance do chat.</div></div></div><div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">Compactação Automática de Sessão</div><div class="item-desc">Quando conversas ficam longas demais, resume automaticamente as partes antigas para manter a IA rápida.</div></div></div><div class="item"><div class="item-dot claudeclaw"></div><div class="item-content"><div class="item-name">Memória de 5 Camadas com Decaimento <span class="tag" style="color:#d97757; border-color:#d97757">ClaudeClaw</span></div><div class="item-desc">Memória que extrai fatos via Gemini (score de importância), guarda embeddings vetoriais, busca em 5 frentes, consolida padrões a cada 30min e decai/ganha saliência conforme o uso.</div></div></div><div class="item"><div class="item-dot claudeclaw"></div><div class="item-content"><div class="item-name">Higiene e Compartilhamento de Memória <span class="tag" style="color:#d97757; border-color:#d97757">ClaudeClaw</span></div><div class="item-desc">Revisão periódica que propõe (nunca escreve sozinha) o que fixar, quais conflitos resolver e duplicatas colapsar, mais promoção seletiva de fatos universais pro tier compartilhado entre agentes.</div></div></div><div class="item"><div class="item-dot hermes"></div><div class="item-content"><div class="item-name">Curadoria de Memória no Passo Reflect <span class="tag" style="color:#6c67bd; border-color:#6c67bd">Hermes</span></div><div class="item-desc">Loop perceive→act→reflect→save: um modelo barato (&lt;1k tokens) decide o que vale ser lembrado e cura a memória sozinho, em vez de você ditar tudo.</div></div></div><div class="item"><div class="item-dot aios"></div><div class="item-content"><div class="item-name">Sistema de Arquivos Semântico (LSFS) <span class="tag" style="color:#7c3aed; border-color:#7c3aed">AIOS</span></div><div class="item-desc">Storage que indexa por embeddings: você acha o arquivo por significado em linguagem natural ("o PDF sobre AIOS da semana passada"), não por path. Paper ICLR 2025; complementa o FS, não substitui.</div></div></div><div class="item"><div class="item-dot aios"></div><div class="item-content"><div class="item-name">Memória Agêntica Curada (A-MEM) <span class="tag" style="color:#7c3aed; border-color:#7c3aed">AIOS</span></div><div class="item-desc">Memória em que o próprio agente decide o que guardar, comprime o redundante e indexa o buscável — combate o context bloat de agentes long-running.</div></div></div></div><div class="file-tree-block"><div class="file-tree-label">Arquivos do INTELECTO</div><div class="file-tree"><span class="fd">arckhe-intelecto/memory/</span>
+└── <span class="fn">store.py</span><span class="star">★</span> SQLite FTS5 + BM25 + deduplicação automática (>80% = atualiza)
 
 <span class="fd">arckhe-intelecto/agent/</span>
 └── <span class="fn">context.py</span>                memory.search(query) → injeta resultados no system prompt
@@ -471,395 +312,149 @@
 <span class="fd">~/.arckhe-intelecto/</span>
 └── <span class="fn">memory.db</span>                 Banco persistente — sobrevive a reinicializações
 
-<span class="fd"># Categorias armazenadas:</span>
-<span class="fn">fact</span>         · fatos sobre você e preferências
+<span class="fd"># Categorias armazenadas:</span><span class="fn">fact</span>         · fatos sobre você e preferências
 <span class="fn">conversation</span> · resumos de conversas importantes
-<span class="fn">solution</span>     · soluções para problemas recorrentes</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- 5. Automaçêo -->
-    <div id="corredor-automacao" class="corredor">
-      <div class="corredor-header">
-        <span class="corredor-icon">⚙</span>
-        <div>
-          <div class="corredor-title">Automaçêo e Agendamento</div>
-          <div class="corredor-sub">Trabalhe enquanto você dorme</div>
-        </div>
-      </div>
-      <div class="corredor-body">
-        <p class="corredor-intro">Transforma sua IA de reativa para proativa. Em vez de esperar você perguntar algo, ela executa tarefas em horários definidos, monitora eventos e trabalha em segundo plano.</p>
-        <div class="items-list">
-          <div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">Agendamento Cron</div><div class="item-desc">"Toda segunda às 9h, me envie um briefing do dia." Funciona como um despertador confiável para tarefas recorrentes.</div></div></div>
-          <div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">Heartbeat (Verificações Periódicas)</div><div class="item-desc">A IA acorda a cada 30 minutos para checar se algo precisa de atençêo. Proativa, nêo apenas reativa.</div></div></div>
-          <div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">Automaçêo de Navegador</div><div class="item-desc">Controla um navegador real: preenche formulários, clica em botões, extrai dados, tira screenshots. Automatiza trabalho web repetitivo.</div></div></div>
-          <div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">Gatilhos via Webhook</div><div class="item-desc">Serviços externos (Zapier, n8n, Shopify) acionam sua IA via URL. Conecta-se a qualquer ecossistema de automaçêo existente.</div></div></div>
-          <div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">Sub-Agentes em Segundo Plano</div><div class="item-desc">IA auxiliar para tarefas longas. O agente principal permanece responsivo enquanto trabalhadores fazem o trabalho pesado.</div></div></div>
-          <div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">Colaboraçêo em Equipe de Agentes</div><div class="item-desc">Múltiplos agentes especializados (@coder, @reviewer, @writer) passam trabalho uns para os outros automaticamente.</div></div></div>
-          <div class="item"><div class="item-dot claudeclaw"></div><div class="item-content"><div class="item-name">Kanban de Mission Control <span class="tag" style="color:#d97757; border-color:#d97757">ClaudeClaw</span></div><div class="item-desc">Quadro kanban com uma coluna por agente, auto-assign de tarefas por Gemini, drag-drop pra reatribuir e drawer de histórico de tudo que foi concluído.</div></div></div>
-          <div class="item"><div class="item-dot claudeclaw"></div><div class="item-content"><div class="item-name">Acceptance Checks em Tarefas Agendadas <span class="tag" style="color:#d97757; border-color:#d97757">ClaudeClaw</span></div><div class="item-desc">Tarefa agendada só conta como sucesso se a saída contém um marcador definido — um "turno retornou" deixa de ser confundido com "objetivo cumprido".</div></div></div>
-          <div class="item"><div class="item-dot hermes"></div><div class="item-content"><div class="item-name">Agente Proativo por Heartbeat <span class="tag" style="color:#6c67bd; border-color:#6c67bd">Hermes</span></div><div class="item-desc">Scheduler embutido (APScheduler) com zombie detection, reclaim e retries: briefings, lembretes e check-ins proativos que fazem o agente parecer vivo 24/7.</div></div></div>
-          <div class="item"><div class="item-dot hermes"></div><div class="item-content"><div class="item-name">Funçêo-Objetivo Northstar <span class="tag" style="color:#6c67bd; border-color:#6c67bd">Hermes</span></div><div class="item-desc">Em vez de pergunta→resposta, você dá uma meta e o agente gasta um orçamento de turnos (~20) ou gera 4-10 ações com barra de progresso até bater o objetivo.</div></div></div>
-          <div class="item"><div class="item-dot aios"></div><div class="item-content"><div class="item-name">Escalonamento Agente-como-Processo (FIFO/Round-Robin) <span class="tag" style="color:#7c3aed; border-color:#7c3aed">AIOS</span></div><div class="item-desc">Vários agentes LLM viram processos escalonados por um Scheduler com fairness — em vez de um agente longo travar todos, o kernel reparte o acesso ao LLM (FIFO p/ 1-2 agentes, Round-Robin p/ 3+).</div></div></div>
-        </div>
-
-        <div class="file-tree-block">
-          <div class="file-tree-label">Arquivos do INTELECTO — Roadmap Phase 2</div>
-          <div class="file-tree"><span class="fd">arckhe-intelecto/tools/</span>               <span class="fd"># planejado — nêo implementado no v0.1</span>
+<span class="fn">solution</span>     · soluções para problemas recorrentes</div></div></div></div><!-- 5. Automação --><div id="corredor-automacao" class="corredor"><div class="corredor-header"><span class="corredor-icon">⚙</span><div><div class="corredor-title">Automação e Agendamento</div><div class="corredor-sub">Trabalhe enquanto você dorme</div></div></div><div class="corredor-body"><p class="corredor-intro">Transforma sua IA de reativa para proativa. Em vez de esperar você perguntar algo, ela executa tarefas em horários definidos, monitora eventos e trabalha em segundo plano.</p><div class="items-list"><div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">Agendamento Cron</div><div class="item-desc">"Toda segunda às 9h, me envie um briefing do dia." Funciona como um despertador confiável para tarefas recorrentes.</div></div></div><div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">Heartbeat (Verificações Periódicas)</div><div class="item-desc">A IA acorda a cada 30 minutos para checar se algo precisa de atenção. Proativa, não apenas reativa.</div></div></div><div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">Automação de Navegador</div><div class="item-desc">Controla um navegador real: preenche formulários, clica em botões, extrai dados, tira screenshots. Automatiza trabalho web repetitivo.</div></div></div><div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">Gatilhos via Webhook</div><div class="item-desc">Serviços externos (Zapier, n8n, Shopify) acionam sua IA via URL. Conecta-se a qualquer ecossistema de automação existente.</div></div></div><div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">Sub-Agentes em Segundo Plano</div><div class="item-desc">IA auxiliar para tarefas longas. O agente principal permanece responsivo enquanto trabalhadores fazem o trabalho pesado.</div></div></div><div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">Colaboração em Equipe de Agentes</div><div class="item-desc">Múltiplos agentes especializados (@coder, @reviewer, @writer) passam trabalho uns para os outros automaticamente.</div></div></div><div class="item"><div class="item-dot claudeclaw"></div><div class="item-content"><div class="item-name">Kanban de Mission Control <span class="tag" style="color:#d97757; border-color:#d97757">ClaudeClaw</span></div><div class="item-desc">Quadro kanban com uma coluna por agente, auto-assign de tarefas por Gemini, drag-drop pra reatribuir e drawer de histórico de tudo que foi concluído.</div></div></div><div class="item"><div class="item-dot claudeclaw"></div><div class="item-content"><div class="item-name">Acceptance Checks em Tarefas Agendadas <span class="tag" style="color:#d97757; border-color:#d97757">ClaudeClaw</span></div><div class="item-desc">Tarefa agendada só conta como sucesso se a saída contém um marcador definido — um "turno retornou" deixa de ser confundido com "objetivo cumprido".</div></div></div><div class="item"><div class="item-dot hermes"></div><div class="item-content"><div class="item-name">Agente Proativo por Heartbeat <span class="tag" style="color:#6c67bd; border-color:#6c67bd">Hermes</span></div><div class="item-desc">Scheduler embutido (APScheduler) com zombie detection, reclaim e retries: briefings, lembretes e check-ins proativos que fazem o agente parecer vivo 24/7.</div></div></div><div class="item"><div class="item-dot hermes"></div><div class="item-content"><div class="item-name">Função-Objetivo Northstar <span class="tag" style="color:#6c67bd; border-color:#6c67bd">Hermes</span></div><div class="item-desc">Em vez de pergunta→resposta, você dá uma meta e o agente gasta um orçamento de turnos (~20) ou gera 4-10 ações com barra de progresso até bater o objetivo.</div></div></div><div class="item"><div class="item-dot aios"></div><div class="item-content"><div class="item-name">Escalonamento Agente-como-Processo (FIFO/Round-Robin) <span class="tag" style="color:#7c3aed; border-color:#7c3aed">AIOS</span></div><div class="item-desc">Vários agentes LLM viram processos escalonados por um Scheduler com fairness — em vez de um agente longo travar todos, o kernel reparte o acesso ao LLM (FIFO p/ 1-2 agentes, Round-Robin p/ 3+).</div></div></div></div><div class="file-tree-block"><div class="file-tree-label">Arquivos do INTELECTO — Roadmap Phase 2</div><div class="file-tree"><span class="fd">arckhe-intelecto/tools/</span><span class="fd"># planejado — não implementado no v0.1</span>
 ├── <span class="fn">cron.py</span>                   Agendamento: "toda segunda às 9h, me envie..."
 └── <span class="fn">web.py</span>                    Busca web e fetch de páginas/URLs
 
 <span class="fd">arckhe-intelecto/agent/</span>
-└── <span class="fn">loop.py</span>                   Já suporta múltiplos rounds — base para automaçêo
+└── <span class="fn">loop.py</span>                   Já suporta múltiplos rounds — base para automação
 
-<span class="fd"># Hoje implementado:</span>
-<span class="fn">com.intelecto.agent.plist</span>     Auto-restart via macOS launchd (ativo agora)
-<span class="fn">start.sh</span>                      Launcher com venv + install automático</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- 6. Integrações -->
-    <div id="corredor-integracoes" class="corredor">
-      <div class="corredor-header">
-        <span class="corredor-icon">🔗</span>
-        <div>
-          <div class="corredor-title">Integrações e Protocolos</div>
-          <div class="corredor-sub">Conectando-se ao mundo</div>
-        </div>
-      </div>
-      <div class="corredor-body">
-        <p class="corredor-intro">Como sua IA se conecta a provedores de modelos, serviços externos e protocolos padrêo. Aqui ficam as decisões de custo, privacidade e escalabilidade de modelos de IA.</p>
-        <div class="items-list">
-          <div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">OpenRouter — 100+ Modelos, 1 Chave</div><div class="item-desc">Acesse Claude, GPT-4, Gemini, Mistral, DeepSeek, Llama e mais de 100 modelos com uma única chave de API. Troque de modelo sem mudar o código.</div></div></div>
-          <div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">Suporte a LLM Local (Ollama)</div><div class="item-desc">Execute modelos no seu próprio computador. Zero custo de API, privacidade total, sem internet. Use junto com OpenRouter: nuvem para potência, local para privacidade.</div></div></div>
-          <div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">Failover Multi-Provedor</div><div class="item-desc">Se o Claude cair, alterna automaticamente para o GPT ou Gemini. Com OpenRouter você tem 100+ modelos como fallback em uma chave só.</div></div></div>
-          <div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">Seleçêo de Modelo por Tarefa</div><div class="item-desc">Claude Sonnet para raciocínio complexo, Haiku para respostas rápidas e baratas, DeepSeek R1 para código. Controle total de custo e qualidade.</div></div></div>
-          <div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">MCP (Model Context Protocol)</div><div class="item-desc">Padrêo universal para conectar IA a ferramentas externas. Um protocolo, milhares de integrações — o "USB" das ferramentas de IA.</div></div></div>
-          <div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">Provedores de Mídia Especializada (fal.ai, Kie.ai)</div><div class="item-desc">Para imagem, som e vídeo, use provedores especializados. LLMs de texto sêo fracos em mídia — fal.ai e Kie.ai sêo a escolha certa para criaçêo de conteúdo.</div></div></div>
-          <div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">Sistema de Skills / Plugins</div><div class="item-desc">Instale novas capacidades como apps no celular. Sem necessidade de codificaçêo para adicionar integrações pré-construídas.</div></div></div>
-          <div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">Controle de Hardware / IoT</div><div class="item-desc">Controle dispositivos físicos via pinos GPIO, I2C e SPI. A IA pode interagir com o mundo real em projetos embarcados.</div></div></div>
-          <div class="item"><div class="item-dot claudeclaw"></div><div class="item-content"><div class="item-name">Engine de Providers Normalizado (ACP) <span class="tag" style="color:#d97757; border-color:#d97757">ClaudeClaw</span></div><div class="item-desc">Camada de engine única com adapters pra Claude SDK, OpenRouter nativo e ACP (OpenCode/Gemini CLI/Codex/custom), com sessões separadas por provider pra nêo cruzar histórico.</div></div></div>
-          <div class="item"><div class="item-dot claudeclaw"></div><div class="item-content"><div class="item-name">Monitor de Saúde do OAuth <span class="tag" style="color:#d97757; border-color:#d97757">ClaudeClaw</span></div><div class="item-desc">Avisa no Telegram antes do token OAuth do Claude expirar — essencial em deploy daemon (launchd/systemd) onde a expiraçêo causa falha silenciosa.</div></div></div>
-          <div class="item"><div class="item-dot hermes"></div><div class="item-content"><div class="item-name">Roteamento Multi-Brain por Papel <span class="tag" style="color:#6c67bd; border-color:#6c67bd">Hermes</span></div><div class="item-desc">Roteamento de modelo por papel no config (main/reflect/routing/fallbacks) e por subtarefa dentro da skill — modelo forte para o trabalho, barato para triagem.</div></div></div>
-          <div class="item"><div class="item-dot hermes"></div><div class="item-content"><div class="item-name">Crie seu Próprio MCP Server <span class="tag" style="color:#6c67bd; border-color:#6c67bd">Hermes</span></div><div class="item-desc">Crie um MCP server próprio em Python (FastMCP) ou Node (@modelcontextprotocol/sdk) com auth OAuth/JWT e publique via Docker/npm/pip.</div></div></div>
-          <div class="item"><div class="item-dot aios"></div><div class="item-content"><div class="item-name">Camada de Adapter de Frameworks <span class="tag" style="color:#7c3aed; border-color:#7c3aed">AIOS</span></div><div class="item-desc">Camada de execuçêo abaixo dos frameworks: troca a chamada direta de LLM por uma syscall (adapter pattern) e LangChain/AutoGen/CrewAI/MetaGPT/OpenAGI herdam scheduling, fairness e persistência — migraçêo incremental.</div></div></div>
-        </div>
-
-        <div class="file-tree-block">
-          <div class="file-tree-label">Arquivos do INTELECTO</div>
-          <div class="file-tree"><span class="fd">arckhe-intelecto/providers/</span>
-├── <span class="fn">base.py</span>                  <span class="star">★</span> Contrato abstrato: async chat() → LLMResponse
+<span class="fd"># Hoje implementado:</span><span class="fn">com.intelecto.agent.plist</span>     Auto-restart via macOS launchd (ativo agora)
+<span class="fn">start.sh</span>                      Launcher com venv + install automático</div></div></div></div><!-- 6. Integrações --><div id="corredor-integracoes" class="corredor"><div class="corredor-header"><span class="corredor-icon">🔗</span><div><div class="corredor-title">Integrações e Protocolos</div><div class="corredor-sub">Conectando-se ao mundo</div></div></div><div class="corredor-body"><p class="corredor-intro">Como sua IA se conecta a provedores de modelos, serviços externos e protocolos padrão. Aqui ficam as decisões de custo, privacidade e escalabilidade de modelos de IA.</p><div class="items-list"><div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">OpenRouter — 100+ Modelos, 1 Chave</div><div class="item-desc">Acesse Claude, GPT-4, Gemini, Mistral, DeepSeek, Llama e mais de 100 modelos com uma única chave de API. Troque de modelo sem mudar o código.</div></div></div><div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">Suporte a LLM Local (Ollama)</div><div class="item-desc">Execute modelos no seu próprio computador. Zero custo de API, privacidade total, sem internet. Use junto com OpenRouter: nuvem para potência, local para privacidade.</div></div></div><div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">Failover Multi-Provedor</div><div class="item-desc">Se o Claude cair, alterna automaticamente para o GPT ou Gemini. Com OpenRouter você tem 100+ modelos como fallback em uma chave só.</div></div></div><div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">Seleção de Modelo por Tarefa</div><div class="item-desc">Claude Sonnet para raciocínio complexo, Haiku para respostas rápidas e baratas, DeepSeek R1 para código. Controle total de custo e qualidade.</div></div></div><div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">MCP (Model Context Protocol)</div><div class="item-desc">Padrão universal para conectar IA a ferramentas externas. Um protocolo, milhares de integrações — o "USB" das ferramentas de IA.</div></div></div><div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">Provedores de Mídia Especializada (fal.ai, Kie.ai)</div><div class="item-desc">Para imagem, som e vídeo, use provedores especializados. LLMs de texto são fracos em mídia — fal.ai e Kie.ai são a escolha certa para criação de conteúdo.</div></div></div><div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">Sistema de Skills / Plugins</div><div class="item-desc">Instale novas capacidades como apps no celular. Sem necessidade de codificação para adicionar integrações pré-construídas.</div></div></div><div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">Controle de Hardware / IoT</div><div class="item-desc">Controle dispositivos físicos via pinos GPIO, I2C e SPI. A IA pode interagir com o mundo real em projetos embarcados.</div></div></div><div class="item"><div class="item-dot claudeclaw"></div><div class="item-content"><div class="item-name">Engine de Providers Normalizado (ACP) <span class="tag" style="color:#d97757; border-color:#d97757">ClaudeClaw</span></div><div class="item-desc">Camada de engine única com adapters pra Claude SDK, OpenRouter nativo e ACP (OpenCode/Gemini CLI/Codex/custom), com sessões separadas por provider pra não cruzar histórico.</div></div></div><div class="item"><div class="item-dot claudeclaw"></div><div class="item-content"><div class="item-name">Monitor de Saúde do OAuth <span class="tag" style="color:#d97757; border-color:#d97757">ClaudeClaw</span></div><div class="item-desc">Avisa no Telegram antes do token OAuth do Claude expirar — essencial em deploy daemon (launchd/systemd) onde a expiração causa falha silenciosa.</div></div></div><div class="item"><div class="item-dot hermes"></div><div class="item-content"><div class="item-name">Roteamento Multi-Brain por Papel <span class="tag" style="color:#6c67bd; border-color:#6c67bd">Hermes</span></div><div class="item-desc">Roteamento de modelo por papel no config (main/reflect/routing/fallbacks) e por subtarefa dentro da skill — modelo forte para o trabalho, barato para triagem.</div></div></div><div class="item"><div class="item-dot hermes"></div><div class="item-content"><div class="item-name">Crie seu Próprio MCP Server <span class="tag" style="color:#6c67bd; border-color:#6c67bd">Hermes</span></div><div class="item-desc">Crie um MCP server próprio em Python (FastMCP) ou Node (@modelcontextprotocol/sdk) com auth OAuth/JWT e publique via Docker/npm/pip.</div></div></div><div class="item"><div class="item-dot aios"></div><div class="item-content"><div class="item-name">Camada de Adapter de Frameworks <span class="tag" style="color:#7c3aed; border-color:#7c3aed">AIOS</span></div><div class="item-desc">Camada de execução abaixo dos frameworks: troca a chamada direta de LLM por uma syscall (adapter pattern) e LangChain/AutoGen/CrewAI/MetaGPT/OpenAGI herdam scheduling, fairness e persistência — migração incremental.</div></div></div></div><div class="file-tree-block"><div class="file-tree-label">Arquivos do INTELECTO</div><div class="file-tree"><span class="fd">arckhe-intelecto/providers/</span>
+├── <span class="fn">base.py</span><span class="star">★</span> Contrato abstrato: async chat() → LLMResponse
 ├── <span class="fn">openrouter.py</span>              OpenRouter via LiteLLM (100+ modelos com 1 chave)
 └── <span class="fn">ollama.py</span>                  Ollama local (zero custo, zero cloud)
 
 <span class="fd">arckhe-intelecto/</span>
-└── <span class="fn">config.py</span>                  Configura provider padrêo e modelo por tarefa
+└── <span class="fn">config.py</span>                  Configura provider padrão e modelo por tarefa
 
 <span class="fd">requirements.txt</span>
 └── <span class="fn">litellm ≥1.40.0</span>           Interface unificada: OpenRouter, Ollama, qualquer LLM
 
-<span class="fd"># Adicionar provedor = implementar BaseProvider:</span>
-<span class="fn">providers/gemini.py</span>  · <span class="fn">providers/groq.py</span>  · <span class="fn">providers/cohere.py</span></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- 7. Skills -->
-    <div id="corredor-skills" class="corredor">
-      <div class="corredor-header">
-        <span class="corredor-icon">🧰</span>
-        <div>
-          <div class="corredor-title">Skills Integradas e Ferramentas Prontas</div>
-          <div class="corredor-sub">O que vem pronto na caixa</div>
-        </div>
-      </div>
-      <div class="corredor-body">
-        <p class="corredor-intro">O corredor mais extenso — sêo as capacidades concretas que sua IA pode executar hoje, sem implementar do zero. Abrange produtividade, comunicaçêo, casa inteligente, desenvolvimento e muito mais.</p>
-        <div class="items-list">
-          <div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">Suite Google Workspace</div><div class="item-desc">Gmail, Calendar, Drive, Sheets, Docs e Slides. Integraçêo completa com o Google: envie e-mails, crie planilhas, gerencie calendário.</div></div></div>
-          <div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">GitHub (Issues, PRs, CI, API)</div><div class="item-desc">Fluxo completo: gerencie issues, revise pull requests, acione CI. Gerenciamento de código pelo chat.</div></div></div>
-          <div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">Notion, Obsidian, Apple Notes, Bear</div><div class="item-desc">Integrações com os principais apps de notas. Crie, edite e pesquise notas diretamente pelo assistente.</div></div></div>
-          <div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">Whisper Speech-to-Text + ElevenLabs TTS</div><div class="item-desc">Converta voz em texto e texto em fala natural. Funciona local (sem API) ou na nuvem.</div></div></div>
-          <div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">Geraçêo de Imagens com IA</div><div class="item-desc">Gere imagens via OpenAI API, Gemini ou provedores especializados como fal.ai. Suporte a inpainting e geraçêo em lote.</div></div></div>
-          <div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">Resumidor de URL / Vídeo / Podcast</div><div class="item-desc">Resuma páginas web, vídeos do YouTube e podcasts. Obtenha o essencial sem ler ou assistir tudo.</div></div></div>
-          <div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">Controle de Casa Inteligente (Philips Hue, Sonos)</div><div class="item-desc">Controle luzes, caixas de som e dispositivos inteligentes por comandos de linguagem natural.</div></div></div>
-          <div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">Orquestraçêo de Agentes de Codificaçêo</div><div class="item-desc">Execute Codex CLI, Claude Code ou outros agentes de codificaçêo programaticamente. IA gerenciando outras IAs.</div></div></div>
-          <div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">Composio (1000+ Aplicativos)</div><div class="item-desc">Acesso OAuth com um clique a 1000+ apps: Gmail, Notion, GitHub, Slack e muito mais via Composio.</div></div></div>
-          <div class="item"><div class="item-dot hermes"></div><div class="item-content"><div class="item-name">Geraçêo Autônoma de Skills <span class="tag" style="color:#6c67bd; border-color:#6c67bd">Hermes</span></div><div class="item-desc">O agente detecta um workflow repetido (≥3x) no passo reflect e ele mesmo escreve uma SKILL.md em draft pra você aprovar — habilidades que nascem do uso, sem programar.</div></div></div>
-          <div class="item"><div class="item-dot hermes"></div><div class="item-content"><div class="item-name">Skills Portáteis agentskills.io <span class="tag" style="color:#6c67bd; border-color:#6c67bd">Hermes</span></div><div class="item-desc">Skills como pasta autocontida com SKILL.md (frontmatter YAML + markdown), padrêo aberto portável entre Hermes, Claude Code e Codex.</div></div></div>
-          <div class="item"><div class="item-dot hermes"></div><div class="item-content"><div class="item-name">Ações de Computer-Use <span class="tag" style="color:#6c67bd; border-color:#6c67bd">Hermes</span></div><div class="item-desc">Ações reais no PC: browser vision com Chrome DevTools, leitura visual da tela e movimentos reais de cursor — habilitável nas tools, com responsabilidade.</div></div></div>
-          <div class="item"><div class="item-dot claudeclaw"></div><div class="item-content"><div class="item-name">Comandos de Skill Auto-Registrados <span class="tag" style="color:#d97757; border-color:#d97757">ClaudeClaw</span></div><div class="item-desc">Qualquer skill com user_invocable:true vira automaticamente um /comando no menu do Telegram (setMyCommands), sem mexer em código — é só soltar a pasta da skill.</div></div></div>
-          <div class="item"><div class="item-dot aios"></div><div class="item-content"><div class="item-name">Computer-Use via VM + MCP (LiteCUA) <span class="tag" style="color:#7c3aed; border-color:#7c3aed">AIOS</span></div><div class="item-desc">Expõe o computador inteiro como tools MCP (screenshot/click/type) dentro de uma VM sandbox (KVM/Firecracker). Loop perceive-decide-act com LLM multimodal para operar GUIs sem API.</div></div></div>
-        </div>
-
-        <div class="file-tree-block">
-          <div class="file-tree-label">Arquivos do INTELECTO</div>
-          <div class="file-tree"><span class="fd">arckhe-intelecto/tools/</span>
-├── <span class="fn">base.py</span>                  <span class="star">★</span> Contrato: name, description, parameters, execute()
+<span class="fd"># Adicionar provedor = implementar BaseProvider:</span><span class="fn">providers/gemini.py</span>  · <span class="fn">providers/groq.py</span>  · <span class="fn">providers/cohere.py</span></div></div></div></div><!-- 7. Skills --><div id="corredor-skills" class="corredor"><div class="corredor-header"><span class="corredor-icon">🧰</span><div><div class="corredor-title">Skills Integradas e Ferramentas Prontas</div><div class="corredor-sub">O que vem pronto na caixa</div></div></div><div class="corredor-body"><p class="corredor-intro">O corredor mais extenso — são as capacidades concretas que sua IA pode executar hoje, sem implementar do zero. Abrange produtividade, comunicação, casa inteligente, desenvolvimento e muito mais.</p><div class="items-list"><div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">Suite Google Workspace</div><div class="item-desc">Gmail, Calendar, Drive, Sheets, Docs e Slides. Integração completa com o Google: envie e-mails, crie planilhas, gerencie calendário.</div></div></div><div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">GitHub (Issues, PRs, CI, API)</div><div class="item-desc">Fluxo completo: gerencie issues, revise pull requests, acione CI. Gerenciamento de código pelo chat.</div></div></div><div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">Notion, Obsidian, Apple Notes, Bear</div><div class="item-desc">Integrações com os principais apps de notas. Crie, edite e pesquise notas diretamente pelo assistente.</div></div></div><div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">Whisper Speech-to-Text + ElevenLabs TTS</div><div class="item-desc">Converta voz em texto e texto em fala natural. Funciona local (sem API) ou na nuvem.</div></div></div><div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">Geração de Imagens com IA</div><div class="item-desc">Gere imagens via OpenAI API, Gemini ou provedores especializados como fal.ai. Suporte a inpainting e geração em lote.</div></div></div><div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">Resumidor de URL / Vídeo / Podcast</div><div class="item-desc">Resuma páginas web, vídeos do YouTube e podcasts. Obtenha o essencial sem ler ou assistir tudo.</div></div></div><div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">Controle de Casa Inteligente (Philips Hue, Sonos)</div><div class="item-desc">Controle luzes, caixas de som e dispositivos inteligentes por comandos de linguagem natural.</div></div></div><div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">Orquestração de Agentes de Codificação</div><div class="item-desc">Execute Codex CLI, Claude Code ou outros agentes de codificação programaticamente. IA gerenciando outras IAs.</div></div></div><div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">Composio (1000+ Aplicativos)</div><div class="item-desc">Acesso OAuth com um clique a 1000+ apps: Gmail, Notion, GitHub, Slack e muito mais via Composio.</div></div></div><div class="item"><div class="item-dot hermes"></div><div class="item-content"><div class="item-name">Geração Autônoma de Skills <span class="tag" style="color:#6c67bd; border-color:#6c67bd">Hermes</span></div><div class="item-desc">O agente detecta um workflow repetido (≥3x) no passo reflect e ele mesmo escreve uma SKILL.md em draft pra você aprovar — habilidades que nascem do uso, sem programar.</div></div></div><div class="item"><div class="item-dot hermes"></div><div class="item-content"><div class="item-name">Skills Portáteis agentskills.io <span class="tag" style="color:#6c67bd; border-color:#6c67bd">Hermes</span></div><div class="item-desc">Skills como pasta autocontida com SKILL.md (frontmatter YAML + markdown), padrão aberto portável entre Hermes, Claude Code e Codex.</div></div></div><div class="item"><div class="item-dot hermes"></div><div class="item-content"><div class="item-name">Ações de Computer-Use <span class="tag" style="color:#6c67bd; border-color:#6c67bd">Hermes</span></div><div class="item-desc">Ações reais no PC: browser vision com Chrome DevTools, leitura visual da tela e movimentos reais de cursor — habilitável nas tools, com responsabilidade.</div></div></div><div class="item"><div class="item-dot claudeclaw"></div><div class="item-content"><div class="item-name">Comandos de Skill Auto-Registrados <span class="tag" style="color:#d97757; border-color:#d97757">ClaudeClaw</span></div><div class="item-desc">Qualquer skill com user_invocable:true vira automaticamente um /comando no menu do Telegram (setMyCommands), sem mexer em código — é só soltar a pasta da skill.</div></div></div><div class="item"><div class="item-dot aios"></div><div class="item-content"><div class="item-name">Computer-Use via VM + MCP (LiteCUA) <span class="tag" style="color:#7c3aed; border-color:#7c3aed">AIOS</span></div><div class="item-desc">Expõe o computador inteiro como tools MCP (screenshot/click/type) dentro de uma VM sandbox (KVM/Firecracker). Loop perceive-decide-act com LLM multimodal para operar GUIs sem API.</div></div></div></div><div class="file-tree-block"><div class="file-tree-label">Arquivos do INTELECTO</div><div class="file-tree"><span class="fd">arckhe-intelecto/tools/</span>
+├── <span class="fn">base.py</span><span class="star">★</span> Contrato: name, description, parameters, execute()
 ├── <span class="fn">registry.py</span>               Descoberta e dispatch de ferramentas
 ├── <span class="fn">filesystem.py</span>             read_file, write_file, list_directory
 └── <span class="fn">shell.py</span>                  run_command com safety check e timeout 60s
 
-<span class="fd"># Adicionar skill = criar novo arquivo herdando BaseTool:</span>
-<span class="fn">tools/github.py</span>  · <span class="fn">tools/notion.py</span>  · <span class="fn">tools/calendar.py</span>
-<span class="fd"># Sem tocar em registry.py — descoberta automática</span></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- 8. Arquitetura -->
-    <div id="corredor-arquitetura" class="corredor">
-      <div class="corredor-header">
-        <span class="corredor-icon">🏗</span>
-        <div>
-          <div class="corredor-title">Padrões de Arquitetura</div>
-          <div class="corredor-sub">Como estruturar seu framework</div>
-        </div>
-      </div>
-      <div class="corredor-body">
-        <p class="corredor-intro">Os padrões estruturais que definem como os componentes do seu assistente se conectam. A escolha aqui impacta manutenibilidade, escalabilidade e facilidade de extensêo.</p>
-        <div class="items-list">
-          <div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">Modularidade por Traits / Classes Abstratas</div><div class="item-desc">Cada componente definido por um contrato (interface). Troque implementações sem tocar no código do agente.</div></div></div>
-          <div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">Hub WebSocket Gateway</div><div class="item-desc">Servidor central ao qual todos os canais se conectam. O padrêo "torre de controle" — máximo controle, maior complexidade.</div></div></div>
-          <div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">Arquitetura de Barramento de Mensagens</div><div class="item-desc">Canais e agentes se comunicam por uma fila central. Separaçêo limpa, fácil de adicionar novos canais.</div></div></div>
-          <div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">Fila de Mensagens Baseada em Arquivos</div><div class="item-desc">Mensagens armazenadas como arquivos em diretórios (incoming → processing → outgoing). Simples, confiável, sem banco de dados.</div></div></div>
-          <div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">Implantaçêo com Binário Único</div><div class="item-desc">Um arquivo executável, sem dependências. Copie para qualquer lugar e funciona. A história de implantaçêo mais simples possível.</div></div></div>
-          <div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">Isolamento de Espaço de Trabalho por Projeto</div><div class="item-desc">Espaços separados por cliente ou projeto, cada um com sua própria memória e segredos. Sem mistura de dados.</div></div></div>
-          <div class="item"><div class="item-dot claudeclaw"></div><div class="item-content"><div class="item-name">Barramento de Cérebro Compartilhado (Hive Bus) <span class="tag" style="color:#d97757; border-color:#d97757">ClaudeClaw</span></div><div class="item-desc">Barramento de eventos (tabela hive_mind) que todo agente escreve e todo agente lê: o time inteiro enxerga o que cada um fez nas últimas 24h dentro do contexto de memória. <a href="#arch-claudeclaw" style="color:#d97757; text-decoration:none">ver arquitetura →</a></div></div></div>
-          <div class="item"><div class="item-dot hermes"></div><div class="item-content"><div class="item-name">Loop Reflexivo Auto-Melhorável <span class="tag" style="color:#6c67bd; border-color:#6c67bd">Hermes</span></div><div class="item-desc">Loop perceive→act→reflect→save em que o agente cura a própria memória e gera as próprias skills com o uso — em vez de canal/loop/memória estáticos. <a href="#arch-hermes" style="color:#6c67bd; text-decoration:none">ver arquitetura →</a></div></div></div>
-          <div class="item"><div class="item-dot aios"></div><div class="item-content"><div class="item-name">Agente-como-Processo-de-SO (Kernel LLM) <span class="tag" style="color:#7c3aed; border-color:#7c3aed">AIOS</span></div><div class="item-desc">A LLM vira núcleo de um kernel e cada agente é um processo escalonado, com syscalls auditáveis e context switch — frameworks como LangChain/AutoGen/CrewAI rodam em cima. <a href="#arch-aios" style="color:#7c3aed; text-decoration:none">ver arquitetura →</a></div></div></div>
-        </div>
-
-        <div class="file-tree-block">
-          <div class="file-tree-label">Arquivos do INTELECTO</div>
-          <div class="file-tree"><span class="fd">arckhe-intelecto/</span>
-├── <span class="fn">main.py</span>                  <span class="star">★</span> Entry point: detecta config, inicia bot
-└── <span class="fn">config.py</span>                 Singleton de configuraçêo (~/.arckhe-intelecto/config.json)
+<span class="fd"># Adicionar skill = criar novo arquivo herdando BaseTool:</span><span class="fn">tools/github.py</span>  · <span class="fn">tools/notion.py</span>  · <span class="fn">tools/calendar.py</span><span class="fd"># Sem tocar em registry.py — descoberta automática</span></div></div></div></div><!-- 8. Arquitetura --><div id="corredor-arquitetura" class="corredor"><div class="corredor-header"><span class="corredor-icon">🏗</span><div><div class="corredor-title">Padrões de Arquitetura</div><div class="corredor-sub">Como estruturar seu framework</div></div></div><div class="corredor-body"><p class="corredor-intro">Os padrões estruturais que definem como os componentes do seu assistente se conectam. A escolha aqui impacta manutenibilidade, escalabilidade e facilidade de extensão.</p><div class="items-list"><div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">Modularidade por Traits / Classes Abstratas</div><div class="item-desc">Cada componente definido por um contrato (interface). Troque implementações sem tocar no código do agente.</div></div></div><div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">Hub WebSocket Gateway</div><div class="item-desc">Servidor central ao qual todos os canais se conectam. O padrão "torre de controle" — máximo controle, maior complexidade.</div></div></div><div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">Arquitetura de Barramento de Mensagens</div><div class="item-desc">Canais e agentes se comunicam por uma fila central. Separação limpa, fácil de adicionar novos canais.</div></div></div><div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">Fila de Mensagens Baseada em Arquivos</div><div class="item-desc">Mensagens armazenadas como arquivos em diretórios (incoming → processing → outgoing). Simples, confiável, sem banco de dados.</div></div></div><div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">Implantação com Binário Único</div><div class="item-desc">Um arquivo executável, sem dependências. Copie para qualquer lugar e funciona. A história de implantação mais simples possível.</div></div></div><div class="item"><div class="item-dot"></div><div class="item-content"><div class="item-name">Isolamento de Espaço de Trabalho por Projeto</div><div class="item-desc">Espaços separados por cliente ou projeto, cada um com sua própria memória e segredos. Sem mistura de dados.</div></div></div><div class="item"><div class="item-dot claudeclaw"></div><div class="item-content"><div class="item-name">Barramento de Cérebro Compartilhado (Hive Bus) <span class="tag" style="color:#d97757; border-color:#d97757">ClaudeClaw</span></div><div class="item-desc">Barramento de eventos (tabela hive_mind) que todo agente escreve e todo agente lê: o time inteiro enxerga o que cada um fez nas últimas 24h dentro do contexto de memória. <a href="#arch-claudeclaw" style="color:#d97757; text-decoration:none">ver arquitetura →</a></div></div></div><div class="item"><div class="item-dot hermes"></div><div class="item-content"><div class="item-name">Loop Reflexivo Auto-Melhorável <span class="tag" style="color:#6c67bd; border-color:#6c67bd">Hermes</span></div><div class="item-desc">Loop perceive→act→reflect→save em que o agente cura a própria memória e gera as próprias skills com o uso — em vez de canal/loop/memória estáticos. <a href="#arch-hermes" style="color:#6c67bd; text-decoration:none">ver arquitetura →</a></div></div></div><div class="item"><div class="item-dot aios"></div><div class="item-content"><div class="item-name">Agente-como-Processo-de-SO (Kernel LLM) <span class="tag" style="color:#7c3aed; border-color:#7c3aed">AIOS</span></div><div class="item-desc">A LLM vira núcleo de um kernel e cada agente é um processo escalonado, com syscalls auditáveis e context switch — frameworks como LangChain/AutoGen/CrewAI rodam em cima. <a href="#arch-aios" style="color:#7c3aed; text-decoration:none">ver arquitetura →</a></div></div></div></div><div class="file-tree-block"><div class="file-tree-label">Arquivos do INTELECTO</div><div class="file-tree"><span class="fd">arckhe-intelecto/</span>
+├── <span class="fn">main.py</span><span class="star">★</span> Entry point: detecta config, inicia bot
+└── <span class="fn">config.py</span>                 Singleton de configuração (~/.arckhe-intelecto/config.json)
 
 <span class="fd">arckhe-intelecto/agent/</span>
 ├── <span class="fn">loop.py</span>                   Core: recebe → pensa → responde (max 5 rounds)
 └── <span class="fn">context.py</span>                Monta system prompt + memórias relevantes
 
-<span class="fd"># Contratos — cada subsistema implementa sua interface:</span>
-<span class="fn">providers/base.py</span>    async chat() → LLMResponse
+<span class="fd"># Contratos — cada subsistema implementa sua interface:</span><span class="fn">providers/base.py</span>    async chat() → LLMResponse
 <span class="fn">channels/base.py</span>     start(), send(), stop()
 <span class="fn">memory/store.py</span>      save(), search(), forget(), recent()
-<span class="fn">tools/base.py</span>        name, description, execute()</div>
-        </div>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<!-- ARQUITETURAS -->
-<section>
-  <div class="container">
-    <h2>As 9 Arquiteturas em Detalhe</h2>
-    <p class="section-sub">Como cada framework organiza seus componentes internamente. Estes sêo os blueprints que você seguiria ao construir com cada abordagem.</p>
-
-    <!-- OpenClaw -->
-    <div id="arch-openclaw" class="arch-card">
-      <div class="arch-header">
-        <div class="arch-badge" style="background: linear-gradient(135deg, #6c63ff, #8b5cf6)">OC</div>
-        <div>
-          <div class="arch-title">OpenClaw — Hub Gateway</div>
-          <div class="arch-lang">TypeScript · A arquitetura "torre de controle"</div>
-        </div>
-      </div>
-      <div class="arch-body">
-        <p class="arch-desc">O OpenClaw usa um servidor WebSocket central (Gateway) como ponto único de entrada para todos os canais. Mensagens do WhatsApp, Telegram, Slack, iMessage e voz passam pelo mesmo hub antes de chegar ao agente. Isso garante controle centralizado de sessões, roteamento entre múltiplos agentes e suporte a canvas visual e voz de forma unificada.</p>
-        <div class="arch-diagram">          CHANNELS                    AGENTS
-  WhatsApp  Telegram  Slack       Agent A  Agent B
-  Discord   iMessage  WebChat     (Work)   (Personal)
-      \       |       /               \       /
-       \      |      /                 \     /
-        v     v     v                   v   v
-       +------------------+      +------------------+
-       |     GATEWAY       |------|   SESSION STORE   |
-       |  (WebSocket Hub)  |      |  (JSONL files)    |
-       +------------------+      +------------------+
-              |
-     +--------+--------+
-     |        |        |
-  TOOLS    CANVAS    VOICE
-  Browser  Live UI   Wake Word
-  Files    Diagrams  TTS/STT
-  Shell    React     ElevenLabs</div>
-        <div class="arch-pillars">
-          <div class="pillar"><div class="pillar-title" style="color: var(--purple)">Ponto forte</div><div class="pillar-desc">Máximo controle e visibilidade. Tudo passa pelo hub — log, roteamento e sessões ficam num lugar só.</div></div>
-          <div class="pillar"><div class="pillar-title" style="color: var(--amber)">Complexidade</div><div class="pillar-desc">O Gateway é o ponto único de falha. Mais difícil de testar e de escalar horizontalmente.</div></div>
-          <div class="pillar"><div class="pillar-title" style="color: var(--cyan)">Melhor para</div><div class="pillar-desc">Projetos que precisam de múltiplos canais, múltiplos agentes e interface visual ao mesmo tempo.</div></div>
-        </div>
-
-        <div class="file-tree-block">
-          <div class="file-tree-label">Estrutura de arquivos</div>
-          <div class="file-tree"><span class="fd">src/gateway/server/</span>
-├── <span class="fn">server.ts</span>               <span class="star">★</span> Servidor WebSocket central — ponto único de entrada
+<span class="fn">tools/base.py</span>        name, description, execute()</div></div></div></div></div></section><!-- ARQUITETURAS --><section><div class="container"><h2>As 9 Arquiteturas em Detalhe</h2><p class="section-sub">Como cada framework organiza seus componentes internamente. Estes são os blueprints que você seguiria ao construir com cada abordagem.</p><!-- OpenClaw --><div id="arch-openclaw" class="arch-card"><div class="arch-header"><div class="arch-badge" style="background: linear-gradient(135deg, #6c63ff, #8b5cf6)">OC</div><div><div class="arch-title">OpenClaw — Hub Gateway</div><div class="arch-lang">TypeScript · A arquitetura "torre de controle"</div></div></div><div class="arch-body"><p class="arch-desc">O OpenClaw usa um servidor WebSocket central (Gateway) como ponto único de entrada para todos os canais. Mensagens do WhatsApp, Telegram, Slack, iMessage e voz passam pelo mesmo hub antes de chegar ao agente. Isso garante controle centralizado de sessões, roteamento entre múltiplos agentes e suporte a canvas visual e voz de forma unificada.</p><div class="arch-diagram">          CHANNELS                    AGENTS
+WhatsApp  Telegram  Slack       Agent A  Agent B
+Discord   iMessage  WebChat     (Work)   (Personal)
+\       |       /               \       /
+\      |      /                 \     /
+v     v     v                   v   v
++------------------+      +------------------+
+|     GATEWAY       |------|   SESSION STORE   |
+|  (WebSocket Hub)  |      |  (JSONL files)    |
++------------------+      +------------------+
+|
++--------+--------+
+|        |        |
+TOOLS    CANVAS    VOICE
+Browser  Live UI   Wake Word
+Files    Diagrams  TTS/STT
+Shell    React     ElevenLabs</div><div class="arch-pillars"><div class="pillar"><div class="pillar-title" style="color: var(--purple)">Ponto forte</div><div class="pillar-desc">Máximo controle e visibilidade. Tudo passa pelo hub — log, roteamento e sessões ficam num lugar só.</div></div><div class="pillar"><div class="pillar-title" style="color: var(--amber)">Complexidade</div><div class="pillar-desc">O Gateway é o ponto único de falha. Mais difícil de testar e de escalar horizontalmente.</div></div><div class="pillar"><div class="pillar-title" style="color: var(--cyan)">Melhor para</div><div class="pillar-desc">Projetos que precisam de múltiplos canais, múltiplos agentes e interface visual ao mesmo tempo.</div></div></div><div class="file-tree-block"><div class="file-tree-label">Estrutura de arquivos</div><div class="file-tree"><span class="fd">src/gateway/server/</span>
+├── <span class="fn">server.ts</span><span class="star">★</span> Servidor WebSocket central — ponto único de entrada
 ├── <span class="fn">server-channels.ts</span>        Conecta e gerencia todos os canais no gateway
 ├── <span class="fn">server-chat.ts</span>            Sessões de chat, histórico e streaming
 ├── <span class="fn">server-cron.ts</span>            Tarefas agendadas integradas ao gateway
 ├── <span class="fn">server-startup.ts</span>         Boot, health checks e recovery automático
-└── <span class="fn">ws-connection/</span>            Gestêo de conexões WebSocket individuais
+└── <span class="fn">ws-connection/</span>            Gestão de conexões WebSocket individuais
 
 <span class="fn">src/channels/registry.ts</span>      Descobre e registra canais disponíveis
 <span class="fn">src/sessions/</span>                 Sessões armazenadas em JSONL por agente
 <span class="fn">src/agents/pi-embedded-runner.ts</span>   Runner: recebe → pensa → responde
-<span class="fn">src/gateway/protocol/</span>         Protocolo de mensagens do gateway</div>
-        </div>
-      </div>
-    </div>
+<span class="fn">src/gateway/protocol/</span>         Protocolo de mensagens do gateway</div></div></div></div><!-- ZeroClaw --><div id="arch-zeroclaw" class="arch-card"><div class="arch-header"><div class="arch-badge" style="background: linear-gradient(135deg, #ef5350, #ff7043)">ZC</div><div><div class="arch-title">ZeroClaw — Contratos de Trait (Rust)</div><div class="arch-lang">Rust · A arquitetura "LEGO de componentes"</div></div></div><div class="arch-body"><p class="arch-desc">Cada subsistema (provedor de IA, canal, memória) é definido por um trait — um contrato que diz "qualquer implementação precisa ter estes métodos". O arquivo config.toml decide quais implementações usar em runtime. Você pode trocar o provedor de IA de Claude para Ollama, ou o canal de Telegram para WhatsApp, sem tocar no código do agente. O resultado é uma pegada de memória abaixo de 5MB e boot em 10ms.</p><div class="arch-diagram">  config.toml define quais implementações usar:
 
-    <!-- ZeroClaw -->
-    <div id="arch-zeroclaw" class="arch-card">
-      <div class="arch-header">
-        <div class="arch-badge" style="background: linear-gradient(135deg, #ef5350, #ff7043)">ZC</div>
-        <div>
-          <div class="arch-title">ZeroClaw — Contratos de Trait (Rust)</div>
-          <div class="arch-lang">Rust · A arquitetura "LEGO de componentes"</div>
-        </div>
-      </div>
-      <div class="arch-body">
-        <p class="arch-desc">Cada subsistema (provedor de IA, canal, memória) é definido por um trait — um contrato que diz "qualquer implementaçêo precisa ter estes métodos". O arquivo config.toml decide quais implementações usar em runtime. Você pode trocar o provedor de IA de Claude para Ollama, ou o canal de Telegram para WhatsApp, sem tocar no código do agente. O resultado é uma pegada de memória abaixo de 5MB e boot em 10ms.</p>
-        <div class="arch-diagram">  config.toml define quais implementações usar:
++-----------+   +-----------+   +----------+
+| Provider  |   | Channel   |   | Memory   |
+| (trait)   |   | (trait)   |   | (trait)  |
++-----------+   +-----------+   +----------+
+^               ^              ^
+|               |              |
++----+----+    +-----+-----+  +----+----+
+|OpenAI   |    |Telegram   |  |SQLite   |
+|Claude   |    |Discord    |  |Markdown |
+|Ollama   |    |Slack      |  |None     |
+|Gemini   |    |WhatsApp   |  +---------+
+|22 more..|    |Email      |
++---------+    |Webhook    |
++-----------+
 
-  +-----------+   +-----------+   +----------+
-  | Provider  |   | Channel   |   | Memory   |
-  | (trait)   |   | (trait)   |   | (trait)  |
-  +-----------+   +-----------+   +----------+
-       ^               ^              ^
-       |               |              |
-  +----+----+    +-----+-----+  +----+----+
-  |OpenAI   |    |Telegram   |  |SQLite   |
-  |Claude   |    |Discord    |  |Markdown |
-  |Ollama   |    |Slack      |  |None     |
-  |Gemini   |    |WhatsApp   |  +---------+
-  |22 more..|    |Email      |
-  +---------+    |Webhook    |
-                 +-----------+
-
-  Troque QUALQUER peça sem tocar no código do agente</div>
-        <div class="arch-pillars">
-          <div class="pillar"><div class="pillar-title" style="color: var(--purple)">Ponto forte</div><div class="pillar-desc">Máxima modularidade e eficiência. Cada componente é testável de forma independente. Roda em hardware de $10.</div></div>
-          <div class="pillar"><div class="pillar-title" style="color: var(--amber)">Complexidade</div><div class="pillar-desc">Rust tem curva de aprendizado alta. O sistema de traits pode intimidar quem vem de linguagens dinâmicas.</div></div>
-          <div class="pillar"><div class="pillar-title" style="color: var(--cyan)">Melhor para</div><div class="pillar-desc">Projetos que exigem eficiência extrema, hardware limitado ou troca frequente de provedores de IA.</div></div>
-        </div>
-
-        <div class="file-tree-block">
-          <div class="file-tree-label">Estrutura de arquivos — codebase Rust separado</div>
-          <div class="file-tree"><span class="fd">src/</span>
-├── <span class="fn">main.rs</span>                 <span class="star">★</span> Entry point e CLI
+Troque QUALQUER peça sem tocar no código do agente</div><div class="arch-pillars"><div class="pillar"><div class="pillar-title" style="color: var(--purple)">Ponto forte</div><div class="pillar-desc">Máxima modularidade e eficiência. Cada componente é testável de forma independente. Roda em hardware de $10.</div></div><div class="pillar"><div class="pillar-title" style="color: var(--amber)">Complexidade</div><div class="pillar-desc">Rust tem curva de aprendizado alta. O sistema de traits pode intimidar quem vem de linguagens dinâmicas.</div></div><div class="pillar"><div class="pillar-title" style="color: var(--cyan)">Melhor para</div><div class="pillar-desc">Projetos que exigem eficiência extrema, hardware limitado ou troca frequente de provedores de IA.</div></div></div><div class="file-tree-block"><div class="file-tree-label">Estrutura de arquivos — codebase Rust separado</div><div class="file-tree"><span class="fd">src/</span>
+├── <span class="fn">main.rs</span><span class="star">★</span> Entry point e CLI
 └── <span class="fn">config.rs</span>                 Carrega config.toml e instancia implementações
 
 <span class="fd">traits/</span>
-├── <span class="fn">provider.rs</span>              <span class="star">★</span> Trait Provider: async chat() → LLMResponse
+├── <span class="fn">provider.rs</span><span class="star">★</span> Trait Provider: async chat() → LLMResponse
 ├── <span class="fn">channel.rs</span>                Trait Channel: start(), send(), stop()
 └── <span class="fn">memory.rs</span>                 Trait Memory: save(), search(), forget()
 
 <span class="fd">providers/</span>                    Implementações intercambiáveis do Provider:
-├── <span class="fn">openai.rs</span>  <span class="fn">claude.rs</span>      Provedores de nuvem (OpenAI, Anthropic)
+├── <span class="fn">openai.rs</span><span class="fn">claude.rs</span>      Provedores de nuvem (OpenAI, Anthropic)
 └── <span class="fn">ollama.rs</span>                  Modelo local (zero custo, zero cloud)
 
 <span class="fd">channels/</span>                     Implementações intercambiáveis do Channel:
-└── <span class="fn">telegram.rs</span>  <span class="fn">discord.rs</span>   Troca de canal sem alterar o agente</div>
-        </div>
-      </div>
-    </div>
+└── <span class="fn">telegram.rs</span><span class="fn">discord.rs</span>   Troca de canal sem alterar o agente</div></div></div></div><!-- NanoClaw --><div id="arch-nanoclaw" class="arch-card"><div class="arch-header"><div class="arch-badge" style="background: linear-gradient(135deg, #00d4aa, #26c6da)">NC</div><div><div class="arch-title">NanoClaw — Isolamento por Container</div><div class="arch-lang">TypeScript · A arquitetura "cérebros separados"</div></div></div><div class="arch-body"><p class="arch-desc">O NanoClaw resolve um problema específico do WhatsApp para empresas: como garantir que o contexto de um grupo de trabalho nunca vaze para o grupo de família? A resposta é radical — cada conversa roda em seu próprio contêiner isolado, com seu próprio arquivo CLAUDE.md e sistema de arquivos separado. O host gerencia a conexão WhatsApp e despacha mensagens para o contêiner certo.</p><div class="arch-diagram">  HOST (macOS/Linux)
++--------------------------------------------+
+| WhatsApp Connection (Baileys)              |
+| SQLite Message Store                       |
+| Message Polling Loop                       |
+| Task Scheduler                             |
++--------------------------------------------+
+|              |              |
++-- Container --+  +-- Container --+  +-- Container --+
+| Work Group    |  | Family Group  |  | Admin Chat   |
+| Claude SDK    |  | Claude SDK    |  | Claude SDK   |
+| Own CLAUDE.md |  | Own CLAUDE.md |  | Full access  |
+| Sandboxed FS  |  | Sandboxed FS  |  | All groups   |
++---------------+  +---------------+  +--------------+
 
-    <!-- NanoClaw -->
-    <div id="arch-nanoclaw" class="arch-card">
-      <div class="arch-header">
-        <div class="arch-badge" style="background: linear-gradient(135deg, #00d4aa, #26c6da)">NC</div>
-        <div>
-          <div class="arch-title">NanoClaw — Isolamento por Container</div>
-          <div class="arch-lang">TypeScript · A arquitetura "cérebros separados"</div>
-        </div>
-      </div>
-      <div class="arch-body">
-        <p class="arch-desc">O NanoClaw resolve um problema específico do WhatsApp para empresas: como garantir que o contexto de um grupo de trabalho nunca vaze para o grupo de família? A resposta é radical — cada conversa roda em seu próprio contêiner isolado, com seu próprio arquivo CLAUDE.md e sistema de arquivos separado. O host gerencia a conexêo WhatsApp e despacha mensagens para o contêiner certo.</p>
-        <div class="arch-diagram">  HOST (macOS/Linux)
-  +--------------------------------------------+
-  | WhatsApp Connection (Baileys)              |
-  | SQLite Message Store                       |
-  | Message Polling Loop                       |
-  | Task Scheduler                             |
-  +--------------------------------------------+
-           |              |              |
-  +-- Container --+  +-- Container --+  +-- Container --+
-  | Work Group    |  | Family Group  |  | Admin Chat   |
-  | Claude SDK    |  | Claude SDK    |  | Claude SDK   |
-  | Own CLAUDE.md |  | Own CLAUDE.md |  | Full access  |
-  | Sandboxed FS  |  | Sandboxed FS  |  | All groups   |
-  +---------------+  +---------------+  +--------------+
-
-  Cada grupo = cérebro isolado. Nêo se enxergam.</div>
-        <div class="arch-pillars">
-          <div class="pillar"><div class="pillar-title" style="color: var(--purple)">Ponto forte</div><div class="pillar-desc">Isolamento total entre contextos. Ideal para uso empresarial onde dados de clientes diferentes nêo podem se misturar.</div></div>
-          <div class="pillar"><div class="pillar-title" style="color: var(--amber)">Complexidade</div><div class="pillar-desc">Overhead de contêiner por grupo. Nêo é o melhor para assistente pessoal de usuário único.</div></div>
-          <div class="pillar"><div class="pillar-title" style="color: var(--cyan)">Melhor para</div><div class="pillar-desc">Empresas com múltiplos grupos no WhatsApp que precisam de contextos totalmente separados.</div></div>
-        </div>
-
-        <div class="file-tree-block">
-          <div class="file-tree-label">Estrutura de arquivos — codebase NanoClaw</div>
-          <div class="file-tree"><span class="fd">src/</span>
-├── <span class="fn">host.ts</span>                  <span class="star">★</span> Host: gerencia conexêo WhatsApp (Baileys)
+Cada grupo = cérebro isolado. Não se enxergam.</div><div class="arch-pillars"><div class="pillar"><div class="pillar-title" style="color: var(--purple)">Ponto forte</div><div class="pillar-desc">Isolamento total entre contextos. Ideal para uso empresarial onde dados de clientes diferentes não podem se misturar.</div></div><div class="pillar"><div class="pillar-title" style="color: var(--amber)">Complexidade</div><div class="pillar-desc">Overhead de contêiner por grupo. Não é o melhor para assistente pessoal de usuário único.</div></div><div class="pillar"><div class="pillar-title" style="color: var(--cyan)">Melhor para</div><div class="pillar-desc">Empresas com múltiplos grupos no WhatsApp que precisam de contextos totalmente separados.</div></div></div><div class="file-tree-block"><div class="file-tree-label">Estrutura de arquivos — codebase NanoClaw</div><div class="file-tree"><span class="fd">src/</span>
+├── <span class="fn">host.ts</span><span class="star">★</span> Host: gerencia conexão WhatsApp (Baileys)
 ├── <span class="fn">message-store.ts</span>          SQLite: fila de mensagens por grupo
 └── <span class="fn">scheduler.ts</span>              Roteia mensagem para o container correto
 
 <span class="fd">containers/</span>
-├── <span class="fn">manager.ts</span>               <span class="star">★</span> Cria e destrói containers por grupo
+├── <span class="fn">manager.ts</span><span class="star">★</span> Cria e destrói containers por grupo
 ├── <span class="fn">dispatch.ts</span>               Roteia mensagens para o container certo
 └── <span class="fn">sandbox-fs.ts</span>             Filesystem isolado por container
 
 <span class="fd">agent-container/</span>
 ├── <span class="fn">runner.ts</span>                 Executa Claude SDK dentro do container
-└── <span class="fn">claude-md.ts</span>              Carrega o CLAUDE.md específico do grupo</div>
-        </div>
-      </div>
-    </div>
+└── <span class="fn">claude-md.ts</span>              Carrega o CLAUDE.md específico do grupo</div></div></div></div><!-- TinyClaw --><div id="arch-tinyclaw" class="arch-card"><div class="arch-header"><div class="arch-badge" style="background: linear-gradient(135deg, #ab47bc, #ce93d8)">TC</div><div><div class="arch-title">TinyClaw — Equipes de Agentes</div><div class="arch-lang">TypeScript · A arquitetura "pequena empresa de IA"</div></div></div><div class="arch-body"><p class="arch-desc">O TinyClaw trata cada agente como um colaborador especializado de uma equipe. Mensagens entram numa fila baseada em arquivos (sem banco de dados) e cada agente pega da sua própria caixa de entrada. Um agente pode mencionar outro (@reviewer, @writer) para passar o trabalho adiante. Processamento paralelo: enquanto o @coder escreve código, o @reviewer pode estar analisando outro PR.</p><div class="arch-diagram">  VOCÊ (via Discord / Telegram / WhatsApp)
+|
+v
++------------------+
+| Message Queue     |  incoming/ -> processing/ -> outgoing/
+| (File-Based)     |  Cada agente pega da sua própria inbox
++------------------+
+|
++----+----+----+----+
+|         |         |
+@coder   @reviewer  @writer
+Claude   OpenAI    Claude
+Opus     GPT-5     Sonnet
+|         ^         ^
+|         |         |
++---menção----------+  Agentes passam trabalho entre si
+"[@reviewer: confere esse código]"
 
-    <!-- TinyClaw -->
-    <div id="arch-tinyclaw" class="arch-card">
-      <div class="arch-header">
-        <div class="arch-badge" style="background: linear-gradient(135deg, #ab47bc, #ce93d8)">TC</div>
-        <div>
-          <div class="arch-title">TinyClaw — Equipes de Agentes</div>
-          <div class="arch-lang">TypeScript · A arquitetura "pequena empresa de IA"</div>
-        </div>
-      </div>
-      <div class="arch-body">
-        <p class="arch-desc">O TinyClaw trata cada agente como um colaborador especializado de uma equipe. Mensagens entram numa fila baseada em arquivos (sem banco de dados) e cada agente pega da sua própria caixa de entrada. Um agente pode mencionar outro (@reviewer, @writer) para passar o trabalho adiante. Processamento paralelo: enquanto o @coder escreve código, o @reviewer pode estar analisando outro PR.</p>
-        <div class="arch-diagram">  VOCÊ (via Discord / Telegram / WhatsApp)
-       |
-       v
-  +------------------+
-  | Message Queue     |  incoming/ -> processing/ -> outgoing/
-  | (File-Based)     |  Cada agente pega da sua própria inbox
-  +------------------+
-       |
-  +----+----+----+----+
-  |         |         |
-  @coder   @reviewer  @writer
-  Claude   OpenAI    Claude
-  Opus     GPT-5     Sonnet
-  |         ^         ^
-  |         |         |
-  +---mençêo----------+  Agentes passam trabalho entre si
-  "[@reviewer: confere esse código]"
-
-  Processamento paralelo. Sequencial por agente.</div>
-        <div class="arch-pillars">
-          <div class="pillar"><div class="pillar-title" style="color: var(--purple)">Ponto forte</div><div class="pillar-desc">Cada agente usa o modelo mais adequado para sua especialidade. Processamento paralelo de tarefas complexas.</div></div>
-          <div class="pillar"><div class="pillar-title" style="color: var(--amber)">Complexidade</div><div class="pillar-desc">Coordenaçêo entre agentes pode criar dependências circulares. Debugging de fluxos multi-agente é mais trabalhoso.</div></div>
-          <div class="pillar"><div class="pillar-title" style="color: var(--cyan)">Melhor para</div><div class="pillar-desc">Pipelines de desenvolvimento de software onde revisêo, escrita e codificaçêo acontecem em paralelo.</div></div>
-        </div>
-
-        <div class="file-tree-block">
-          <div class="file-tree-label">Estrutura de arquivos — OpenClaw (sub-agentes)</div>
-          <div class="file-tree"><span class="fd">src/agents/</span>
-├── <span class="fn">subagent-registry.ts</span>      <span class="star">★</span> Registro e coordenaçêo de sub-agentes ativos
+Processamento paralelo. Sequencial por agente.</div><div class="arch-pillars"><div class="pillar"><div class="pillar-title" style="color: var(--purple)">Ponto forte</div><div class="pillar-desc">Cada agente usa o modelo mais adequado para sua especialidade. Processamento paralelo de tarefas complexas.</div></div><div class="pillar"><div class="pillar-title" style="color: var(--amber)">Complexidade</div><div class="pillar-desc">Coordenação entre agentes pode criar dependências circulares. Debugging de fluxos multi-agente é mais trabalhoso.</div></div><div class="pillar"><div class="pillar-title" style="color: var(--cyan)">Melhor para</div><div class="pillar-desc">Pipelines de desenvolvimento de software onde revisão, escrita e codificação acontecem em paralelo.</div></div></div><div class="file-tree-block"><div class="file-tree-label">Estrutura de arquivos — OpenClaw (sub-agentes)</div><div class="file-tree"><span class="fd">src/agents/</span>
+├── <span class="fn">subagent-registry.ts</span><span class="star">★</span> Registro e coordenação de sub-agentes ativos
 ├── <span class="fn">openclaw-tools.ts</span>         Ferramentas: spawn, sessões paralelas, status
 ├── <span class="fn">subagent-announce.ts</span>      Notificações @mentions entre agentes
 └── <span class="fn">subagent-announce-queue.ts</span>  Fila de mensagens inter-agentes
@@ -868,228 +463,128 @@
 <span class="fn">src/agents/lanes.ts</span>          Controle de paralelismo entre agentes
 
 Fila baseada em arquivos (sem banco de dados):
-  incoming/ → processing/ → outgoing/
-  Cada agente lê de sua própria inbox em disco</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- IronClaw -->
-    <div id="arch-ironclaw" class="arch-card">
-      <div class="arch-header">
-        <div class="arch-badge" style="background: linear-gradient(135deg, #607d8b, #90a4ae)">IC</div>
-        <div>
-          <div class="arch-title">IronClaw — Segurança Zero-Trust</div>
-          <div class="arch-lang">TypeScript · A arquitetura "fortaleza em camadas"</div>
-        </div>
-      </div>
-      <div class="arch-body">
-        <p class="arch-desc">O IronClaw parte do princípio de que nenhuma entrada é confiável — nem mensagens do usuário, nem resultados de ferramentas, nem saídas do LLM. Cada estágio do pipeline tem sua própria camada de segurança: detecçêo de prompt injection na entrada, WASM sandbox para isolamento de ferramentas, e detector de vazamento de segredos na saída. O Job Scheduler permite até 5 execuções paralelas com controle de rate limiting.</p>
-        <div class="arch-diagram">  Mensagens entram        Camadas de Segurança
-  CLI  Slack  Telegram     |
-       |                    v
-  +----v----+    +--------------------+
-  | Channel |    | Prompt Injection   |
-  | Manager |--->| Pattern Detection  |
-  +---------+    +--------------------+
-       |                    |
-  +----v----+    +--------------------+
-  | Job     |    | WASM Sandbox       |
-  | Scheduler--->| Capability Allowlist|
-  | (5x //) |    | Rate Limiting      |
-  |         |    | Credential Inject  |
-  +---------+    +--------------------+
-       |                    |
-  +----v----+    +--------------------+
-  |  LLM    |    | Leak Detector      |
-  | NEAR AI |    | Escaneia saídas    |
-  | +Ollama |    | por segredos       |
-  +---------+    +--------------------+</div>
-        <div class="arch-pillars">
-          <div class="pillar"><div class="pillar-title" style="color: var(--purple)">Ponto forte</div><div class="pillar-desc">A arquitetura mais segura disponível. Ideal para ambientes corporativos ou onde a IA acessa dados sensíveis.</div></div>
-          <div class="pillar"><div class="pillar-title" style="color: var(--amber)">Complexidade</div><div class="pillar-desc">Cada camada adiciona latência. Configurar os allowlists de ferramentas exige planejamento cuidadoso.</div></div>
-          <div class="pillar"><div class="pillar-title" style="color: var(--cyan)">Melhor para</div><div class="pillar-desc">Empresas com requisitos de compliance, dados de clientes ou onde um comando errado pode causar dano real.</div></div>
-        </div>
-
-        <div class="file-tree-block">
-          <div class="file-tree-label">Estrutura de arquivos — OpenClaw (camadas de segurança)</div>
-          <div class="file-tree"><span class="fd">src/security/</span>
-├── <span class="fn">audit.ts</span>                 <span class="star">★</span> Audit log completo de todas as ações do agente
+incoming/ → processing/ → outgoing/
+Cada agente lê de sua própria inbox em disco</div></div></div></div><!-- IronClaw --><div id="arch-ironclaw" class="arch-card"><div class="arch-header"><div class="arch-badge" style="background: linear-gradient(135deg, #607d8b, #90a4ae)">IC</div><div><div class="arch-title">IronClaw — Segurança Zero-Trust</div><div class="arch-lang">TypeScript · A arquitetura "fortaleza em camadas"</div></div></div><div class="arch-body"><p class="arch-desc">O IronClaw parte do princípio de que nenhuma entrada é confiável — nem mensagens do usuário, nem resultados de ferramentas, nem saídas do LLM. Cada estágio do pipeline tem sua própria camada de segurança: detecção de prompt injection na entrada, WASM sandbox para isolamento de ferramentas, e detector de vazamento de segredos na saída. O Job Scheduler permite até 5 execuções paralelas com controle de rate limiting.</p><div class="arch-diagram">  Mensagens entram        Camadas de Segurança
+CLI  Slack  Telegram     |
+|                    v
++----v----+    +--------------------+
+| Channel |    | Prompt Injection   |
+| Manager |--->| Pattern Detection  |
++---------+    +--------------------+
+|                    |
++----v----+    +--------------------+
+| Job     |    | WASM Sandbox       |
+| Scheduler--->| Capability Allowlist|
+| (5x //) |    | Rate Limiting      |
+|         |    | Credential Inject  |
++---------+    +--------------------+
+|                    |
++----v----+    +--------------------+
+|  LLM    |    | Leak Detector      |
+| NEAR AI |    | Escaneia saídas    |
+| +Ollama |    | por segredos       |
++---------+    +--------------------+</div><div class="arch-pillars"><div class="pillar"><div class="pillar-title" style="color: var(--purple)">Ponto forte</div><div class="pillar-desc">A arquitetura mais segura disponível. Ideal para ambientes corporativos ou onde a IA acessa dados sensíveis.</div></div><div class="pillar"><div class="pillar-title" style="color: var(--amber)">Complexidade</div><div class="pillar-desc">Cada camada adiciona latência. Configurar os allowlists de ferramentas exige planejamento cuidadoso.</div></div><div class="pillar"><div class="pillar-title" style="color: var(--cyan)">Melhor para</div><div class="pillar-desc">Empresas com requisitos de compliance, dados de clientes ou onde um comando errado pode causar dano real.</div></div></div><div class="file-tree-block"><div class="file-tree-label">Estrutura de arquivos — OpenClaw (camadas de segurança)</div><div class="file-tree"><span class="fd">src/security/</span>
+├── <span class="fn">audit.ts</span><span class="star">★</span> Audit log completo de todas as ações do agente
 ├── <span class="fn">audit-fs.ts</span>               Monitoramento e log de operações de filesystem
-└── <span class="fn">external-content.ts</span>       Detecçêo de prompt injection em entradas externas
+└── <span class="fn">external-content.ts</span>       Detecção de prompt injection em entradas externas
 
 <span class="fd">src/agents/</span>
 ├── <span class="fn">sandbox/sandbox.ts</span>        WASM sandbox: isola completamente as ferramentas
-├── <span class="fn">tool-policy.ts</span>            Gates de aprovaçêo: 3 níveis de confiança
+├── <span class="fn">tool-policy.ts</span>            Gates de aprovação: 3 níveis de confiança
 ├── <span class="fn">pi-tools.policy.ts</span>        Allowlist explícita de ferramentas permitidas
 └── <span class="fn">bash-tools.ts</span>             Blocklist de comandos perigosos (rm -rf, etc.)
 
 <span class="fn">src/channels/allowlists/</span>       Allowlist de usuários por canal
-<span class="fn">src/agents/context-window-guard.ts</span>  Proteçêo contra overflow de contexto</div>
-        </div>
-      </div>
-    </div>
+<span class="fn">src/agents/context-window-guard.ts</span>  Proteção contra overflow de contexto</div></div></div></div><!-- Agent Zero --><div id="arch-agentzero" class="arch-card"><div class="arch-header"><div class="arch-badge" style="background: linear-gradient(135deg, #66bb6a, #81c784)">A0</div><div><div class="arch-title">Agent Zero — Loop de Aprendizado</div><div class="arch-lang">Python · A arquitetura "IA que aprende fazendo"</div></div></div><div class="arch-body"><p class="arch-desc">O Agent Zero é construído em torno de um loop de melhoria contínua: antes de resolver um problema, consulta a memória ("já resolvi isso antes?"). Ao resolver, salva a solução para uso futuro. Para tarefas complexas, delega sub-agentes especializados em pesquisa ou código. Com o tempo, fica cada vez mais eficiente nas tarefas que você mais usa — e pode reescrever suas próprias regras de comportamento no meio de uma conversa.</p><div class="arch-diagram">  Você faz uma pergunta
+|
+v
++-----------+     +-----------+
+| Agent 0   |---->| Memory    |
+| (Main)    |<----| Search    |  "Já resolvi isso antes?"
++-----------+     +-----------+
+|
++----+----+
+|         |
+Sub-Agent  Sub-Agent    Delegação para
+(Research)  (Code)      tarefas complexas
+|         |
++----+----+
+|
++----v----+     +-----------+
+| Solução |---->| Memory    |
+| Achada! |     | SALVAR    |  "Lembrar para a próxima"
++---------+     +-----------+
 
-    <!-- Agent Zero -->
-    <div id="arch-agentzero" class="arch-card">
-      <div class="arch-header">
-        <div class="arch-badge" style="background: linear-gradient(135deg, #66bb6a, #81c784)">A0</div>
-        <div>
-          <div class="arch-title">Agent Zero — Loop de Aprendizado</div>
-          <div class="arch-lang">Python · A arquitetura "IA que aprende fazendo"</div>
-        </div>
-      </div>
-      <div class="arch-body">
-        <p class="arch-desc">O Agent Zero é construído em torno de um loop de melhoria contínua: antes de resolver um problema, consulta a memória ("já resolvi isso antes?"). Ao resolver, salva a soluçêo para uso futuro. Para tarefas complexas, delega sub-agentes especializados em pesquisa ou código. Com o tempo, fica cada vez mais eficiente nas tarefas que você mais usa — e pode reescrever suas próprias regras de comportamento no meio de uma conversa.</p>
-        <div class="arch-diagram">  Você faz uma pergunta
-       |
-       v
-  +-----------+     +-----------+
-  | Agent 0   |---->| Memory    |
-  | (Main)    |<----| Search    |  "Já resolvi isso antes?"
-  +-----------+     +-----------+
-       |
-  +----+----+
-  |         |
-  Sub-Agent  Sub-Agent    Delegaçêo para
-  (Research)  (Code)      tarefas complexas
-  |         |
-  +----+----+
-       |
-  +----v----+     +-----------+
-  | Soluçêo |---->| Memory    |
-  | Achada! |     | SALVAR    |  "Lembrar para a próxima"
-  +---------+     +-----------+
-
-  Fica mais inteligente a cada interaçêo</div>
-        <div class="arch-pillars">
-          <div class="pillar"><div class="pillar-title" style="color: var(--purple)">Ponto forte</div><div class="pillar-desc">Aprende com o uso. O paradigma "computador como ferramenta" permite que ele resolva problemas que ferramentas pré-construídas nêo cobrem.</div></div>
-          <div class="pillar"><div class="pillar-title" style="color: var(--amber)">Complexidade</div><div class="pillar-desc">Comportamento menos previsível — a IA pode tomar caminhos inesperados. Requer mais supervisêo inicial.</div></div>
-          <div class="pillar"><div class="pillar-title" style="color: var(--cyan)">Melhor para</div><div class="pillar-desc">Pesquisa, análise exploratória e tarefas abertas onde a flexibilidade importa mais que previsibilidade.</div></div>
-        </div>
-
-        <div class="file-tree-block">
-          <div class="file-tree-label">Estrutura de arquivos — codebase Python separado</div>
-          <div class="file-tree"><span class="fd">agent_zero/</span>
-├── <span class="fn">agent.py</span>                 <span class="star">★</span> Loop principal: pergunta → memória → resolve → salva
+Fica mais inteligente a cada interação</div><div class="arch-pillars"><div class="pillar"><div class="pillar-title" style="color: var(--purple)">Ponto forte</div><div class="pillar-desc">Aprende com o uso. O paradigma "computador como ferramenta" permite que ele resolva problemas que ferramentas pré-construídas não cobrem.</div></div><div class="pillar"><div class="pillar-title" style="color: var(--amber)">Complexidade</div><div class="pillar-desc">Comportamento menos previsível — a IA pode tomar caminhos inesperados. Requer mais supervisão inicial.</div></div><div class="pillar"><div class="pillar-title" style="color: var(--cyan)">Melhor para</div><div class="pillar-desc">Pesquisa, análise exploratória e tarefas abertas onde a flexibilidade importa mais que previsibilidade.</div></div></div><div class="file-tree-block"><div class="file-tree-label">Estrutura de arquivos — codebase Python separado</div><div class="file-tree"><span class="fd">agent_zero/</span>
+├── <span class="fn">agent.py</span><span class="star">★</span> Loop principal: pergunta → memória → resolve → salva
 ├── <span class="fn">memory.py</span>                 Busca e armazena soluções de sessões anteriores
 └── <span class="fn">context.py</span>               Monta system prompt com memórias relevantes
 
 <span class="fd">tools/</span>
 ├── <span class="fn">web_search.py</span>             Busca web para pesquisa exploratória
-├── <span class="fn">code_exec.py</span>              Execuçêo de código em sandbox
+├── <span class="fn">code_exec.py</span>              Execução de código em sandbox
 └── <span class="fn">file_ops.py</span>               Operações de arquivo e filesystem
 
 <span class="fd">workspace/</span>
 ├── <span class="fn">memory.json</span>               Soluções salvas de sessões anteriores
 └── <span class="fn">prompts/</span>                  Templates de prompts por tipo de tarefa
 
-Fluxo: pergunta → busca memória → sub-agente → soluçêo → salva</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ClaudeClaw -->
-    <div id="arch-claudeclaw" class="arch-card">
-      <div class="arch-header">
-        <div class="arch-badge" style="background: linear-gradient(135deg, #d97757, #e8956f)">CC</div>
-        <div>
-          <div class="arch-title">ClaudeClaw — Enxame Local Multi-Agente + Hive Bus</div>
-          <div class="arch-lang">TypeScript/Node.js · A arquitetura "quartel-general de bolso"</div>
-        </div>
-      </div>
-      <div class="arch-body">
-        <p class="arch-desc">Em vez do loop single-agent (Telegram→loop→tool→memória), o ClaudeClaw roda N agentes especialistas como bots independentes na MESMA máquina e DB. Eles delegam entre si (@agente:), reúnem-se em tempo real (War Room em texto/voz) e publicam toda açêo num barramento de eventos compartilhado (tabela hive_mind) que serve de memória de equipe E de visualizaçêo — um cérebro 3D anatômico. Acoplado a isso há um plano de contençêo operacional: kill switches com hot-reload + tool-policy default-deny + guarda de exfiltraçêo formam uma malha de segurança runtime sobre a execuçêo full-access.</p>
-        <div class="arch-diagram">  VOCÊ (Telegram · Dashboard · War Room · Mission Control)
-       |
-  +----+----+----+----+        delegaçêo @agente:
-  |    |    |    |    |    <----------------------+
- @comms @content @ops @research                   |
-  bot   bot      bot   bot   (cada um = bot próprio, voz própria)
-  |     |        |     |                          |
-  +--+--+--------+--+--+--------------------------+
-     |              |
-     v              v
-  +------------------+      +------------------+
-  |   HIVE BUS        |----->|  Cérebro 3D       |
-  | (tabela hive_mind)|      |  Three.js/WebGL   |
-  | toda açêo = evento|      |  lobos/sinapses   |
-  +------------------+      +------------------+
-     |
-  +--+-------------------------------+
-  |  CONTENÇêO OPERACIONAL (runtime) |
-  |  Kill switches (hot-reload ~1.5s)|
-  |  Tool policy default-deny        |
-  |  Outbound exfiltration guard     |
-  +----------------------------------+</div>
-        <div class="arch-pillars">
-          <div class="pillar"><div class="pillar-title" style="color: var(--purple)">Ponto forte</div><div class="pillar-desc">Um time de agentes que conversa de verdade: delegaçêo, War Room ao vivo e um cérebro compartilhado visível. Memória de equipe vira observabilidade.</div></div>
-          <div class="pillar"><div class="pillar-title" style="color: var(--amber)">Complexidade</div><div class="pillar-desc">Muitas superfícies e processos para manter. Execuçêo full-access exige a malha de contençêo (kill switches, default-deny, leak guard) sempre ligada.</div></div>
-          <div class="pillar"><div class="pillar-title" style="color: var(--cyan)">Melhor para</div><div class="pillar-desc">Quem quer orquestrar uma equipe de agentes especialistas localmente, com reuniões ao vivo e visibilidade total do que cada um fez.</div></div>
-        </div>
-
-        <div class="file-tree-block">
-          <div class="file-tree-label">Estrutura de arquivos — codebase ClaudeClaw OS</div>
-          <div class="file-tree"><span class="fd">src/agents/</span>
-├── <span class="fn">registry.ts</span>              <span class="star">★</span> Um bot por agente especialista (comms/content/ops/research)
-├── <span class="fn">delegate.ts</span>               Delegaçêo @agente: entre bots independentes
+Fluxo: pergunta → busca memória → sub-agente → solução → salva</div></div></div></div><!-- ClaudeClaw --><div id="arch-claudeclaw" class="arch-card"><div class="arch-header"><div class="arch-badge" style="background: linear-gradient(135deg, #d97757, #e8956f)">CC</div><div><div class="arch-title">ClaudeClaw — Enxame Local Multi-Agente + Hive Bus</div><div class="arch-lang">TypeScript/Node.js · A arquitetura "quartel-general de bolso"</div></div></div><div class="arch-body"><p class="arch-desc">Em vez do loop single-agent (Telegram→loop→tool→memória), o ClaudeClaw roda N agentes especialistas como bots independentes na MESMA máquina e DB. Eles delegam entre si (@agente:), reúnem-se em tempo real (War Room em texto/voz) e publicam toda ação num barramento de eventos compartilhado (tabela hive_mind) que serve de memória de equipe E de visualização — um cérebro 3D anatômico. Acoplado a isso há um plano de contenção operacional: kill switches com hot-reload + tool-policy default-deny + guarda de exfiltração formam uma malha de segurança runtime sobre a execução full-access.</p><div class="arch-diagram">  VOCÊ (Telegram · Dashboard · War Room · Mission Control)
+|
++----+----+----+----+        delegação @agente:
+|    |    |    |    |    <----------------------+
+@comms @content @ops @research                   |
+bot   bot      bot   bot   (cada um = bot próprio, voz própria)
+|     |        |     |                          |
++--+--+--------+--+--+--------------------------+
+|              |
+v              v
++------------------+      +------------------+
+|   HIVE BUS        |----->|  Cérebro 3D       |
+| (tabela hive_mind)|      |  Three.js/WebGL   |
+| toda ação = evento|      |  lobos/sinapses   |
++------------------+      +------------------+
+|
++--+-------------------------------+
+|  CONTENÇão OPERACIONAL (runtime) |
+|  Kill switches (hot-reload ~1.5s)|
+|  Tool policy default-deny        |
+|  Outbound exfiltration guard     |
++----------------------------------+</div><div class="arch-pillars"><div class="pillar"><div class="pillar-title" style="color: var(--purple)">Ponto forte</div><div class="pillar-desc">Um time de agentes que conversa de verdade: delegação, War Room ao vivo e um cérebro compartilhado visível. Memória de equipe vira observabilidade.</div></div><div class="pillar"><div class="pillar-title" style="color: var(--amber)">Complexidade</div><div class="pillar-desc">Muitas superfícies e processos para manter. Execução full-access exige a malha de contenção (kill switches, default-deny, leak guard) sempre ligada.</div></div><div class="pillar"><div class="pillar-title" style="color: var(--cyan)">Melhor para</div><div class="pillar-desc">Quem quer orquestrar uma equipe de agentes especialistas localmente, com reuniões ao vivo e visibilidade total do que cada um fez.</div></div></div><div class="file-tree-block"><div class="file-tree-label">Estrutura de arquivos — codebase ClaudeClaw OS</div><div class="file-tree"><span class="fd">src/agents/</span>
+├── <span class="fn">registry.ts</span><span class="star">★</span> Um bot por agente especialista (comms/content/ops/research)
+├── <span class="fn">delegate.ts</span>               Delegação @agente: entre bots independentes
 └── <span class="fn">war-room.ts</span>               Sala ao vivo: /standup, /discuss, voz Gemini Live
 
 <span class="fd">src/hive/</span>
-├── <span class="fn">hive-mind.ts</span>             <span class="star">★</span> Barramento de eventos: tabela hive_mind (escreve/lê todos)
+├── <span class="fn">hive-mind.ts</span><span class="star">★</span> Barramento de eventos: tabela hive_mind (escreve/lê todos)
 └── <span class="fn">brain-3d/</span>                Cérebro anatômico 3D (Three.js + UnrealBloom)
 
 <span class="fd">src/security/</span>
 ├── <span class="fn">kill-switches.ts</span>          Flags .env relidas a cada ~1.5s (desliga em &lt;2s)
 ├── <span class="fn">tool-policy.ts</span>            Default-deny: side-effects só por opt-in no agent.yaml
-└── <span class="fn">exfiltration-guard.ts</span>     Redige segredos por regex antes de enviar</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Hermes -->
-    <div id="arch-hermes" class="arch-card">
-      <div class="arch-header">
-        <div class="arch-badge" style="background: linear-gradient(135deg, #6c67bd, #6c67bd)">HM</div>
-        <div>
-          <div class="arch-title">Hermes — Loop Reflexivo + Memória Auto-Curada + Skills Autônomas</div>
-          <div class="arch-lang">Python · A arquitetura "agente que melhora a si mesmo"</div>
-        </div>
-      </div>
-      <div class="arch-body">
-        <p class="arch-desc">O Hermes é um loop perceive→act→reflect→save. Um gateway único normaliza qualquer canal (CLI, Discord, Slack, WhatsApp, HTTP, cron) num objeto Message. O passo reflect usa um modelo barato para curar a memória (SQLite FTS5/BM25 local, em 3 camadas) e para detectar workflows repetidos — e esses padrões viram skills auto-geradas (SKILL.md no padrêo agentskills.io) que o agente passa a reutilizar. Tudo model-agnostic (roteamento por papel) e proativo via heartbeat/cron. É o contraponto a frameworks que separam canal/loop/memória de forma estática: aqui o agente melhora a própria memória e as próprias habilidades com o uso.</p>
-        <div class="arch-diagram">  CLI  Discord  Slack  WhatsApp  HTTP  cron
-    \     |       |       |       |     /
-     v    v       v       v       v    v
-  +------------------------------------------+
-  |   UNIFIED GATEWAY → objeto Message        |
-  +------------------------------------------+
-                    |
-       +------------v------------+
-       |   LOOP REFLEXIVO         |
-       |  perceive → act          |
-       |     ↓                    |
-       |  reflect (modelo barato) |----+ detecta workflow repetido (≥3x)
-       |     ↓                    |    |
-       |  save                    |    v
-       +------------+-------------+  +------------------+
-                    |               | SKILL.md gerada   |
-       +------------v------------+  | (agentskills.io)  |
-       | MEMÓRIA 3 CAMADAS        |  +------------------+
-       | SQLite FTS5 / BM25       |     reutilizada no act
-       | conversas·fatos·skills   |
-       +-------------------------+</div>
-        <div class="arch-pillars">
-          <div class="pillar"><div class="pillar-title" style="color: var(--purple)">Ponto forte</div><div class="pillar-desc">O agente se aprimora sozinho: cura a memória com um modelo barato e escreve as próprias skills a partir do uso. Um cérebro, todos os canais.</div></div>
-          <div class="pillar"><div class="pillar-title" style="color: var(--amber)">Complexidade</div><div class="pillar-desc">O passo reflect e a geraçêo de skills adicionam etapas e custo. Skills auto-geradas exigem aprovaçêo para nêo derivar o comportamento.</div></div>
-          <div class="pillar"><div class="pillar-title" style="color: var(--cyan)">Melhor para</div><div class="pillar-desc">Assistente pessoal de uso contínuo, multi-canal, que deve ficar mais eficiente nas tarefas recorrentes sem você programar cada uma.</div></div>
-        </div>
-
-        <div class="file-tree-block">
-          <div class="file-tree-label">Estrutura de arquivos — codebase Hermes</div>
-          <div class="file-tree"><span class="fd">hermes/</span>
-├── <span class="fn">gateway.py</span>               <span class="star">★</span> Normaliza todo canal num objeto Message
-├── <span class="fn">loop.py</span>                  <span class="star">★</span> perceive → act → reflect → save
+└── <span class="fn">exfiltration-guard.ts</span>     Redige segredos por regex antes de enviar</div></div></div></div><!-- Hermes --><div id="arch-hermes" class="arch-card"><div class="arch-header"><div class="arch-badge" style="background: linear-gradient(135deg, #6c67bd, #6c67bd)">HM</div><div><div class="arch-title">Hermes — Loop Reflexivo + Memória Auto-Curada + Skills Autônomas</div><div class="arch-lang">Python · A arquitetura "agente que melhora a si mesmo"</div></div></div><div class="arch-body"><p class="arch-desc">O Hermes é um loop perceive→act→reflect→save. Um gateway único normaliza qualquer canal (CLI, Discord, Slack, WhatsApp, HTTP, cron) num objeto Message. O passo reflect usa um modelo barato para curar a memória (SQLite FTS5/BM25 local, em 3 camadas) e para detectar workflows repetidos — e esses padrões viram skills auto-geradas (SKILL.md no padrão agentskills.io) que o agente passa a reutilizar. Tudo model-agnostic (roteamento por papel) e proativo via heartbeat/cron. É o contraponto a frameworks que separam canal/loop/memória de forma estática: aqui o agente melhora a própria memória e as próprias habilidades com o uso.</p><div class="arch-diagram">  CLI  Discord  Slack  WhatsApp  HTTP  cron
+\     |       |       |       |     /
+v    v       v       v       v    v
++------------------------------------------+
+|   UNIFIED GATEWAY → objeto Message        |
++------------------------------------------+
+|
++------------v------------+
+|   LOOP REFLEXIVO         |
+|  perceive → act          |
+|     ↓                    |
+|  reflect (modelo barato) |----+ detecta workflow repetido (≥3x)
+|     ↓                    |    |
+|  save                    |    v
++------------+-------------+  +------------------+
+|               | SKILL.md gerada   |
++------------v------------+  | (agentskills.io)  |
+| MEMÓRIA 3 CAMADAS        |  +------------------+
+| SQLite FTS5 / BM25       |     reutilizada no act
+| conversas·fatos·skills   |
++-------------------------+</div><div class="arch-pillars"><div class="pillar"><div class="pillar-title" style="color: var(--purple)">Ponto forte</div><div class="pillar-desc">O agente se aprimora sozinho: cura a memória com um modelo barato e escreve as próprias skills a partir do uso. Um cérebro, todos os canais.</div></div><div class="pillar"><div class="pillar-title" style="color: var(--amber)">Complexidade</div><div class="pillar-desc">O passo reflect e a geração de skills adicionam etapas e custo. Skills auto-geradas exigem aprovação para não derivar o comportamento.</div></div><div class="pillar"><div class="pillar-title" style="color: var(--cyan)">Melhor para</div><div class="pillar-desc">Assistente pessoal de uso contínuo, multi-canal, que deve ficar mais eficiente nas tarefas recorrentes sem você programar cada uma.</div></div></div><div class="file-tree-block"><div class="file-tree-label">Estrutura de arquivos — codebase Hermes</div><div class="file-tree"><span class="fd">hermes/</span>
+├── <span class="fn">gateway.py</span><span class="star">★</span> Normaliza todo canal num objeto Message
+├── <span class="fn">loop.py</span><span class="star">★</span> perceive → act → reflect → save
 └── <span class="fn">reflect.py</span>                Modelo barato cura memória e detecta workflows
 
 <span class="fd">hermes/memory/</span>
@@ -1099,54 +594,29 @@ Fluxo: pergunta → busca memória → sub-agente → soluçêo → salva</div>
 ├── <span class="fn">generator.py</span>             Escreve SKILL.md em draft a partir do uso (≥3x)
 └── <span class="fn">&lt;skill&gt;/SKILL.md</span>          Pasta autocontida portável (agentskills.io)
 
-<span class="fd">config.yaml</span>                    Provider, modelos por papel, toolsets, canais, cron</div>
-        </div>
-      </div>
-    </div>
+<span class="fd">config.yaml</span>                    Provider, modelos por papel, toolsets, canais, cron</div></div></div></div><!-- AIOS --><div id="arch-aios" class="arch-card"><div class="arch-header"><div class="arch-badge" style="background: linear-gradient(135deg, #7c3aed, #a78bfa)">AI</div><div><div class="arch-title">AIOS — Agente-como-Processo-de-SO / Kernel LLM</div><div class="arch-lang">Python · A arquitetura "sistema operacional de agentes"</div></div></div><div class="arch-body"><p class="arch-desc">O AIOS embute a LLM como núcleo de um kernel e trata cada agente LLM como um PROCESSO de sistema operacional. Vários agentes coexistem compartilhando modelos, memória e ferramentas; o Scheduler (FIFO/Round-Robin) arbitra quem chama o LLM, o Context Manager faz snapshot/restore para pausar e retomar agentes, e tudo flui por syscalls auditáveis. O agente fala com o kernel pelo SDK Cerebrum (repo separado), em modo Local ou Remote. Frameworks como LangChain, AutoGen e CrewAI rodam EM CIMA dele via adapter.</p><div class="arch-diagram">  APPLICATION   Agente A   Agente B   Agente C   (processos)
+LangChain  AutoGen   CrewAI    rodam em cima
+|           |          |          |
+v           v          v          v
++------------------------------------------------+
+|          CEREBRUM SDK (syscall wrappers)        |
+|   Agent base · @tool · hub client · Local/Remote |
++------------------------------------------------+
+| syscalls (LLMCall, Mem R/W,
+|  ToolCall, ContextSwitch)
+v
++------------------------------------------------+
+|               AIOS KERNEL                       |
+|  llm_core · memory_manager · storage_manager    |
+|  tool_manager · scheduler · context_manager     |
++------------------------------------------------+
+|
+v
+OS · Providers (OpenRouter/Ollama/...)
 
-    <!-- AIOS -->
-    <div id="arch-aios" class="arch-card">
-      <div class="arch-header">
-        <div class="arch-badge" style="background: linear-gradient(135deg, #7c3aed, #a78bfa)">AI</div>
-        <div>
-          <div class="arch-title">AIOS — Agente-como-Processo-de-SO / Kernel LLM</div>
-          <div class="arch-lang">Python · A arquitetura "sistema operacional de agentes"</div>
-        </div>
-      </div>
-      <div class="arch-body">
-        <p class="arch-desc">O AIOS embute a LLM como núcleo de um kernel e trata cada agente LLM como um PROCESSO de sistema operacional. Vários agentes coexistem compartilhando modelos, memória e ferramentas; o Scheduler (FIFO/Round-Robin) arbitra quem chama o LLM, o Context Manager faz snapshot/restore para pausar e retomar agentes, e tudo flui por syscalls auditáveis. O agente fala com o kernel pelo SDK Cerebrum (repo separado), em modo Local ou Remote. Frameworks como LangChain, AutoGen e CrewAI rodam EM CIMA dele via adapter.</p>
-        <div class="arch-diagram">  APPLICATION   Agente A   Agente B   Agente C   (processos)
-                LangChain  AutoGen   CrewAI    rodam em cima
-       |           |          |          |
-       v           v          v          v
-  +------------------------------------------------+
-  |          CEREBRUM SDK (syscall wrappers)        |
-  |   Agent base · @tool · hub client · Local/Remote |
-  +------------------------------------------------+
-                    | syscalls (LLMCall, Mem R/W,
-                    |  ToolCall, ContextSwitch)
-                    v
-  +------------------------------------------------+
-  |               AIOS KERNEL                       |
-  |  llm_core · memory_manager · storage_manager    |
-  |  tool_manager · scheduler · context_manager     |
-  +------------------------------------------------+
-                    |
-                    v
-        OS · Providers (OpenRouter/Ollama/...)
-
-  aios-rs/  rewrite experimental do kernel em Rust</div>
-        <div class="arch-pillars">
-          <div class="pillar"><div class="pillar-title" style="color: var(--purple)">Ponto forte</div><div class="pillar-desc">Único modelo que escalona agentes como processos — fairness multi-agente, preempçêo e recursos compartilhados de verdade. Frameworks existentes rodam por baixo via adapter.</div></div>
-          <div class="pillar"><div class="pillar-title" style="color: var(--amber)">Complexidade</div><div class="pillar-desc">Mais pesado e conceitualmente exigente (pensar em syscalls e scheduling); overkill para um único agente / assistente pessoal — brilha em multi-agente concorrente.</div></div>
-          <div class="pillar"><div class="pillar-title" style="color: var(--cyan)">Melhor para</div><div class="pillar-desc">Operar múltiplos agentes concorrentes em escala, pesquisa long-running com checkpoint, e infraestrutura compartilhada onde fairness e isolamento entre agentes importam.</div></div>
-        </div>
-
-        <div class="file-tree-block">
-          <div class="file-tree-label">Estrutura de arquivos — kernel + SDK (repos espelhando Linux × glibc)</div>
-          <div class="file-tree"><span class="fd">aios/kernel/</span>
-├── <span class="fn">llm_core.py</span>              <span class="star">★</span> A LLM embutida como núcleo do kernel
-├── <span class="fn">scheduler.py</span>             <span class="star">★</span> Escalona agentes-processo (FIFO / Round-Robin)
+aios-rs/  rewrite experimental do kernel em Rust</div><div class="arch-pillars"><div class="pillar"><div class="pillar-title" style="color: var(--purple)">Ponto forte</div><div class="pillar-desc">Único modelo que escalona agentes como processos — fairness multi-agente, preempção e recursos compartilhados de verdade. Frameworks existentes rodam por baixo via adapter.</div></div><div class="pillar"><div class="pillar-title" style="color: var(--amber)">Complexidade</div><div class="pillar-desc">Mais pesado e conceitualmente exigente (pensar em syscalls e scheduling); overkill para um único agente / assistente pessoal — brilha em multi-agente concorrente.</div></div><div class="pillar"><div class="pillar-title" style="color: var(--cyan)">Melhor para</div><div class="pillar-desc">Operar múltiplos agentes concorrentes em escala, pesquisa long-running com checkpoint, e infraestrutura compartilhada onde fairness e isolamento entre agentes importam.</div></div></div><div class="file-tree-block"><div class="file-tree-label">Estrutura de arquivos — kernel + SDK (repos espelhando Linux × glibc)</div><div class="file-tree"><span class="fd">aios/kernel/</span>
+├── <span class="fn">llm_core.py</span><span class="star">★</span> A LLM embutida como núcleo do kernel
+├── <span class="fn">scheduler.py</span><span class="star">★</span> Escalona agentes-processo (FIFO / Round-Robin)
 ├── <span class="fn">context_manager.py</span>        Snapshot / restore / migrate de agentes
 ├── <span class="fn">memory_manager.py</span>         RAM volátil por agente (some no restart)
 ├── <span class="fn">storage_manager.py</span>        Disco durável, compartilhável entre agentes
@@ -1155,17 +625,46 @@ Fluxo: pergunta → busca memória → sub-agente → soluçêo → salva</div>
 <span class="fd">aios/config/</span>config.yaml      <span class="fd">scripts/</span>run_terminal.py · run_web.py
 
 <span class="fd">Cerebrum/</span>                     SDK: Agent base · syscall wrappers · @tool · hub
-<span class="fd">aios-rs/</span>                      Rewrite experimental do kernel em Rust</div>
-        </div>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<footer>
-  INTELECTO · <a href="https://github.com/linnoff88-dev/arckhe-intelecto" target="_blank">github.com/linnoff88-dev/arckhe-intelecto</a>
-</footer>
-
-</body>
-</html>
+<span class="fd">aios-rs/</span>                      Rewrite experimental do kernel em Rust</div></div></div></div></div></section><footer>
+INTELECTO · <a href="https://github.com/linnoff88-dev/arckhe-intelecto" target="_blank">github.com/linnoff88-dev/arckhe-intelecto</a></footer><script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
+    });
+    apply();
+  } catch (err) {}
+})(); </script>
+</body></html>

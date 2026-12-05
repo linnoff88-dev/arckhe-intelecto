@@ -357,9 +357,9 @@ Each activity in the inner lists should be a 'Row' containing a 'CheckBox' (to m
     promptText: `Generate a 'createSurface' message and a 'updateComponents' message with surfaceId 'main' for editing a profile. 'Text' (h1) "Edit Profile". 'Image' (Current Avatar). 'Button' "Change Photo". 'TextField' "Display Name". 'TextField' "Bio" (multiline). 'TextField' "Website". 'Button' "Save Changes".`,
   },
   {
-    name: "cARCKHÉSeatSelection",
+    name: "cinemaSeatSelection",
     description: "A seat selection grid.",
-    promptText: `Generate a 'createSurface' message and a 'updateComponents' message with surfaceId 'main' for cARCKHÉ seat selection. 'Text' (h1) "Select Seats". 'Text' "Screen" (centered). 'Column' of 'Row's representing rows of seats.
+    promptText: `Generate a 'createSurface' message and a 'updateComponents' message with surfaceId 'main' for cinema seat selection. 'Text' (h1) "Select Seats". 'Text' "Screen" (centered). 'Column' of 'Row's representing rows of seats.
     - Row A: 4 'CheckBox'es.
     - Row B: 4 'CheckBox'es.
     - Row C: 4 'CheckBox'es.

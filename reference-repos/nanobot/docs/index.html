@@ -1,177 +1,73 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Nanobot - Documentacao</title>
-  <style>
-    :root {
-      --bg: #0d1117;
-      --bg-card: #161b22;
-      --bg-code: #1c2128;
-      --border: #30363d;
-      --text: #e6edf3;
-      --text-muted: #8b949e;
-      --accent: #58a6ff;
-      --accent-hover: #79c0ff;
-      --green: #3fb950;
-      --orange: #d29922;
-      --red: #f85149;
-      --purple: #bc8cff;
+<!DOCTYPE html> <html lang="pt-BR"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
     }
-
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.7;
-      font-size: 16px;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>Nanobot - Documentacao</title> <style>:root{--bg:#0d1117;--bg-card:#161b22;--bg-code:#1c2128;--border:#30363d;--text:#e6edf3;--text-muted:#8b949e;--accent:#58a6ff;--accent-hover:#79c0ff;--green:#3fb950;--orange:#d29922;--red:#f85149;--purple:#bc8cff}*{margin:0;padding:0;box-sizing:border-box}body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;font-size:16px;min-height:100vh;display:flex;flex-direction:column}header{background:var(--bg-card);border-bottom:1px solid var(--border);padding:3rem 1.5rem;text-align:center}header h1{font-size:2.4rem;font-weight:700;margin-bottom:.5rem}header h1 span{color:var(--accent)}header p{color:var(--text-muted);font-size:1.1rem;max-width:600px;margin:0 auto}main{max-width:900px;margin:0 auto;padding:2.5rem 1.5rem 4rem;flex:1}.cards{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}.cards a{display:block;background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:1.8rem 1.5rem;text-decoration:none;transition:border-color .2s,transform .15s,box-shadow .2s}.cards a:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 4px 16px rgba(88,166,255,.1)}.cards .icon{font-size:2rem;margin-bottom:.7rem;display:block}.cards h2{font-size:1.2rem;font-weight:600;color:var(--text);margin-bottom:.4rem;padding-bottom:0;border-bottom:none}.cards p{color:var(--text-muted);font-size:.92rem;margin:0;line-height:1.5}footer{text-align:center;padding:2rem;color:var(--text-muted);font-size:.85rem;border-top:1px solid var(--border)}footer a{color:var(--accent);text-decoration:none}footer a:hover{color:var(--accent-hover);text-decoration:underline}@media (max-width:600px){header{padding:2rem 1rem}header h1{font-size:1.8rem}main{padding:1.5rem 1rem 3rem}.cards{grid-template-columns:1fr}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body> <header> <h1><span>nanobot</span> &mdash; Documentacao</h1> <p>Assistente pessoal ultra-leve em ~3.400 linhas de Python</p> </header> <main> <div class="cards"> <a href="arquitetura.html"> <span class="icon">&#x1f3d7;&#xfe0f;</span> <h2>Arquitetura</h2> <p>Como funciona por dentro: as 7 pecas, fluxo de mensagens, diagramas e tecnologias</p> </a> <a href="instalacao.html"> <span class="icon">&#x1f4e6;</span> <h2>Instalacao</h2> <p>Guia passo a passo para instalar em Ubuntu limpo, do zero ate o bot rodando</p> </a> <a href="docker.html"> <span class="icon">&#x1f433;</span> <h2>Docker</h2> <p>Rodar em container com auto-restart, isolamento e limites de recursos</p> </a> <a href="tecnico.html"> <span class="icon">&#x1f50d;</span> <h2>Referencia Tecnica</h2> <p>Cada arquivo, cada limite, rate limiting, seguranca em camadas e armazenamento</p> </a> </div> </main> <footer> <p>nanobot &mdash; Ultra-Lightweight Personal AI Assistant</p> <p><a href="https://github.com/linnoff88-dev/arckhe-nanobot">github.com/linnoff88-dev/nanobot</a></p> </footer> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
     }
-
-    /* HEADER */
-    header {
-      background: var(--bg-card);
-      border-bottom: 1px solid var(--border);
-      padding: 3rem 1.5rem;
-      text-align: center;
-    }
-
-    header h1 {
-      font-size: 2.4rem;
-      font-weight: 700;
-      margin-bottom: 0.5rem;
-    }
-
-    header h1 span { color: var(--accent); }
-
-    header p {
-      color: var(--text-muted);
-      font-size: 1.1rem;
-      max-width: 600px;
-      margin: 0 auto;
-    }
-
-    /* MAIN */
-    main {
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 2.5rem 1.5rem 4rem;
-      flex: 1;
-    }
-
-    /* CARDS GRID */
-    .cards {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.2rem;
-    }
-
-    .cards a {
-      display: block;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.8rem 1.5rem;
-      text-decoration: none;
-      transition: border-color 0.2s, transform 0.15s, box-shadow 0.2s;
-    }
-
-    .cards a:hover {
-      border-color: var(--accent);
-      transform: translateY(-2px);
-      box-shadow: 0 4px 16px rgba(88, 166, 255, 0.1);
-    }
-
-    .cards .icon {
-      font-size: 2rem;
-      margin-bottom: 0.7rem;
-      display: block;
-    }
-
-    .cards h2 {
-      font-size: 1.2rem;
-      font-weight: 600;
-      color: var(--text);
-      margin-bottom: 0.4rem;
-      padding-bottom: 0;
-      border-bottom: none;
-    }
-
-    .cards p {
-      color: var(--text-muted);
-      font-size: 0.92rem;
-      margin: 0;
-      line-height: 1.5;
-    }
-
-    /* FOOTER */
-    footer {
-      text-align: center;
-      padding: 2rem;
-      color: var(--text-muted);
-      font-size: 0.85rem;
-      border-top: 1px solid var(--border);
-    }
-
-    footer a { color: var(--accent); text-decoration: none; }
-    footer a:hover { color: var(--accent-hover); text-decoration: underline; }
-
-    /* RESPONSIVE */
-    @media (max-width: 600px) {
-      header { padding: 2rem 1rem; }
-      header h1 { font-size: 1.8rem; }
-      main { padding: 1.5rem 1rem 3rem; }
-      .cards { grid-template-columns: 1fr; }
-    }
-  </style>
-</head>
-<body>
-
-<header>
-  <h1><span>nanobot</span> &mdash; Documentacao</h1>
-  <p>Assistente pessoal ultra-leve em ~3.400 linhas de Python</p>
-</header>
-
-<main>
-  <div class="cards">
-
-    <a href="arquitetura.html">
-      <span class="icon">&#x1f3d7;&#xfe0f;</span>
-      <h2>Arquitetura</h2>
-      <p>Como funciona por dentro: as 7 pecas, fluxo de mensagens, diagramas e tecnologias</p>
-    </a>
-
-    <a href="instalacao.html">
-      <span class="icon">&#x1f4e6;</span>
-      <h2>Instalacao</h2>
-      <p>Guia passo a passo para instalar em Ubuntu limpo, do zero ate o bot rodando</p>
-    </a>
-
-    <a href="docker.html">
-      <span class="icon">&#x1f433;</span>
-      <h2>Docker</h2>
-      <p>Rodar em container com auto-restart, isolamento e limites de recursos</p>
-    </a>
-
-    <a href="tecnico.html">
-      <span class="icon">&#x1f50d;</span>
-      <h2>Referencia Tecnica</h2>
-      <p>Cada arquivo, cada limite, rate limiting, seguranca em camadas e armazenamento</p>
-    </a>
-
-  </div>
-</main>
-
-<footer>
-  <p>nanobot &mdash; Ultra-Lightweight Personal AI Assistant</p>
-  <p><a href="https://github.com/linnoff88-dev/arckhe-nanobot">github.com/linnoff88-dev/nanobot</a></p>
-</footer>
-
-</body>
-</html>
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
+    });
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 

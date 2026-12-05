@@ -32,7 +32,7 @@ const TAGLINES: string[] = [
   "If it works, it's automation; if it breaks, it's a \"learning opportunity.\"",
   "Pairing codes exist because even bots believe in consent—and good security hygiene.",
   "Your .env is showing; don't worry, I'll pretend I didn't see it.",
-  "I'll do the boring stuff while you dramatically stare at the logs like it's cARCKHÉ.",
+  "I'll do the boring stuff while you dramatically stare at the logs like it's cinema.",
   "I'm not saying your workflow is chaotic... I'm just bringing a linter and a helmet.",
   "Type the command with confidence—nature will provide the stack trace if needed.",
   "I don't judge, but your missing API keys are absolutely judging you.",

@@ -104,7 +104,7 @@ Then the chaos began.
 
 **The Fake Developers:** Scammers created fake GitHub profiles claiming to be "Head of Engineering at OpenClaw" to promote pump-and-dump tokens.
 
-Peter, watching the chaos unfold: _"this is cARCKHÉ"_ 🎬
+Peter, watching the chaos unfold: _"this is cinema"_ 🎬
 
 The molt was chaotic. But the lobster emerged stronger. And funnier.
 
