@@ -1,0 +1,47 @@
+# Memória ARCKHÉ AI
+
+Espelho da memória de decisões do ecossistema (ADRs), mantida em `_estado_arte/decisoes.json` e publicada nos três repos de memória.
+
+## Onde consultar
+
+- [arckhe-intelecto](https://linnoff88-dev.github.io/arckhe-intelecto/)
+- [arckhe-segundo-cerebro](https://linnoff88-dev.github.io/arckhe-segundo-cerebro/)
+- [arckhe-decisao-que-sobrevive](https://linnoff88-dev.github.io/arckhe-decisao-que-sobrevive/guia/)
+
+Fonte única de curadoria: `NUCLEOS.md`.
+
+## ADR-001 — 2026-12-22 — Adaptacao de 5 pendentes (22/12) e fechamento dos 12 de 21/12
+
+**Decisão:** Executar as 11 fases completas em todos os pendentes, com evidencia por fase e validacao 200.
+
+**Evidência:** _fases_11_hoje.txt: 17 repos, 0 falhas nas fases 1-10; 51/51 URLs 200.
+
+## ADR-002 — 2026-12-22 — Dois repos sinalizados como SUJO por link externo de source
+
+**Decisão:** Remover apenas o link externo em arckhe-teste-voz-sozinho e arckhe-voz-que-escuta, preservando o nome funcional do produto.
+
+**Evidência:** 5 arquivos alterados, commit/push duplo; --full: sujos=0.
+
+## ADR-003 — 2026-12-22 — 162 READMEs genericos e entry points sem referencias cruzadas
+
+**Decisão:** Substituir stubs por README real (capa -> rota funcional, arquivos reais, 3 irmaos do nucleo) e reforcar entry points; nunca substituir conteudo real por resumo.
+
+**Evidência:** 183 READMEs elevados e publicados (183/183 push duplo); stubs 162 -> 0; media 62,2 -> 66,4; nota A 58 -> 206.
+
+## ADR-004 — 2026-12-22 — Avaliacao binaria PRONTO/SUJO nao media densidade de conhecimento
+
+**Decisão:** Adotar rubrica 0-100 em 5 eixos e manifesto arckhe/v1 projetado de NUCLEOS.md + planilhas, com avaliador compartilhado em _template/brand/capa/.
+
+**Evidência:** _estado_arte/manifestos.json (1125), rubrica.csv, mapa_lacunas.md; fonte unica preservada.
+
+## ADR-005 — 2026-12-22 — Repos isolados mesmo dentro de um mesmo nucleo
+
+**Decisão:** Projetar grafo de conhecimento com referencias locais e 3 irmaos recomendados por repo; links sempre diretos a rota funcional.
+
+**Evidência:** _estado_arte/grafo_conhecimento.json: 1125 nos, 4843 arestas, 15 nucleos.
+
+## ADR-006 — 2026-12-22 — Mutations automaticas precisam de limites e supervisao
+
+**Decisão:** Codificar os 7PA como gates executaveis: interno e reversivel pode N3; externo/irreversivel fica no maximo N2 com aprovacao explicita.
+
+**Evidência:** _estado_arte/governanca_7pa.py + relatorio_7pa.json.
