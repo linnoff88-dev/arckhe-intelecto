@@ -45,3 +45,9 @@ Fonte única de curadoria: `NUCLEOS.md`.
 **Decisão:** Codificar os 7PA como gates executaveis: interno e reversivel pode N3; externo/irreversivel fica no maximo N2 com aprovacao explicita.
 
 **Evidência:** _estado_arte/governanca_7pa.py + relatorio_7pa.json.
+
+## ADR-007 — 2026-12-22 — Imagens de capa quebradas em guias apos adaptacao (ex.: arckhe-dublarv5)
+
+**Decisão:** Corrigir md_to_html para imagens aninhadas [![alt](src)](href), nao reescrever src para /guia/, reparar guias preservando conteudo rico e resolver imagens 404 contra assets reais; adotar auditoria_guia.py como gate.
+
+**Evidência:** 63 imagens corrompidas -> 0, 41 img-404 -> 0, auditoria_guia.py --full: 0 defeitos em 1125 repos.
