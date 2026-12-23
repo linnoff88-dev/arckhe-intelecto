@@ -51,3 +51,9 @@ Fonte única de curadoria: `NUCLEOS.md`.
 **Decisão:** Corrigir md_to_html para imagens aninhadas [![alt](src)](href), nao reescrever src para /guia/, reparar guias preservando conteudo rico e resolver imagens 404 contra assets reais; adotar auditoria_guia.py como gate.
 
 **Evidência:** 63 imagens corrompidas -> 0, 41 img-404 -> 0, auditoria_guia.py --full: 0 defeitos em 1125 repos.
+
+## ADR-008 — 2026-12-23 — 22 novos pendentes na fila diaria
+
+**Decisão:** Adaptar os 22 com 11 fases completas + contrato arckhe/v1, rubrica e auditoria de guia antes do commit; registrar nos nucleos N2/N3/N7/N10/N11/N13/N14/N15.
+
+**Evidência:** _fases_11_hoje.txt: 22 repos, 0 falhas fases 1-10; 66/66 URLs 200.
