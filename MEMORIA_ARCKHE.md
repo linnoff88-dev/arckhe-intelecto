@@ -57,3 +57,9 @@ Fonte única de curadoria: `NUCLEOS.md`.
 **Decisão:** Adaptar os 22 com 11 fases completas + contrato arckhe/v1, rubrica e auditoria de guia antes do commit; registrar nos nucleos N2/N3/N7/N10/N11/N13/N14/N15.
 
 **Evidência:** _fases_11_hoje.txt: 22 repos, 0 falhas fases 1-10; 66/66 URLs 200.
+
+## ADR-009 — 2026-12-24 — 15 novos pendentes na fila diaria
+
+**Decisão:** Adaptar os 15 com 11 fases + contrato/rubrica/auditoria antes do commit; normalizar raiz stub para url=guia/; registrar nos nucleos N2/N7/N10/N12/N14/N15.
+
+**Evidência:** _fases_11_hoje.txt: 15 repos, 0 falhas fases 1-10; 45/45 URLs 200.
