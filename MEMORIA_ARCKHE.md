@@ -63,3 +63,9 @@ Fonte única de curadoria: `NUCLEOS.md`.
 **Decisão:** Adaptar os 15 com 11 fases + contrato/rubrica/auditoria antes do commit; normalizar raiz stub para url=guia/; registrar nos nucleos N2/N7/N10/N12/N14/N15.
 
 **Evidência:** _fases_11_hoje.txt: 15 repos, 0 falhas fases 1-10; 45/45 URLs 200.
+
+## ADR-010 — 2026-12-25 — 9 novos pendentes na fila diaria
+
+**Decisão:** Adaptar os 9 com 11 fases + contrato/rubrica/auditoria antes do commit; stub raiz -> guia/ em casa-que-avisa e mosaico-terminais; capa no README de mosaico-terminais; registrar nos nucleos N5/N6/N7/N10/N11/N14/N15.
+
+**Evidência:** _fases_11_hoje.txt: 9 repos, 0 falhas fases 1-10; 27/27 URLs 200.
