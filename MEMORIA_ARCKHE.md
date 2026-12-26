@@ -75,3 +75,9 @@ Fonte única de curadoria: `NUCLEOS.md`.
 **Decisão:** Adaptar 6 novos (5 + 2027-transformacao), alinhar main em 27 repos defasados e publicar guias PT/EN/ES pendentes de hardnessai e hermes21c; adotar verificar_sincronia.py como checagem de fechamento.
 
 **Evidência:** 1177/1177 worktree limpo, HEAD == master == main, Pages ativo, 0 problemas; _fases_11_hoje.txt: 6 repos, 0 falhas.
+
+## ADR-012 — 2026-12-26 — 3 novos pendentes e 1 SUJO em arckhe-webbridge
+
+**Decisão:** Adaptar deepseek-no-seu-pc, model8 e short-tira nas 11 fases; aplicar corrigir_marca_composta.py apply ao SUJO (3 exemplos de URL em READMEs) e publicar push duplo.
+
+**Evidência:** 1181 repos, fila 0 pendentes, sujos=0, 9/9 URLs 200 dos 3 novos.
