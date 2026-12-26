@@ -69,3 +69,9 @@ Fonte única de curadoria: `NUCLEOS.md`.
 **Decisão:** Adaptar os 9 com 11 fases + contrato/rubrica/auditoria antes do commit; stub raiz -> guia/ em casa-que-avisa e mosaico-terminais; capa no README de mosaico-terminais; registrar nos nucleos N5/N6/N7/N10/N11/N14/N15.
 
 **Evidência:** _fases_11_hoje.txt: 9 repos, 0 falhas fases 1-10; 27/27 URLs 200.
+
+## ADR-011 — 2026-12-26 — Verificacao de sincronia local/GitHub e 6 pendentes
+
+**Decisão:** Adaptar 6 novos (5 + 2027-transformacao), alinhar main em 27 repos defasados e publicar guias PT/EN/ES pendentes de hardnessai e hermes21c; adotar verificar_sincronia.py como checagem de fechamento.
+
+**Evidência:** 1177/1177 worktree limpo, HEAD == master == main, Pages ativo, 0 problemas; _fases_11_hoje.txt: 6 repos, 0 falhas.
