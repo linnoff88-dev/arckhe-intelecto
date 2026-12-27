@@ -81,3 +81,9 @@ Fonte única de curadoria: `NUCLEOS.md`.
 **Decisão:** Adaptar deepseek-no-seu-pc, model8 e short-tira nas 11 fases; aplicar corrigir_marca_composta.py apply ao SUJO (3 exemplos de URL em READMEs) e publicar push duplo.
 
 **Evidência:** 1181 repos, fila 0 pendentes, sujos=0, 9/9 URLs 200 dos 3 novos.
+
+## ADR-013 — 2026-12-27 — 6 novos pendentes na fila diaria
+
+**Decisão:** Adaptar 40bilhoes, ia-na-pratica, magnitude, paineis2027, perdeu-ia-2027 e toque-sem-sensor nas 11 fases + contrato/rubrica/auditoria antes do commit; registrar nos nucleos N6/N11/N13/N14/N15.
+
+**Evidência:** 1187 repos, _fases_11_hoje.txt: 6 repos, 0 falhas fases 1-10; 18/18 URLs 200.
