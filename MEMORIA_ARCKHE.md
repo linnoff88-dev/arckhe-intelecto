@@ -87,3 +87,9 @@ Fonte única de curadoria: `NUCLEOS.md`.
 **Decisão:** Adaptar 40bilhoes, ia-na-pratica, magnitude, paineis2027, perdeu-ia-2027 e toque-sem-sensor nas 11 fases + contrato/rubrica/auditoria antes do commit; registrar nos nucleos N6/N11/N13/N14/N15.
 
 **Evidência:** 1187 repos, _fases_11_hoje.txt: 6 repos, 0 falhas fases 1-10; 18/18 URLs 200.
+
+## ADR-014 — 2026-12-28 — 6 novos pendentes e raiz legitima em app/
+
+**Decisão:** Adaptar grande-sono, inss-de-obra, onde-doi-clinica, preparar-ia-2027, revisor-que-barra e vip-club-pro; stub raiz -> guia/ nos 2 sem guia upstream; preservar redirect raiz -> app/ em onde-doi-clinica e aceitar rota funcional local no gate F5; capa no README de onde-doi-clinica.
+
+**Evidência:** 1193 repos, _fases_11_hoje.txt: 6 repos, 0 falhas fases 1-10; 18/18 URLs 200.
