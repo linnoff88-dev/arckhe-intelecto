@@ -93,3 +93,9 @@ Fonte única de curadoria: `NUCLEOS.md`.
 **Decisão:** Adaptar grande-sono, inss-de-obra, onde-doi-clinica, preparar-ia-2027, revisor-que-barra e vip-club-pro; stub raiz -> guia/ nos 2 sem guia upstream; preservar redirect raiz -> app/ em onde-doi-clinica e aceitar rota funcional local no gate F5; capa no README de onde-doi-clinica.
 
 **Evidência:** 1193 repos, _fases_11_hoje.txt: 6 repos, 0 falhas fases 1-10; 18/18 URLs 200.
+
+## ADR-015 — 2027-01-02 — 43 novos pendentes e secondary rate limit prolongado
+
+**Decisão:** Adaptar o lote de 43 nas 11 fases + contrato/rubrica/auditoria antes do commit; normalizar 3 raizes stub -> guia/, corrigir img-404 em robo-pernas-rodas; criar remotos com backoff adaptativo de 120 s ate liberacao; registrar nos nucleos N2/N3/N6/N7/N8/N9/N10/N11/N12/N13/N14/N15.
+
+**Evidência:** 1236 repos, _fases_11_hoje.txt: 43 repos, 0 falhas fases 1-10; 129/129 URLs 200.
